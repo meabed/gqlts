@@ -71,10 +71,10 @@
     "watch": "bun run --parallel --filter '@gqlts/*' watch"
   },
   "devDependencies": {
-    "@semantic-release/commit-analyzer": "13.0.1",
-    "@semantic-release/exec": "7.1.0",
-    "@semantic-release/github": "12.0.10",
-    "@semantic-release/release-notes-generator": "14.1.1",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/exec": "8.0.1",
+    "@semantic-release/github": "13.0.2",
+    "@semantic-release/release-notes-generator": "15.0.1",
     "@types/bun": "1.4.3",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "bun-types": "1.4.3",
@@ -83,7 +83,7 @@
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
     "oxlint-tsgolint": "7.0.2004",
-    "semantic-release": "25.0.9",
+    "semantic-release": "26.0.3",
     "typescript": "7.0.2",
     "ws": "8.23.0"
   },
