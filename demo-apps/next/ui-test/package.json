@@ -6,6 +6,6 @@
     "test": "bun puppeteer-test.js"
   },
   "dependencies": {
-    "puppeteer": "^25.19.0"
+    "puppeteer": "^26.3.0"
   }
 }

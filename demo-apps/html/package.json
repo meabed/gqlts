@@ -8,6 +8,6 @@
     "test": "bun puppeteer-test.js"
   },
   "devDependencies": {
-    "puppeteer": "25.19.0"
+    "puppeteer": "26.3.0"
   }
 }

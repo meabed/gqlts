@@ -23,7 +23,7 @@ Use Bun from the repo root. `bun.lock` is the only committed package-manager loc
 bun ci
 ```
 
-The repo expects Bun `>=1.3.14` and Node `24.x`.
+The repo expects Bun `>=1.3.14` and Node `26.x`.
 
 ## Common Commands
 
