@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@apollo/server": "5.5.5",
-    "@as-integrations/express5": "1.1.2",
+    "@as-integrations/express5": "2.0.0",
     "@gqlts/cli": "workspace:*",
     "@gqlts/runtime": "workspace:*",
     "@graphql-tools/schema": "11.0.10",
