@@ -1,0 +1,34 @@
+diff --git a/dist/server/loader.js b/dist/server/loader.js
+index bd749814ff1c5b73bc26cde7bb02fb2af76530dc..7e70f67f7e3df1cd4db83fa9632a3399560a700c 100644
+--- a/dist/server/loader.js
++++ b/dist/server/loader.js
+@@ -40,10 +40,16 @@ const repository = await (async () => {
+   }
+ })();
+ const GIT_ROOT = repository ? path.join(repository.path(), "..") : "";
+-const DEFAULT_TRANSFORMERS = transformerTwoslash({
+-  renderer: twoslashRenderer(),
+-  explicitTrigger: true
+-});
++let twoslashTransformer;
++function getDefaultTransformers(source) {
++  // gqlts patch: build twoslash only for pages with a twoslash code block, since twoslash 0.3 crashes on TypeScript 7 (shuding/nextra#5046)
++  if (!/(?:```|~~~)[^\n]*\btwoslash\b/.test(source)) return [];
++  twoslashTransformer ??= transformerTwoslash({
++    renderer: twoslashRenderer(),
++    explicitTrigger: true
++  });
++  return [twoslashTransformer];
++}
+ async function loader(source) {
+   const {
+     isPageImport,
+@@ -106,7 +112,7 @@ async function loader(source) {
+       rehypePrettyCodeOptions: {
+         ...mdxOptions.rehypePrettyCodeOptions,
+         transformers: [
+-          DEFAULT_TRANSFORMERS,
++          ...getDefaultTransformers(source),
+           ...mdxOptions.rehypePrettyCodeOptions.transformers || []
+         ]
+       }

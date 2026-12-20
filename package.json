@@ -95,5 +95,8 @@
     "bun": ">=1.3.14",
     "node": "26.x"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "bun@1.5.0",
+  "patchedDependencies": {
+    "nextra@4.6.1": "patches/nextra@4.6.1.patch"
+  }
 }
