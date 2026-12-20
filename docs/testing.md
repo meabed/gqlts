@@ -83,4 +83,5 @@ The script runs:
 - If `tsgo` reports `TS2883` for an exported inferred generated client, inspect `cli/src/render/client/renderClientDefinition.ts`. Generated SDK declarations should expose local public aliases/interfaces instead of making consumers name nested dependency paths.
 - If `describe`, `it`, `fs`, `path`, `process`, or `__dirname` are missing during typecheck, import test helpers from `bun:test`, install `@types/bun` and `@types/node` in that package, and add `"types": ["bun", "node"]` to its `tsconfig.json`.
 - If Next.js warns about multiple lockfiles, verify there is no stray package-manager lockfile under a demo app. The repo should keep `bun.lock` at the root only.
+- `website` pins `typescript` 6 because Nextra loads twoslash, which supports only TypeScript 5–6 ([twoslashes/twoslash#93](https://github.com/twoslashes/twoslash/issues/93)); the rest of the repo uses TypeScript 7 and `tsgo`.
 - If subscription tests fail in Node, verify that a WebSocket implementation is available. Node and Bun may expose global `WebSocket`; otherwise pass `webSocketImpl` explicitly.

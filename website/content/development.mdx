@@ -334,4 +334,6 @@ If tsgo reports `TS5011`, add an explicit `rootDir` to the `tsconfig.json` used 
 
 If `describe`, `it`, `fs`, `path`, `process`, or `__dirname` are missing during typecheck, import test helpers from `bun:test`, install `@types/bun` and `@types/node` in that package, and add `"types": ["bun", "node"]` to its `tsconfig.json`.
 
+The website pins `typescript` 6 because Nextra loads twoslash, which supports only TypeScript 5–6 ([twoslashes/twoslash#93](https://github.com/twoslashes/twoslash/issues/93)); the rest of the repo uses TypeScript 7 and `tsgo`.
+
 If Next.js warns about multiple lockfiles, verify there is no stray package-manager lockfile under a demo app. The repo should keep `bun.lock` at the root only.
