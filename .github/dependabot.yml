@@ -29,6 +29,3 @@ updates:
         applies-to: 'security-updates'
         patterns:
           - '*'
-    ignore:
-      - dependency-name: '@chakra-ui/react'
-      - dependency-name: 'strip-ansi'

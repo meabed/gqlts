@@ -17,6 +17,5 @@
       "matchUpdateTypes": ["major"],
       "labels": ["dependencies", "breaking"]
     }
-  ],
-  "ignoreDeps": ["@chakra-ui/react", "strip-ansi"]
+  ]
 }
