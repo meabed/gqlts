@@ -7,6 +7,7 @@ cd "$repo_dir"
 bun ci
 
 cd $my_dir/backend
+bun run gen
 bun run build-sdk
 bun run typecheck
 bun run build

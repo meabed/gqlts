@@ -82,6 +82,9 @@ jobs:
         run: |
           ./demo-apps/build-and-test.sh
 
+      - name: Backend schema.graphql matches the Pothos schema
+        run: git diff --exit-code -- demo-apps/backend/src/schema.graphql
+
   # @gqlts/cli and @gqlts/runtime accept any graphql version: generate and test on graphql 16 as well.
   graphql-16:
     runs-on: ubuntu-latest

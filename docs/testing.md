@@ -70,12 +70,13 @@ Run this before pushing changes that touch generator output, runtime behavior, u
 The script runs:
 
 1. Workspace install.
-2. Backend SDK generation.
-3. Backend typecheck, build, and Bun tests.
-4. Standalone HTML bundle tests against the backend.
-5. Next.js app tests in dev mode.
-6. Next.js production build and tests against `next start`.
-7. Integration generation and tests.
+2. Backend schema printing from the Pothos builder (`src/schema.graphql`, committed; CI fails when it is stale).
+3. Backend SDK generation.
+4. Backend typecheck, build, and Bun tests.
+5. Standalone HTML bundle tests against the backend.
+6. Next.js app tests in dev mode.
+7. Next.js production build and tests against `next start`.
+8. Integration generation and tests.
 
 ## graphql 16 compatibility
 

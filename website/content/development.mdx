@@ -11,7 +11,7 @@ Gqlts has two published workspace packages and several demo apps that behave lik
 - `cli`: generator package published as `@gqlts/cli`.
 - `runtime`: runtime package published as `@gqlts/runtime`.
 - `website`: this Nextra documentation site.
-- `demo-apps/backend`: GraphQL Yoga backend (SDL-first from `src/schema.graphql`) used by SDK, upload, browser, and Next.js tests.
+- `demo-apps/backend`: GraphQL Yoga backend with a code-first Pothos schema (printed to `src/schema.graphql` by `bun run gen`) used by SDK, upload, browser, and Next.js tests.
 - `demo-apps/backend/sdk`: generated SDK package for the backend demo.
 - `demo-apps/html`: standalone browser bundle test.
 - `demo-apps/next`: Next.js SSR, CSR, and API route test app.
@@ -247,12 +247,13 @@ Run this before pushing changes that touch generator output, runtime behavior, u
 The script runs:
 
 1. Workspace install.
-2. Backend SDK generation.
-3. Backend typecheck, build, and Bun tests.
-4. Standalone HTML bundle tests against the backend.
-5. Next.js app tests in dev mode.
-6. Next.js production build and tests against `next start`.
-7. Integration generation and tests.
+2. Backend schema printing from the Pothos builder (`src/schema.graphql`, committed; CI fails when it is stale).
+3. Backend SDK generation.
+4. Backend typecheck, build, and Bun tests.
+5. Standalone HTML bundle tests against the backend.
+6. Next.js app tests in dev mode.
+7. Next.js production build and tests against `next start`.
+8. Integration generation and tests.
 
 ## graphql 16 compatibility
 
