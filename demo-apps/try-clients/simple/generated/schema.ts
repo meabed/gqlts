@@ -21,6 +21,9 @@ export interface QueryRequest{
     users?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: QueryRequest
+    }
 }
 
 
@@ -30,6 +33,9 @@ export interface UserRequest{
     name?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserRequest
+    }
 }
 
 

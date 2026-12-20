@@ -7,11 +7,9 @@ cd "$repo_dir"
 bun ci
 
 cd $my_dir/backend
-bun run dev --exit-after-generate-schema
 bun run build-sdk
 bun run typecheck
 bun run build
-bun run start --exit-after-generate-schema
 bun run test
 
 # test the standalone bundle

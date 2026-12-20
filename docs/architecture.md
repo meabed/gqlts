@@ -25,7 +25,7 @@ flowchart LR
 - `cli`: generator package published as `@gqlts/cli`.
 - `runtime`: runtime package published as `@gqlts/runtime`.
 - `website`: Nextra documentation site.
-- `demo-apps/backend`: GraphQL Yoga/Nexus backend used by SDK, upload, browser, and Next.js tests.
+- `demo-apps/backend`: GraphQL Yoga backend (SDL-first from `src/schema.graphql`) used by SDK, upload, browser, and Next.js tests.
 - `demo-apps/backend/sdk`: generated SDK package for the backend demo.
 - `demo-apps/html`: standalone browser bundle test.
 - `demo-apps/next`: Next.js SSR, CSR, and API route test app.

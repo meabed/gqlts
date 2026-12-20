@@ -1,9 +1,9 @@
 export type Scalars = {
+    Int: number,
+    Boolean: boolean,
     String: string,
     Float: number,
     timestamptz: any,
-    Int: number,
-    Boolean: boolean,
 }
 
 
@@ -681,6 +681,9 @@ export interface messageRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: messageRequest
+    }
 }
 
 
@@ -690,6 +693,9 @@ export interface message_aggregateRequest{
     nodes?: messageRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_aggregateRequest
+    }
 }
 
 
@@ -708,6 +714,9 @@ export interface message_aggregate_fieldsRequest{
     variance?: message_variance_fieldsRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_aggregate_fieldsRequest
+    }
 }
 
 
@@ -716,6 +725,9 @@ export interface message_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_avg_fieldsRequest
+    }
 }
 
 
@@ -739,6 +751,9 @@ export interface message_max_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_max_fieldsRequest
+    }
 }
 
 
@@ -750,6 +765,9 @@ export interface message_min_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_min_fieldsRequest
+    }
 }
 
 
@@ -761,6 +779,9 @@ export interface message_mutation_responseRequest{
     returning?: messageRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_mutation_responseRequest
+    }
 }
 
 
@@ -785,6 +806,9 @@ export interface message_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_stddev_fieldsRequest
+    }
 }
 
 
@@ -793,6 +817,9 @@ export interface message_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_stddev_pop_fieldsRequest
+    }
 }
 
 
@@ -801,6 +828,9 @@ export interface message_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_stddev_samp_fieldsRequest
+    }
 }
 
 
@@ -821,6 +851,9 @@ export interface message_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_sum_fieldsRequest
+    }
 }
 
 export interface message_updates {
@@ -837,6 +870,9 @@ export interface message_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_var_pop_fieldsRequest
+    }
 }
 
 
@@ -845,6 +881,9 @@ export interface message_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_var_samp_fieldsRequest
+    }
 }
 
 
@@ -853,6 +892,9 @@ export interface message_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: message_variance_fieldsRequest
+    }
 }
 
 
@@ -980,6 +1022,9 @@ export interface mutation_rootRequest{
     updates: user_typing_updates[]},user_typing_mutation_responseRequest]
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: mutation_rootRequest
+    }
 }
 
 export interface query_rootRequest{
@@ -1085,6 +1130,9 @@ export interface query_rootRequest{
     where?: (user_typing_bool_exp | null)},user_typing_aggregateRequest] | user_typing_aggregateRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: query_rootRequest
+    }
 }
 
 export interface subscription_rootRequest{
@@ -1222,6 +1270,9 @@ export interface subscription_rootRequest{
     where?: (user_typing_bool_exp | null)},user_typingRequest]
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: subscription_rootRequest
+    }
 }
 
 
@@ -1237,6 +1288,9 @@ export interface userRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: userRequest
+    }
 }
 
 
@@ -1246,6 +1300,9 @@ export interface user_aggregateRequest{
     nodes?: userRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_aggregateRequest
+    }
 }
 
 
@@ -1264,6 +1321,9 @@ export interface user_aggregate_fieldsRequest{
     variance?: user_variance_fieldsRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_aggregate_fieldsRequest
+    }
 }
 
 
@@ -1272,6 +1332,9 @@ export interface user_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_avg_fieldsRequest
+    }
 }
 
 
@@ -1295,6 +1358,9 @@ export interface user_max_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_max_fieldsRequest
+    }
 }
 
 
@@ -1306,6 +1372,9 @@ export interface user_min_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_min_fieldsRequest
+    }
 }
 
 
@@ -1317,6 +1386,9 @@ export interface user_mutation_responseRequest{
     returning?: userRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_mutation_responseRequest
+    }
 }
 
 
@@ -1332,6 +1404,9 @@ export interface user_onlineRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_onlineRequest
+    }
 }
 
 
@@ -1341,6 +1416,9 @@ export interface user_online_aggregateRequest{
     nodes?: user_onlineRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_aggregateRequest
+    }
 }
 
 
@@ -1359,6 +1437,9 @@ export interface user_online_aggregate_fieldsRequest{
     variance?: user_online_variance_fieldsRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_aggregate_fieldsRequest
+    }
 }
 
 
@@ -1367,6 +1448,9 @@ export interface user_online_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_avg_fieldsRequest
+    }
 }
 
 
@@ -1390,6 +1474,9 @@ export interface user_online_max_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_max_fieldsRequest
+    }
 }
 
 
@@ -1401,6 +1488,9 @@ export interface user_online_min_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_min_fieldsRequest
+    }
 }
 
 
@@ -1412,6 +1502,9 @@ export interface user_online_mutation_responseRequest{
     returning?: user_onlineRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_mutation_responseRequest
+    }
 }
 
 
@@ -1428,6 +1521,9 @@ export interface user_online_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_stddev_fieldsRequest
+    }
 }
 
 
@@ -1436,6 +1532,9 @@ export interface user_online_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_stddev_pop_fieldsRequest
+    }
 }
 
 
@@ -1444,6 +1543,9 @@ export interface user_online_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_stddev_samp_fieldsRequest
+    }
 }
 
 
@@ -1464,6 +1566,9 @@ export interface user_online_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_sum_fieldsRequest
+    }
 }
 
 export interface user_online_updates {
@@ -1480,6 +1585,9 @@ export interface user_online_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_var_pop_fieldsRequest
+    }
 }
 
 
@@ -1488,6 +1596,9 @@ export interface user_online_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_var_samp_fieldsRequest
+    }
 }
 
 
@@ -1496,6 +1607,9 @@ export interface user_online_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_online_variance_fieldsRequest
+    }
 }
 
 
@@ -1516,6 +1630,9 @@ export interface user_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_stddev_fieldsRequest
+    }
 }
 
 
@@ -1524,6 +1641,9 @@ export interface user_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_stddev_pop_fieldsRequest
+    }
 }
 
 
@@ -1532,6 +1652,9 @@ export interface user_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_stddev_samp_fieldsRequest
+    }
 }
 
 
@@ -1552,6 +1675,9 @@ export interface user_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_sum_fieldsRequest
+    }
 }
 
 
@@ -1563,6 +1689,9 @@ export interface user_typingRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typingRequest
+    }
 }
 
 
@@ -1572,6 +1701,9 @@ export interface user_typing_aggregateRequest{
     nodes?: user_typingRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_aggregateRequest
+    }
 }
 
 
@@ -1590,6 +1722,9 @@ export interface user_typing_aggregate_fieldsRequest{
     variance?: user_typing_variance_fieldsRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_aggregate_fieldsRequest
+    }
 }
 
 
@@ -1598,6 +1733,9 @@ export interface user_typing_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_avg_fieldsRequest
+    }
 }
 
 
@@ -1621,6 +1759,9 @@ export interface user_typing_max_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_max_fieldsRequest
+    }
 }
 
 
@@ -1632,6 +1773,9 @@ export interface user_typing_min_fieldsRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_min_fieldsRequest
+    }
 }
 
 
@@ -1643,6 +1787,9 @@ export interface user_typing_mutation_responseRequest{
     returning?: user_typingRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_mutation_responseRequest
+    }
 }
 
 
@@ -1659,6 +1806,9 @@ export interface user_typing_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_stddev_fieldsRequest
+    }
 }
 
 
@@ -1667,6 +1817,9 @@ export interface user_typing_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_stddev_pop_fieldsRequest
+    }
 }
 
 
@@ -1675,6 +1828,9 @@ export interface user_typing_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_stddev_samp_fieldsRequest
+    }
 }
 
 
@@ -1695,6 +1851,9 @@ export interface user_typing_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_sum_fieldsRequest
+    }
 }
 
 export interface user_typing_updates {
@@ -1711,6 +1870,9 @@ export interface user_typing_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_var_pop_fieldsRequest
+    }
 }
 
 
@@ -1719,6 +1881,9 @@ export interface user_typing_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_var_samp_fieldsRequest
+    }
 }
 
 
@@ -1727,6 +1892,9 @@ export interface user_typing_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_typing_variance_fieldsRequest
+    }
 }
 
 export interface user_updates {
@@ -1743,6 +1911,9 @@ export interface user_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_var_pop_fieldsRequest
+    }
 }
 
 
@@ -1751,6 +1922,9 @@ export interface user_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_var_samp_fieldsRequest
+    }
 }
 
 
@@ -1759,6 +1933,9 @@ export interface user_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: user_variance_fieldsRequest
+    }
 }
 
 export type QueryRequest = query_rootRequest

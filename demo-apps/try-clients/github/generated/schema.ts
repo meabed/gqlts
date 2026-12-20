@@ -1,4 +1,5 @@
 export type Scalars = {
+    String: string,
     ID: string,
     Int: number,
     Boolean: boolean,
@@ -13,7 +14,6 @@ export type Scalars = {
     PreciseDateTime: any,
     URI: string,
     X509Certificate: any,
-    String: string,
 }
 
 
@@ -13290,6 +13290,9 @@ export interface AcceptEnterpriseAdministratorInvitationPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AcceptEnterpriseAdministratorInvitationPayloadRequest
+    }
 }
 
 
@@ -13311,6 +13314,9 @@ export interface AcceptTopicSuggestionPayloadRequest{
     topic?: TopicRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AcceptTopicSuggestionPayloadRequest
+    }
 }
 
 
@@ -13333,6 +13339,9 @@ export interface ActorRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ActorRequest
+    }
 }
 
 
@@ -13350,6 +13359,9 @@ export interface ActorLocationRequest{
     regionCode?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ActorLocationRequest
+    }
 }
 
 
@@ -13371,6 +13383,9 @@ export interface AddAssigneesToAssignablePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddAssigneesToAssignablePayloadRequest
+    }
 }
 
 
@@ -13396,6 +13411,9 @@ export interface AddCommentPayloadRequest{
     timelineEdge?: IssueTimelineItemEdgeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddCommentPayloadRequest
+    }
 }
 
 
@@ -13417,6 +13435,9 @@ export interface AddLabelsToLabelablePayloadRequest{
     labelable?: LabelableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddLabelsToLabelablePayloadRequest
+    }
 }
 
 
@@ -13442,6 +13463,9 @@ export interface AddProjectCardPayloadRequest{
     projectColumn?: ProjectColumnRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddProjectCardPayloadRequest
+    }
 }
 
 
@@ -13465,6 +13489,9 @@ export interface AddProjectColumnPayloadRequest{
     project?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddProjectColumnPayloadRequest
+    }
 }
 
 
@@ -13498,6 +13525,9 @@ export interface AddPullRequestReviewCommentPayloadRequest{
     commentEdge?: PullRequestReviewCommentEdgeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddPullRequestReviewCommentPayloadRequest
+    }
 }
 
 
@@ -13529,6 +13559,9 @@ export interface AddPullRequestReviewPayloadRequest{
     reviewEdge?: PullRequestReviewEdgeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddPullRequestReviewPayloadRequest
+    }
 }
 
 
@@ -13560,6 +13593,9 @@ export interface AddPullRequestReviewThreadPayloadRequest{
     thread?: PullRequestReviewThreadRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddPullRequestReviewThreadPayloadRequest
+    }
 }
 
 
@@ -13583,6 +13619,9 @@ export interface AddReactionPayloadRequest{
     subject?: ReactableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddReactionPayloadRequest
+    }
 }
 
 
@@ -13602,6 +13641,9 @@ export interface AddStarPayloadRequest{
     starrable?: StarrableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddStarPayloadRequest
+    }
 }
 
 
@@ -13622,6 +13664,9 @@ export interface AddedToProjectEventRequest{
     projectColumnName?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AddedToProjectEventRequest
+    }
 }
 
 
@@ -13650,6 +13695,9 @@ export interface AppRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AppRequest
+    }
 }
 
 
@@ -13669,6 +13717,9 @@ export interface ArchiveRepositoryPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ArchiveRepositoryPayloadRequest
+    }
 }
 
 
@@ -13688,6 +13739,9 @@ export interface AssignableRequest{
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AssignableRequest
+    }
 }
 
 
@@ -13709,6 +13763,9 @@ export interface AssignedEventRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AssignedEventRequest
+    }
 }
 
 
@@ -13821,6 +13878,9 @@ export interface AuditEntryRequest{
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AuditEntryRequest
+    }
 }
 
 
@@ -13867,6 +13927,9 @@ export interface AutomaticBaseChangeFailedEventRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AutomaticBaseChangeFailedEventRequest
+    }
 }
 
 
@@ -13885,6 +13948,9 @@ export interface AutomaticBaseChangeSucceededEventRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: AutomaticBaseChangeSucceededEventRequest
+    }
 }
 
 
@@ -13899,6 +13965,9 @@ export interface BaseRefChangedEventRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BaseRefChangedEventRequest
+    }
 }
 
 
@@ -13919,6 +13988,9 @@ export interface BaseRefForcePushedEventRequest{
     ref?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BaseRefForcePushedEventRequest
+    }
 }
 
 
@@ -13928,6 +14000,9 @@ export interface BlameRequest{
     ranges?: BlameRangeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BlameRequest
+    }
 }
 
 
@@ -13948,6 +14023,9 @@ export interface BlameRangeRequest{
     startingLine?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BlameRangeRequest
+    }
 }
 
 
@@ -13980,6 +14058,9 @@ export interface BlobRequest{
     text?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BlobRequest
+    }
 }
 
 
@@ -14004,6 +14085,9 @@ export interface BotRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BotRequest
+    }
 }
 
 
@@ -14084,6 +14168,9 @@ export interface BranchProtectionRuleRequest{
     last?: (Scalars['Int'] | null)},ReviewDismissalAllowanceConnectionRequest] | ReviewDismissalAllowanceConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BranchProtectionRuleRequest
+    }
 }
 
 
@@ -14097,6 +14184,9 @@ export interface BranchProtectionRuleConflictRequest{
     ref?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BranchProtectionRuleConflictRequest
+    }
 }
 
 
@@ -14112,6 +14202,9 @@ export interface BranchProtectionRuleConflictConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BranchProtectionRuleConflictConnectionRequest
+    }
 }
 
 
@@ -14123,6 +14216,9 @@ export interface BranchProtectionRuleConflictEdgeRequest{
     node?: BranchProtectionRuleConflictRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BranchProtectionRuleConflictEdgeRequest
+    }
 }
 
 
@@ -14138,6 +14234,9 @@ export interface BranchProtectionRuleConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BranchProtectionRuleConnectionRequest
+    }
 }
 
 
@@ -14149,6 +14248,9 @@ export interface BranchProtectionRuleEdgeRequest{
     node?: BranchProtectionRuleRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: BranchProtectionRuleEdgeRequest
+    }
 }
 
 
@@ -14170,6 +14272,9 @@ export interface CancelEnterpriseAdminInvitationPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CancelEnterpriseAdminInvitationPayloadRequest
+    }
 }
 
 
@@ -14200,6 +14305,9 @@ export interface ChangeUserStatusPayloadRequest{
     status?: UserStatusRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ChangeUserStatusPayloadRequest
+    }
 }
 
 
@@ -14223,6 +14331,9 @@ export interface CheckAnnotationRequest{
     title?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckAnnotationRequest
+    }
 }
 
 
@@ -14238,6 +14349,9 @@ export interface CheckAnnotationConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckAnnotationConnectionRequest
+    }
 }
 
 
@@ -14265,6 +14379,9 @@ export interface CheckAnnotationEdgeRequest{
     node?: CheckAnnotationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckAnnotationEdgeRequest
+    }
 }
 
 
@@ -14276,6 +14393,9 @@ export interface CheckAnnotationPositionRequest{
     line?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckAnnotationPositionRequest
+    }
 }
 
 
@@ -14299,6 +14419,9 @@ export interface CheckAnnotationSpanRequest{
     start?: CheckAnnotationPositionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckAnnotationSpanRequest
+    }
 }
 
 
@@ -14349,6 +14472,9 @@ export interface CheckRunRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckRunRequest
+    }
 }
 
 
@@ -14374,6 +14500,9 @@ export interface CheckRunConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckRunConnectionRequest
+    }
 }
 
 
@@ -14385,6 +14514,9 @@ export interface CheckRunEdgeRequest{
     node?: CheckRunRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckRunEdgeRequest
+    }
 }
 
 
@@ -14485,6 +14617,9 @@ export interface CheckSuiteRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckSuiteRequest
+    }
 }
 
 
@@ -14508,6 +14643,9 @@ export interface CheckSuiteConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckSuiteConnectionRequest
+    }
 }
 
 
@@ -14519,6 +14657,9 @@ export interface CheckSuiteEdgeRequest{
     node?: CheckSuiteRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CheckSuiteEdgeRequest
+    }
 }
 
 
@@ -14546,6 +14687,9 @@ export interface ClearLabelsFromLabelablePayloadRequest{
     labelable?: LabelableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ClearLabelsFromLabelablePayloadRequest
+    }
 }
 
 
@@ -14577,6 +14721,9 @@ export interface CloneProjectPayloadRequest{
     project?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CloneProjectPayloadRequest
+    }
 }
 
 
@@ -14609,6 +14756,9 @@ export interface CloneTemplateRepositoryPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CloneTemplateRepositoryPayloadRequest
+    }
 }
 
 
@@ -14624,6 +14774,9 @@ export interface ClosableRequest{
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ClosableRequest
+    }
 }
 
 
@@ -14643,6 +14796,9 @@ export interface CloseIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CloseIssuePayloadRequest
+    }
 }
 
 
@@ -14662,6 +14818,9 @@ export interface ClosePullRequestPayloadRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ClosePullRequestPayloadRequest
+    }
 }
 
 
@@ -14682,6 +14841,9 @@ export interface ClosedEventRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ClosedEventRequest
+    }
 }
 
 
@@ -14721,6 +14883,9 @@ export interface CodeOfConductRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CodeOfConductRequest
+    }
 }
 
 
@@ -14774,6 +14939,9 @@ export interface CommentRequest{
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommentRequest
+    }
 }
 
 
@@ -14788,6 +14956,9 @@ export interface CommentDeletedEventRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommentDeletedEventRequest
+    }
 }
 
 
@@ -14958,6 +15129,9 @@ export interface CommitRequest{
     zipballUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitRequest
+    }
 }
 
 
@@ -15057,6 +15231,9 @@ export interface CommitCommentRequest{
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitCommentRequest
+    }
 }
 
 
@@ -15072,6 +15249,9 @@ export interface CommitCommentConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitCommentConnectionRequest
+    }
 }
 
 
@@ -15083,6 +15263,9 @@ export interface CommitCommentEdgeRequest{
     node?: CommitCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitCommentEdgeRequest
+    }
 }
 
 
@@ -15109,6 +15292,9 @@ export interface CommitCommentThreadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitCommentThreadRequest
+    }
 }
 
 
@@ -15124,6 +15310,9 @@ export interface CommitConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitConnectionRequest
+    }
 }
 
 
@@ -15157,6 +15346,9 @@ export interface CommitContributionsByRepositoryRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitContributionsByRepositoryRequest
+    }
 }
 
 
@@ -15168,6 +15360,9 @@ export interface CommitEdgeRequest{
     node?: CommitRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitEdgeRequest
+    }
 }
 
 
@@ -15183,6 +15378,9 @@ export interface CommitHistoryConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CommitHistoryConnectionRequest
+    }
 }
 
 
@@ -15201,6 +15399,9 @@ export interface ConnectedEventRequest{
     subject?: ReferencedSubjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ConnectedEventRequest
+    }
 }
 
 
@@ -15217,6 +15418,9 @@ export interface ContentAttachmentRequest{
     title?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContentAttachmentRequest
+    }
 }
 
 
@@ -15229,6 +15433,9 @@ export interface ContentReferenceRequest{
     reference?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContentReferenceRequest
+    }
 }
 
 
@@ -15257,6 +15464,9 @@ export interface ContributionRequest{
     on_RestrictedContribution?: RestrictedContributionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContributionRequest
+    }
 }
 
 
@@ -15274,6 +15484,9 @@ export interface ContributionCalendarRequest{
     weeks?: ContributionCalendarWeekRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContributionCalendarRequest
+    }
 }
 
 
@@ -15289,6 +15502,9 @@ export interface ContributionCalendarDayRequest{
     weekday?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContributionCalendarDayRequest
+    }
 }
 
 
@@ -15304,6 +15520,9 @@ export interface ContributionCalendarMonthRequest{
     year?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContributionCalendarMonthRequest
+    }
 }
 
 
@@ -15315,6 +15534,9 @@ export interface ContributionCalendarWeekRequest{
     firstDay?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContributionCalendarWeekRequest
+    }
 }
 
 
@@ -15531,6 +15753,9 @@ export interface ContributionsCollectionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ContributionsCollectionRequest
+    }
 }
 
 
@@ -15556,6 +15781,9 @@ export interface ConvertProjectCardNoteToIssuePayloadRequest{
     projectCard?: ProjectCardRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ConvertProjectCardNoteToIssuePayloadRequest
+    }
 }
 
 
@@ -15574,6 +15802,9 @@ export interface ConvertToDraftEventRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ConvertToDraftEventRequest
+    }
 }
 
 
@@ -15594,6 +15825,9 @@ export interface ConvertedNoteToIssueEventRequest{
     projectColumnName?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ConvertedNoteToIssueEventRequest
+    }
 }
 
 
@@ -15641,6 +15875,9 @@ export interface CreateBranchProtectionRulePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateBranchProtectionRulePayloadRequest
+    }
 }
 
 
@@ -15680,6 +15917,9 @@ export interface CreateCheckRunPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateCheckRunPayloadRequest
+    }
 }
 
 
@@ -15701,6 +15941,9 @@ export interface CreateCheckSuitePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateCheckSuitePayloadRequest
+    }
 }
 
 
@@ -15724,6 +15967,9 @@ export interface CreateContentAttachmentPayloadRequest{
     contentAttachment?: ContentAttachmentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateContentAttachmentPayloadRequest
+    }
 }
 
 
@@ -15762,6 +16008,9 @@ export interface CreateDeploymentPayloadRequest{
     deployment?: DeploymentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateDeploymentPayloadRequest
+    }
 }
 
 
@@ -15801,6 +16050,9 @@ export interface CreateDeploymentStatusPayloadRequest{
     deploymentStatus?: DeploymentStatusRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateDeploymentStatusPayloadRequest
+    }
 }
 
 
@@ -15830,6 +16082,9 @@ export interface CreateEnterpriseOrganizationPayloadRequest{
     organization?: OrganizationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateEnterpriseOrganizationPayloadRequest
+    }
 }
 
 
@@ -15855,6 +16110,9 @@ export interface CreateIpAllowListEntryPayloadRequest{
     ipAllowListEntry?: IpAllowListEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateIpAllowListEntryPayloadRequest
+    }
 }
 
 
@@ -15886,6 +16144,9 @@ export interface CreateIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateIssuePayloadRequest
+    }
 }
 
 
@@ -15911,6 +16172,9 @@ export interface CreateLabelPayloadRequest{
     label?: LabelRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateLabelPayloadRequest
+    }
 }
 
 
@@ -15938,6 +16202,9 @@ export interface CreateProjectPayloadRequest{
     project?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateProjectPayloadRequest
+    }
 }
 
 
@@ -15976,6 +16243,9 @@ export interface CreatePullRequestPayloadRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatePullRequestPayloadRequest
+    }
 }
 
 
@@ -15999,6 +16269,9 @@ export interface CreateRefPayloadRequest{
     ref?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateRefPayloadRequest
+    }
 }
 
 
@@ -16040,6 +16313,9 @@ export interface CreateRepositoryPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateRepositoryPayloadRequest
+    }
 }
 
 
@@ -16061,6 +16337,9 @@ export interface CreateTeamDiscussionCommentPayloadRequest{
     teamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateTeamDiscussionCommentPayloadRequest
+    }
 }
 
 
@@ -16090,6 +16369,9 @@ export interface CreateTeamDiscussionPayloadRequest{
     teamDiscussion?: TeamDiscussionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreateTeamDiscussionPayloadRequest
+    }
 }
 
 
@@ -16115,6 +16397,9 @@ export interface CreatedCommitContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedCommitContributionRequest
+    }
 }
 
 
@@ -16130,6 +16415,9 @@ export interface CreatedCommitContributionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedCommitContributionConnectionRequest
+    }
 }
 
 
@@ -16141,6 +16429,9 @@ export interface CreatedCommitContributionEdgeRequest{
     node?: CreatedCommitContributionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedCommitContributionEdgeRequest
+    }
 }
 
 
@@ -16164,6 +16455,9 @@ export interface CreatedIssueContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedIssueContributionRequest
+    }
 }
 
 
@@ -16179,6 +16473,9 @@ export interface CreatedIssueContributionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedIssueContributionConnectionRequest
+    }
 }
 
 
@@ -16190,6 +16487,9 @@ export interface CreatedIssueContributionEdgeRequest{
     node?: CreatedIssueContributionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedIssueContributionEdgeRequest
+    }
 }
 
 
@@ -16222,6 +16522,9 @@ export interface CreatedPullRequestContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedPullRequestContributionRequest
+    }
 }
 
 
@@ -16237,6 +16540,9 @@ export interface CreatedPullRequestContributionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedPullRequestContributionConnectionRequest
+    }
 }
 
 
@@ -16248,6 +16554,9 @@ export interface CreatedPullRequestContributionEdgeRequest{
     node?: CreatedPullRequestContributionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedPullRequestContributionEdgeRequest
+    }
 }
 
 
@@ -16284,6 +16593,9 @@ export interface CreatedPullRequestReviewContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedPullRequestReviewContributionRequest
+    }
 }
 
 
@@ -16299,6 +16611,9 @@ export interface CreatedPullRequestReviewContributionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedPullRequestReviewContributionConnectionRequest
+    }
 }
 
 
@@ -16310,6 +16625,9 @@ export interface CreatedPullRequestReviewContributionEdgeRequest{
     node?: CreatedPullRequestReviewContributionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedPullRequestReviewContributionEdgeRequest
+    }
 }
 
 
@@ -16333,6 +16651,9 @@ export interface CreatedRepositoryContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedRepositoryContributionRequest
+    }
 }
 
 
@@ -16348,6 +16669,9 @@ export interface CreatedRepositoryContributionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedRepositoryContributionConnectionRequest
+    }
 }
 
 
@@ -16359,6 +16683,9 @@ export interface CreatedRepositoryContributionEdgeRequest{
     node?: CreatedRepositoryContributionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CreatedRepositoryContributionEdgeRequest
+    }
 }
 
 
@@ -16394,6 +16721,9 @@ export interface CrossReferencedEventRequest{
     willCloseTarget?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: CrossReferencedEventRequest
+    }
 }
 
 
@@ -16417,6 +16747,9 @@ export interface DeclineTopicSuggestionPayloadRequest{
     topic?: TopicRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeclineTopicSuggestionPayloadRequest
+    }
 }
 
 
@@ -16433,6 +16766,9 @@ export interface DeletableRequest{
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeletableRequest
+    }
 }
 
 
@@ -16450,6 +16786,9 @@ export interface DeleteBranchProtectionRulePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteBranchProtectionRulePayloadRequest
+    }
 }
 
 
@@ -16467,6 +16806,9 @@ export interface DeleteDeploymentPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteDeploymentPayloadRequest
+    }
 }
 
 
@@ -16486,6 +16828,9 @@ export interface DeleteIpAllowListEntryPayloadRequest{
     ipAllowListEntry?: IpAllowListEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteIpAllowListEntryPayloadRequest
+    }
 }
 
 
@@ -16503,6 +16848,9 @@ export interface DeleteIssueCommentPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteIssueCommentPayloadRequest
+    }
 }
 
 
@@ -16522,6 +16870,9 @@ export interface DeleteIssuePayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteIssuePayloadRequest
+    }
 }
 
 
@@ -16539,6 +16890,9 @@ export interface DeleteLabelPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteLabelPayloadRequest
+    }
 }
 
 
@@ -16558,6 +16912,9 @@ export interface DeletePackageVersionPayloadRequest{
     success?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeletePackageVersionPayloadRequest
+    }
 }
 
 
@@ -16579,6 +16936,9 @@ export interface DeleteProjectCardPayloadRequest{
     deletedCardId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteProjectCardPayloadRequest
+    }
 }
 
 
@@ -16600,6 +16960,9 @@ export interface DeleteProjectColumnPayloadRequest{
     project?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteProjectColumnPayloadRequest
+    }
 }
 
 
@@ -16619,6 +16982,9 @@ export interface DeleteProjectPayloadRequest{
     owner?: ProjectOwnerRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteProjectPayloadRequest
+    }
 }
 
 
@@ -16638,6 +17004,9 @@ export interface DeletePullRequestReviewCommentPayloadRequest{
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeletePullRequestReviewCommentPayloadRequest
+    }
 }
 
 
@@ -16657,6 +17026,9 @@ export interface DeletePullRequestReviewPayloadRequest{
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeletePullRequestReviewPayloadRequest
+    }
 }
 
 
@@ -16674,6 +17046,9 @@ export interface DeleteRefPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteRefPayloadRequest
+    }
 }
 
 
@@ -16691,6 +17066,9 @@ export interface DeleteTeamDiscussionCommentPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteTeamDiscussionCommentPayloadRequest
+    }
 }
 
 
@@ -16708,6 +17086,9 @@ export interface DeleteTeamDiscussionPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeleteTeamDiscussionPayloadRequest
+    }
 }
 
 
@@ -16724,6 +17105,9 @@ export interface DemilestonedEventRequest{
     subject?: MilestoneItemRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DemilestonedEventRequest
+    }
 }
 
 
@@ -16741,6 +17125,9 @@ export interface DependencyGraphDependencyRequest{
     requirements?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DependencyGraphDependencyRequest
+    }
 }
 
 
@@ -16756,6 +17143,9 @@ export interface DependencyGraphDependencyConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DependencyGraphDependencyConnectionRequest
+    }
 }
 
 
@@ -16767,6 +17157,9 @@ export interface DependencyGraphDependencyEdgeRequest{
     node?: DependencyGraphDependencyRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DependencyGraphDependencyEdgeRequest
+    }
 }
 
 
@@ -16797,6 +17190,9 @@ export interface DependencyGraphManifestRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DependencyGraphManifestRequest
+    }
 }
 
 
@@ -16812,6 +17208,9 @@ export interface DependencyGraphManifestConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DependencyGraphManifestConnectionRequest
+    }
 }
 
 
@@ -16823,6 +17222,9 @@ export interface DependencyGraphManifestEdgeRequest{
     node?: DependencyGraphManifestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DependencyGraphManifestEdgeRequest
+    }
 }
 
 
@@ -16841,6 +17243,9 @@ export interface DeployKeyRequest{
     verified?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeployKeyRequest
+    }
 }
 
 
@@ -16856,6 +17261,9 @@ export interface DeployKeyConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeployKeyConnectionRequest
+    }
 }
 
 
@@ -16867,6 +17275,9 @@ export interface DeployKeyEdgeRequest{
     node?: DeployKeyRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeployKeyEdgeRequest
+    }
 }
 
 
@@ -16887,6 +17298,9 @@ export interface DeployedEventRequest{
     ref?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeployedEventRequest
+    }
 }
 
 
@@ -16937,6 +17351,9 @@ export interface DeploymentRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentRequest
+    }
 }
 
 
@@ -16952,6 +17369,9 @@ export interface DeploymentConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentConnectionRequest
+    }
 }
 
 
@@ -16963,6 +17383,9 @@ export interface DeploymentEdgeRequest{
     node?: DeploymentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentEdgeRequest
+    }
 }
 
 
@@ -16979,6 +17402,9 @@ export interface DeploymentEnvironmentChangedEventRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentEnvironmentChangedEventRequest
+    }
 }
 
 
@@ -17013,6 +17439,9 @@ export interface DeploymentStatusRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentStatusRequest
+    }
 }
 
 
@@ -17028,6 +17457,9 @@ export interface DeploymentStatusConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentStatusConnectionRequest
+    }
 }
 
 
@@ -17039,6 +17471,9 @@ export interface DeploymentStatusEdgeRequest{
     node?: DeploymentStatusRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DeploymentStatusEdgeRequest
+    }
 }
 
 
@@ -17057,6 +17492,9 @@ export interface DisconnectedEventRequest{
     subject?: ReferencedSubjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DisconnectedEventRequest
+    }
 }
 
 
@@ -17078,6 +17516,9 @@ export interface DismissPullRequestReviewPayloadRequest{
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: DismissPullRequestReviewPayloadRequest
+    }
 }
 
 
@@ -17186,6 +17627,9 @@ export interface EnterpriseRequest{
     websiteUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseRequest
+    }
 }
 
 
@@ -17201,6 +17645,9 @@ export interface EnterpriseAdministratorConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseAdministratorConnectionRequest
+    }
 }
 
 
@@ -17214,6 +17661,9 @@ export interface EnterpriseAdministratorEdgeRequest{
     role?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseAdministratorEdgeRequest
+    }
 }
 
 
@@ -17234,6 +17684,9 @@ export interface EnterpriseAdministratorInvitationRequest{
     role?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseAdministratorInvitationRequest
+    }
 }
 
 
@@ -17249,6 +17702,9 @@ export interface EnterpriseAdministratorInvitationConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseAdministratorInvitationConnectionRequest
+    }
 }
 
 
@@ -17260,6 +17716,9 @@ export interface EnterpriseAdministratorInvitationEdgeRequest{
     node?: EnterpriseAdministratorInvitationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseAdministratorInvitationEdgeRequest
+    }
 }
 
 
@@ -17289,6 +17748,9 @@ export interface EnterpriseAuditEntryDataRequest{
     on_RepositoryVisibilityChangeEnableAuditEntry?: RepositoryVisibilityChangeEnableAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseAuditEntryDataRequest
+    }
 }
 
 
@@ -17326,6 +17788,9 @@ export interface EnterpriseBillingInfoRequest{
     totalLicenses?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseBillingInfoRequest
+    }
 }
 
 
@@ -17358,6 +17823,9 @@ export interface EnterpriseIdentityProviderRequest{
     ssoUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseIdentityProviderRequest
+    }
 }
 
 
@@ -17391,6 +17859,9 @@ export interface EnterpriseMemberConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseMemberConnectionRequest
+    }
 }
 
 
@@ -17404,6 +17875,9 @@ export interface EnterpriseMemberEdgeRequest{
     node?: EnterpriseMemberRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseMemberEdgeRequest
+    }
 }
 
 
@@ -17427,6 +17901,9 @@ export interface EnterpriseOrganizationMembershipConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseOrganizationMembershipConnectionRequest
+    }
 }
 
 
@@ -17440,6 +17917,9 @@ export interface EnterpriseOrganizationMembershipEdgeRequest{
     role?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseOrganizationMembershipEdgeRequest
+    }
 }
 
 
@@ -17455,6 +17935,9 @@ export interface EnterpriseOutsideCollaboratorConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseOutsideCollaboratorConnectionRequest
+    }
 }
 
 
@@ -17480,6 +17963,9 @@ export interface EnterpriseOutsideCollaboratorEdgeRequest{
     orderBy?: (RepositoryOrder | null)},EnterpriseRepositoryInfoConnectionRequest] | EnterpriseRepositoryInfoConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseOutsideCollaboratorEdgeRequest
+    }
 }
 
 
@@ -17871,6 +18357,9 @@ export interface EnterpriseOwnerInfoRequest{
     value: Scalars['Boolean']},OrganizationConnectionRequest]
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseOwnerInfoRequest
+    }
 }
 
 
@@ -17886,6 +18375,9 @@ export interface EnterprisePendingCollaboratorConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterprisePendingCollaboratorConnectionRequest
+    }
 }
 
 
@@ -17911,6 +18403,9 @@ export interface EnterprisePendingCollaboratorEdgeRequest{
     orderBy?: (RepositoryOrder | null)},EnterpriseRepositoryInfoConnectionRequest] | EnterpriseRepositoryInfoConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterprisePendingCollaboratorEdgeRequest
+    }
 }
 
 
@@ -17928,6 +18423,9 @@ export interface EnterprisePendingMemberInvitationConnectionRequest{
     totalUniqueUserCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterprisePendingMemberInvitationConnectionRequest
+    }
 }
 
 
@@ -17941,6 +18439,9 @@ export interface EnterprisePendingMemberInvitationEdgeRequest{
     node?: OrganizationInvitationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterprisePendingMemberInvitationEdgeRequest
+    }
 }
 
 
@@ -17955,6 +18456,9 @@ export interface EnterpriseRepositoryInfoRequest{
     nameWithOwner?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseRepositoryInfoRequest
+    }
 }
 
 
@@ -17970,6 +18474,9 @@ export interface EnterpriseRepositoryInfoConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseRepositoryInfoConnectionRequest
+    }
 }
 
 
@@ -17981,6 +18488,9 @@ export interface EnterpriseRepositoryInfoEdgeRequest{
     node?: EnterpriseRepositoryInfoRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseRepositoryInfoEdgeRequest
+    }
 }
 
 
@@ -18023,6 +18533,9 @@ export interface EnterpriseServerInstallationRequest{
     orderBy?: (EnterpriseServerUserAccountsUploadOrder | null)},EnterpriseServerUserAccountsUploadConnectionRequest] | EnterpriseServerUserAccountsUploadConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerInstallationRequest
+    }
 }
 
 
@@ -18038,6 +18551,9 @@ export interface EnterpriseServerInstallationConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerInstallationConnectionRequest
+    }
 }
 
 
@@ -18049,6 +18565,9 @@ export interface EnterpriseServerInstallationEdgeRequest{
     node?: EnterpriseServerInstallationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerInstallationEdgeRequest
+    }
 }
 
 
@@ -18093,6 +18612,9 @@ export interface EnterpriseServerUserAccountRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountRequest
+    }
 }
 
 
@@ -18108,6 +18630,9 @@ export interface EnterpriseServerUserAccountConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountConnectionRequest
+    }
 }
 
 
@@ -18119,6 +18644,9 @@ export interface EnterpriseServerUserAccountEdgeRequest{
     node?: EnterpriseServerUserAccountRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountEdgeRequest
+    }
 }
 
 
@@ -18137,6 +18665,9 @@ export interface EnterpriseServerUserAccountEmailRequest{
     userAccount?: EnterpriseServerUserAccountRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountEmailRequest
+    }
 }
 
 
@@ -18152,6 +18683,9 @@ export interface EnterpriseServerUserAccountEmailConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountEmailConnectionRequest
+    }
 }
 
 
@@ -18163,6 +18697,9 @@ export interface EnterpriseServerUserAccountEmailEdgeRequest{
     node?: EnterpriseServerUserAccountEmailRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountEmailEdgeRequest
+    }
 }
 
 
@@ -18199,6 +18736,9 @@ export interface EnterpriseServerUserAccountsUploadRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountsUploadRequest
+    }
 }
 
 
@@ -18214,6 +18754,9 @@ export interface EnterpriseServerUserAccountsUploadConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountsUploadConnectionRequest
+    }
 }
 
 
@@ -18225,6 +18768,9 @@ export interface EnterpriseServerUserAccountsUploadEdgeRequest{
     node?: EnterpriseServerUserAccountsUploadRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseServerUserAccountsUploadEdgeRequest
+    }
 }
 
 
@@ -18277,6 +18823,9 @@ export interface EnterpriseUserAccountRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseUserAccountRequest
+    }
 }
 
 
@@ -18292,6 +18841,9 @@ export interface EnterpriseUserAccountConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseUserAccountConnectionRequest
+    }
 }
 
 
@@ -18303,6 +18855,9 @@ export interface EnterpriseUserAccountEdgeRequest{
     node?: EnterpriseUserAccountRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: EnterpriseUserAccountEdgeRequest
+    }
 }
 
 
@@ -18321,6 +18876,9 @@ export interface ExternalIdentityRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ExternalIdentityRequest
+    }
 }
 
 
@@ -18336,6 +18894,9 @@ export interface ExternalIdentityConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ExternalIdentityConnectionRequest
+    }
 }
 
 
@@ -18347,6 +18908,9 @@ export interface ExternalIdentityEdgeRequest{
     node?: ExternalIdentityRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ExternalIdentityEdgeRequest
+    }
 }
 
 
@@ -18356,6 +18920,9 @@ export interface ExternalIdentitySamlAttributesRequest{
     nameId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ExternalIdentitySamlAttributesRequest
+    }
 }
 
 
@@ -18365,6 +18932,9 @@ export interface ExternalIdentityScimAttributesRequest{
     username?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ExternalIdentityScimAttributesRequest
+    }
 }
 
 
@@ -18384,6 +18954,9 @@ export interface FollowUserPayloadRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: FollowUserPayloadRequest
+    }
 }
 
 
@@ -18399,6 +18972,9 @@ export interface FollowerConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: FollowerConnectionRequest
+    }
 }
 
 
@@ -18414,6 +18990,9 @@ export interface FollowingConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: FollowingConnectionRequest
+    }
 }
 
 
@@ -18425,6 +19004,9 @@ export interface FundingLinkRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: FundingLinkRequest
+    }
 }
 
 
@@ -18436,6 +19018,9 @@ export interface GenericHovercardContextRequest{
     octicon?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GenericHovercardContextRequest
+    }
 }
 
 
@@ -18506,6 +19091,9 @@ export interface GistRequest{
     viewerHasStarred?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistRequest
+    }
 }
 
 
@@ -18566,6 +19154,9 @@ export interface GistCommentRequest{
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistCommentRequest
+    }
 }
 
 
@@ -18581,6 +19172,9 @@ export interface GistCommentConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistCommentConnectionRequest
+    }
 }
 
 
@@ -18592,6 +19186,9 @@ export interface GistCommentEdgeRequest{
     node?: GistCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistCommentEdgeRequest
+    }
 }
 
 
@@ -18607,6 +19204,9 @@ export interface GistConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistConnectionRequest
+    }
 }
 
 
@@ -18618,6 +19218,9 @@ export interface GistEdgeRequest{
     node?: GistRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistEdgeRequest
+    }
 }
 
 
@@ -18645,6 +19248,9 @@ export interface GistFileRequest{
     truncate?: (Scalars['Int'] | null)}] | boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GistFileRequest
+    }
 }
 
 
@@ -18672,6 +19278,9 @@ export interface GitActorRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GitActorRequest
+    }
 }
 
 
@@ -18691,6 +19300,9 @@ export interface GitHubMetadataRequest{
     pagesIpAddresses?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GitHubMetadataRequest
+    }
 }
 
 
@@ -18713,6 +19325,9 @@ export interface GitObjectRequest{
     on_Tree?: TreeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GitObjectRequest
+    }
 }
 
 
@@ -18740,6 +19355,9 @@ export interface GitSignatureRequest{
     on_UnknownSignature?: UnknownSignatureRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GitSignatureRequest
+    }
 }
 
 
@@ -18766,6 +19384,9 @@ export interface GpgSignatureRequest{
     wasSignedByGitHub?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: GpgSignatureRequest
+    }
 }
 
 
@@ -18784,6 +19405,9 @@ export interface HeadRefDeletedEventRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: HeadRefDeletedEventRequest
+    }
 }
 
 
@@ -18804,6 +19428,9 @@ export interface HeadRefForcePushedEventRequest{
     ref?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: HeadRefForcePushedEventRequest
+    }
 }
 
 
@@ -18818,6 +19445,9 @@ export interface HeadRefRestoredEventRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: HeadRefRestoredEventRequest
+    }
 }
 
 
@@ -18827,6 +19457,9 @@ export interface HovercardRequest{
     contexts?: HovercardContextRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: HovercardRequest
+    }
 }
 
 
@@ -18843,6 +19476,9 @@ export interface HovercardContextRequest{
     on_ViewerHovercardContext?: ViewerHovercardContextRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: HovercardContextRequest
+    }
 }
 
 
@@ -18870,6 +19506,9 @@ export interface ImportProjectPayloadRequest{
     project?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ImportProjectPayloadRequest
+    }
 }
 
 
@@ -18895,6 +19534,9 @@ export interface InviteEnterpriseAdminPayloadRequest{
     invitation?: EnterpriseAdministratorInvitationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: InviteEnterpriseAdminPayloadRequest
+    }
 }
 
 
@@ -18915,6 +19557,9 @@ export interface IpAllowListEntryRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IpAllowListEntryRequest
+    }
 }
 
 
@@ -18930,6 +19575,9 @@ export interface IpAllowListEntryConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IpAllowListEntryConnectionRequest
+    }
 }
 
 
@@ -18941,6 +19589,9 @@ export interface IpAllowListEntryEdgeRequest{
     node?: IpAllowListEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IpAllowListEntryEdgeRequest
+    }
 }
 
 
@@ -19151,6 +19802,9 @@ export interface IssueRequest{
     viewerSubscription?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueRequest
+    }
 }
 
 
@@ -19240,6 +19894,9 @@ export interface IssueCommentRequest{
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueCommentRequest
+    }
 }
 
 
@@ -19255,6 +19912,9 @@ export interface IssueCommentConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueCommentConnectionRequest
+    }
 }
 
 
@@ -19266,6 +19926,9 @@ export interface IssueCommentEdgeRequest{
     node?: IssueCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueCommentEdgeRequest
+    }
 }
 
 
@@ -19281,6 +19944,9 @@ export interface IssueConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueConnectionRequest
+    }
 }
 
 
@@ -19302,6 +19968,9 @@ export interface IssueContributionsByRepositoryRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueContributionsByRepositoryRequest
+    }
 }
 
 
@@ -19313,6 +19982,9 @@ export interface IssueEdgeRequest{
     node?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueEdgeRequest
+    }
 }
 
 
@@ -19383,6 +20055,9 @@ export interface IssueTimelineConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueTimelineConnectionRequest
+    }
 }
 
 
@@ -19430,6 +20105,9 @@ export interface IssueTimelineItemEdgeRequest{
     node?: IssueTimelineItemRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueTimelineItemEdgeRequest
+    }
 }
 
 
@@ -19496,6 +20174,9 @@ export interface IssueTimelineItemsConnectionRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueTimelineItemsConnectionRequest
+    }
 }
 
 
@@ -19507,6 +20188,9 @@ export interface IssueTimelineItemsEdgeRequest{
     node?: IssueTimelineItemsRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: IssueTimelineItemsEdgeRequest
+    }
 }
 
 
@@ -19528,6 +20212,9 @@ export interface JoinedGitHubContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: JoinedGitHubContributionRequest
+    }
 }
 
 
@@ -19592,6 +20279,9 @@ export interface LabelRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LabelRequest
+    }
 }
 
 
@@ -19607,6 +20297,9 @@ export interface LabelConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LabelConnectionRequest
+    }
 }
 
 
@@ -19618,6 +20311,9 @@ export interface LabelEdgeRequest{
     node?: LabelRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LabelEdgeRequest
+    }
 }
 
 
@@ -19647,6 +20343,9 @@ export interface LabelableRequest{
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LabelableRequest
+    }
 }
 
 
@@ -19663,6 +20362,9 @@ export interface LabeledEventRequest{
     labelable?: LabelableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LabeledEventRequest
+    }
 }
 
 
@@ -19675,6 +20377,9 @@ export interface LanguageRequest{
     name?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LanguageRequest
+    }
 }
 
 
@@ -19692,6 +20397,9 @@ export interface LanguageConnectionRequest{
     totalSize?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LanguageConnectionRequest
+    }
 }
 
 
@@ -19703,6 +20411,9 @@ export interface LanguageEdgeRequest{
     size?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LanguageEdgeRequest
+    }
 }
 
 
@@ -19747,6 +20458,9 @@ export interface LicenseRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LicenseRequest
+    }
 }
 
 
@@ -19760,6 +20474,9 @@ export interface LicenseRuleRequest{
     label?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LicenseRuleRequest
+    }
 }
 
 
@@ -19783,6 +20500,9 @@ export interface LinkRepositoryToProjectPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LinkRepositoryToProjectPayloadRequest
+    }
 }
 
 
@@ -19806,6 +20526,9 @@ export interface LockLockablePayloadRequest{
     lockedRecord?: LockableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LockLockablePayloadRequest
+    }
 }
 
 
@@ -19819,6 +20542,9 @@ export interface LockableRequest{
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LockableRequest
+    }
 }
 
 
@@ -19835,6 +20561,9 @@ export interface LockedEventRequest{
     lockable?: LockableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: LockedEventRequest
+    }
 }
 
 
@@ -19861,6 +20590,9 @@ export interface MannequinRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MannequinRequest
+    }
 }
 
 
@@ -19880,6 +20612,9 @@ export interface MarkPullRequestReadyForReviewPayloadRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MarkPullRequestReadyForReviewPayloadRequest
+    }
 }
 
 
@@ -19892,6 +20627,9 @@ export interface MarkedAsDuplicateEventRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MarkedAsDuplicateEventRequest
+    }
 }
 
 
@@ -19916,6 +20654,9 @@ export interface MarketplaceCategoryRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MarketplaceCategoryRequest
+    }
 }
 
 
@@ -20055,6 +20796,9 @@ export interface MarketplaceListingRequest{
     viewerIsListingAdmin?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MarketplaceListingRequest
+    }
 }
 
 
@@ -20070,6 +20814,9 @@ export interface MarketplaceListingConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MarketplaceListingConnectionRequest
+    }
 }
 
 
@@ -20081,6 +20828,9 @@ export interface MarketplaceListingEdgeRequest{
     node?: MarketplaceListingRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MarketplaceListingEdgeRequest
+    }
 }
 
 
@@ -20102,6 +20852,9 @@ export interface MemberStatusableRequest{
     on_Team?: TeamRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MemberStatusableRequest
+    }
 }
 
 
@@ -20150,6 +20903,9 @@ export interface MembersCanDeleteReposClearAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MembersCanDeleteReposClearAuditEntryRequest
+    }
 }
 
 
@@ -20198,6 +20954,9 @@ export interface MembersCanDeleteReposDisableAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MembersCanDeleteReposDisableAuditEntryRequest
+    }
 }
 
 
@@ -20246,6 +21005,9 @@ export interface MembersCanDeleteReposEnableAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MembersCanDeleteReposEnableAuditEntryRequest
+    }
 }
 
 
@@ -20260,6 +21022,9 @@ export interface MentionedEventRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MentionedEventRequest
+    }
 }
 
 
@@ -20285,6 +21050,9 @@ export interface MergeBranchPayloadRequest{
     mergeCommit?: CommitRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MergeBranchPayloadRequest
+    }
 }
 
 
@@ -20314,6 +21082,9 @@ export interface MergePullRequestPayloadRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MergePullRequestPayloadRequest
+    }
 }
 
 
@@ -20338,6 +21109,9 @@ export interface MergedEventRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MergedEventRequest
+    }
 }
 
 
@@ -20412,6 +21186,9 @@ export interface MilestoneRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MilestoneRequest
+    }
 }
 
 
@@ -20427,6 +21204,9 @@ export interface MilestoneConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MilestoneConnectionRequest
+    }
 }
 
 
@@ -20438,6 +21218,9 @@ export interface MilestoneEdgeRequest{
     node?: MilestoneRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MilestoneEdgeRequest
+    }
 }
 
 
@@ -20482,6 +21265,9 @@ export interface MilestonedEventRequest{
     subject?: MilestoneItemRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MilestonedEventRequest
+    }
 }
 
 
@@ -20499,6 +21285,9 @@ export interface MinimizableRequest{
     on_PullRequestReviewComment?: PullRequestReviewCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MinimizableRequest
+    }
 }
 
 
@@ -20520,6 +21309,9 @@ export interface MinimizeCommentPayloadRequest{
     minimizedComment?: MinimizableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MinimizeCommentPayloadRequest
+    }
 }
 
 
@@ -20543,6 +21335,9 @@ export interface MoveProjectCardPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MoveProjectCardPayloadRequest
+    }
 }
 
 
@@ -20564,6 +21359,9 @@ export interface MoveProjectColumnPayloadRequest{
     columnEdge?: ProjectColumnEdgeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MoveProjectColumnPayloadRequest
+    }
 }
 
 
@@ -20586,6 +21384,9 @@ export interface MovedColumnsInProjectEventRequest{
     projectColumnName?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MovedColumnsInProjectEventRequest
+    }
 }
 
 
@@ -20872,6 +21673,9 @@ export interface MutationRequest{
     updateTopics?: [{input: UpdateTopicsInput},UpdateTopicsPayloadRequest]
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: MutationRequest
+    }
 }
 
 
@@ -21071,6 +21875,9 @@ export interface NodeRequest{
     on_UserStatus?: UserStatusRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: NodeRequest
+    }
 }
 
 
@@ -21088,6 +21895,9 @@ export interface OauthApplicationAuditEntryDataRequest{
     on_OrgOauthAppAccessRequestedAuditEntry?: OrgOauthAppAccessRequestedAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OauthApplicationAuditEntryDataRequest
+    }
 }
 
 
@@ -21144,6 +21954,9 @@ export interface OauthApplicationCreateAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OauthApplicationCreateAuditEntryRequest
+    }
 }
 
 
@@ -21188,6 +22001,9 @@ export interface OrgAddBillingManagerAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgAddBillingManagerAuditEntryRequest
+    }
 }
 
 
@@ -21232,6 +22048,9 @@ export interface OrgAddMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgAddMemberAuditEntryRequest
+    }
 }
 
 
@@ -21282,6 +22101,9 @@ export interface OrgBlockUserAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgBlockUserAuditEntryRequest
+    }
 }
 
 
@@ -21324,6 +22146,9 @@ export interface OrgConfigDisableCollaboratorsOnlyAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgConfigDisableCollaboratorsOnlyAuditEntryRequest
+    }
 }
 
 
@@ -21366,6 +22191,9 @@ export interface OrgConfigEnableCollaboratorsOnlyAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgConfigEnableCollaboratorsOnlyAuditEntryRequest
+    }
 }
 
 
@@ -21410,6 +22238,9 @@ export interface OrgCreateAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgCreateAuditEntryRequest
+    }
 }
 
 
@@ -21452,6 +22283,9 @@ export interface OrgDisableOauthAppRestrictionsAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgDisableOauthAppRestrictionsAuditEntryRequest
+    }
 }
 
 
@@ -21502,6 +22336,9 @@ export interface OrgDisableSamlAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgDisableSamlAuditEntryRequest
+    }
 }
 
 
@@ -21544,6 +22381,9 @@ export interface OrgDisableTwoFactorRequirementAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgDisableTwoFactorRequirementAuditEntryRequest
+    }
 }
 
 
@@ -21586,6 +22426,9 @@ export interface OrgEnableOauthAppRestrictionsAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgEnableOauthAppRestrictionsAuditEntryRequest
+    }
 }
 
 
@@ -21636,6 +22479,9 @@ export interface OrgEnableSamlAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgEnableSamlAuditEntryRequest
+    }
 }
 
 
@@ -21678,6 +22524,9 @@ export interface OrgEnableTwoFactorRequirementAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgEnableTwoFactorRequirementAuditEntryRequest
+    }
 }
 
 
@@ -21724,6 +22573,9 @@ export interface OrgInviteMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgInviteMemberAuditEntryRequest
+    }
 }
 
 
@@ -21772,6 +22624,9 @@ export interface OrgInviteToBusinessAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgInviteToBusinessAuditEntryRequest
+    }
 }
 
 
@@ -21820,6 +22675,9 @@ export interface OrgOauthAppAccessApprovedAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgOauthAppAccessApprovedAuditEntryRequest
+    }
 }
 
 
@@ -21868,6 +22726,9 @@ export interface OrgOauthAppAccessDeniedAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgOauthAppAccessDeniedAuditEntryRequest
+    }
 }
 
 
@@ -21916,6 +22777,9 @@ export interface OrgOauthAppAccessRequestedAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgOauthAppAccessRequestedAuditEntryRequest
+    }
 }
 
 
@@ -21960,6 +22824,9 @@ export interface OrgRemoveBillingManagerAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRemoveBillingManagerAuditEntryRequest
+    }
 }
 
 
@@ -22006,6 +22873,9 @@ export interface OrgRemoveMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRemoveMemberAuditEntryRequest
+    }
 }
 
 
@@ -22052,6 +22922,9 @@ export interface OrgRemoveOutsideCollaboratorAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRemoveOutsideCollaboratorAuditEntryRequest
+    }
 }
 
 
@@ -22108,6 +22981,9 @@ export interface OrgRestoreMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRestoreMemberAuditEntryRequest
+    }
 }
 
 
@@ -22135,6 +23011,9 @@ export interface OrgRestoreMemberMembershipOrganizationAuditEntryDataRequest{
     organizationUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRestoreMemberMembershipOrganizationAuditEntryDataRequest
+    }
 }
 
 
@@ -22150,6 +23029,9 @@ export interface OrgRestoreMemberMembershipRepositoryAuditEntryDataRequest{
     repositoryUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRestoreMemberMembershipRepositoryAuditEntryDataRequest
+    }
 }
 
 
@@ -22165,6 +23047,9 @@ export interface OrgRestoreMemberMembershipTeamAuditEntryDataRequest{
     teamUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgRestoreMemberMembershipTeamAuditEntryDataRequest
+    }
 }
 
 
@@ -22215,6 +23100,9 @@ export interface OrgUnblockUserAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgUnblockUserAuditEntryRequest
+    }
 }
 
 
@@ -22261,6 +23149,9 @@ export interface OrgUpdateDefaultRepositoryPermissionAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgUpdateDefaultRepositoryPermissionAuditEntryRequest
+    }
 }
 
 
@@ -22307,6 +23198,9 @@ export interface OrgUpdateMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgUpdateMemberAuditEntryRequest
+    }
 }
 
 
@@ -22353,6 +23247,9 @@ export interface OrgUpdateMemberRepositoryCreationPermissionAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgUpdateMemberRepositoryCreationPermissionAuditEntryRequest
+    }
 }
 
 
@@ -22397,6 +23294,9 @@ export interface OrgUpdateMemberRepositoryInvitationPermissionAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrgUpdateMemberRepositoryInvitationPermissionAuditEntryRequest
+    }
 }
 
 
@@ -22739,6 +23639,9 @@ export interface OrganizationRequest{
     websiteUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationRequest
+    }
 }
 
 
@@ -22826,6 +23729,9 @@ export interface OrganizationAuditEntryConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationAuditEntryConnectionRequest
+    }
 }
 
 
@@ -22900,6 +23806,9 @@ export interface OrganizationAuditEntryDataRequest{
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationAuditEntryDataRequest
+    }
 }
 
 
@@ -22911,6 +23820,9 @@ export interface OrganizationAuditEntryEdgeRequest{
     node?: OrganizationAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationAuditEntryEdgeRequest
+    }
 }
 
 
@@ -22926,6 +23838,9 @@ export interface OrganizationConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationConnectionRequest
+    }
 }
 
 
@@ -22937,6 +23852,9 @@ export interface OrganizationEdgeRequest{
     node?: OrganizationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationEdgeRequest
+    }
 }
 
 
@@ -22967,6 +23885,9 @@ export interface OrganizationIdentityProviderRequest{
     ssoUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationIdentityProviderRequest
+    }
 }
 
 
@@ -22989,6 +23910,9 @@ export interface OrganizationInvitationRequest{
     role?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationInvitationRequest
+    }
 }
 
 
@@ -23004,6 +23928,9 @@ export interface OrganizationInvitationConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationInvitationConnectionRequest
+    }
 }
 
 
@@ -23015,6 +23942,9 @@ export interface OrganizationInvitationEdgeRequest{
     node?: OrganizationInvitationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationInvitationEdgeRequest
+    }
 }
 
 
@@ -23030,6 +23960,9 @@ export interface OrganizationMemberConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationMemberConnectionRequest
+    }
 }
 
 
@@ -23045,6 +23978,9 @@ export interface OrganizationMemberEdgeRequest{
     role?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationMemberEdgeRequest
+    }
 }
 
 
@@ -23080,6 +24016,9 @@ export interface OrganizationTeamsHovercardContextRequest{
     totalTeamCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationTeamsHovercardContextRequest
+    }
 }
 
 
@@ -23103,6 +24042,9 @@ export interface OrganizationsHovercardContextRequest{
     totalOrganizationCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: OrganizationsHovercardContextRequest
+    }
 }
 
 
@@ -23137,6 +24079,9 @@ export interface PackageRequest{
     orderBy?: (PackageVersionOrder | null)},PackageVersionConnectionRequest] | PackageVersionConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageRequest
+    }
 }
 
 
@@ -23152,6 +24097,9 @@ export interface PackageConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageConnectionRequest
+    }
 }
 
 
@@ -23163,6 +24111,9 @@ export interface PackageEdgeRequest{
     node?: PackageRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageEdgeRequest
+    }
 }
 
 
@@ -23187,6 +24138,9 @@ export interface PackageFileRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageFileRequest
+    }
 }
 
 
@@ -23202,6 +24156,9 @@ export interface PackageFileConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageFileConnectionRequest
+    }
 }
 
 
@@ -23213,6 +24170,9 @@ export interface PackageFileEdgeRequest{
     node?: PackageFileRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageFileEdgeRequest
+    }
 }
 
 
@@ -23256,6 +24216,9 @@ export interface PackageOwnerRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageOwnerRequest
+    }
 }
 
 
@@ -23265,6 +24228,9 @@ export interface PackageStatisticsRequest{
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageStatisticsRequest
+    }
 }
 
 
@@ -23277,6 +24243,9 @@ export interface PackageTagRequest{
     version?: PackageVersionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageTagRequest
+    }
 }
 
 
@@ -23313,6 +24282,9 @@ export interface PackageVersionRequest{
     version?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageVersionRequest
+    }
 }
 
 
@@ -23328,6 +24300,9 @@ export interface PackageVersionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageVersionConnectionRequest
+    }
 }
 
 
@@ -23339,6 +24314,9 @@ export interface PackageVersionEdgeRequest{
     node?: PackageVersionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageVersionEdgeRequest
+    }
 }
 
 
@@ -23356,6 +24334,9 @@ export interface PackageVersionStatisticsRequest{
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PackageVersionStatisticsRequest
+    }
 }
 
 
@@ -23371,6 +24352,9 @@ export interface PageInfoRequest{
     startCursor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PageInfoRequest
+    }
 }
 
 
@@ -23407,6 +24391,9 @@ export interface PermissionSourceRequest{
     source?: PermissionGranterRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PermissionSourceRequest
+    }
 }
 
 
@@ -23426,6 +24413,9 @@ export interface PinIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinIssuePayloadRequest
+    }
 }
 
 
@@ -23458,6 +24448,9 @@ export interface PinnableItemConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinnableItemConnectionRequest
+    }
 }
 
 
@@ -23469,6 +24462,9 @@ export interface PinnableItemEdgeRequest{
     node?: PinnableItemRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinnableItemEdgeRequest
+    }
 }
 
 
@@ -23483,6 +24479,9 @@ export interface PinnedEventRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinnedEventRequest
+    }
 }
 
 
@@ -23499,6 +24498,9 @@ export interface PinnedIssueRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinnedIssueRequest
+    }
 }
 
 
@@ -23514,6 +24516,9 @@ export interface PinnedIssueConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinnedIssueConnectionRequest
+    }
 }
 
 
@@ -23525,6 +24530,9 @@ export interface PinnedIssueEdgeRequest{
     node?: PinnedIssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PinnedIssueEdgeRequest
+    }
 }
 
 
@@ -23581,6 +24589,9 @@ export interface PrivateRepositoryForkingDisableAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PrivateRepositoryForkingDisableAuditEntryRequest
+    }
 }
 
 
@@ -23637,6 +24648,9 @@ export interface PrivateRepositoryForkingEnableAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PrivateRepositoryForkingEnableAuditEntryRequest
+    }
 }
 
 
@@ -23663,6 +24677,9 @@ export interface ProfileItemShowcaseRequest{
     last?: (Scalars['Int'] | null)},PinnableItemConnectionRequest] | PinnableItemConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProfileItemShowcaseRequest
+    }
 }
 
 
@@ -23720,6 +24737,9 @@ export interface ProfileOwnerRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProfileOwnerRequest
+    }
 }
 
 
@@ -23780,6 +24800,9 @@ export interface ProjectRequest{
     viewerCanUpdate?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectRequest
+    }
 }
 
 
@@ -23817,6 +24840,9 @@ export interface ProjectCardRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectCardRequest
+    }
 }
 
 
@@ -23832,6 +24858,9 @@ export interface ProjectCardConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectCardConnectionRequest
+    }
 }
 
 
@@ -23843,6 +24872,9 @@ export interface ProjectCardEdgeRequest{
     node?: ProjectCardRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectCardEdgeRequest
+    }
 }
 
 
@@ -23907,6 +24939,9 @@ export interface ProjectColumnRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectColumnRequest
+    }
 }
 
 
@@ -23922,6 +24957,9 @@ export interface ProjectColumnConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectColumnConnectionRequest
+    }
 }
 
 
@@ -23933,6 +24971,9 @@ export interface ProjectColumnEdgeRequest{
     node?: ProjectColumnRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectColumnEdgeRequest
+    }
 }
 
 
@@ -23958,6 +24999,9 @@ export interface ProjectConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectConnectionRequest
+    }
 }
 
 
@@ -23969,6 +25013,9 @@ export interface ProjectEdgeRequest{
     node?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectEdgeRequest
+    }
 }
 
 
@@ -24014,6 +25061,9 @@ export interface ProjectOwnerRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ProjectOwnerRequest
+    }
 }
 
 
@@ -24041,6 +25091,9 @@ export interface PublicKeyRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PublicKeyRequest
+    }
 }
 
 
@@ -24056,6 +25109,9 @@ export interface PublicKeyConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PublicKeyConnectionRequest
+    }
 }
 
 
@@ -24067,6 +25123,9 @@ export interface PublicKeyEdgeRequest{
     node?: PublicKeyRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PublicKeyEdgeRequest
+    }
 }
 
 
@@ -24371,6 +25430,9 @@ export interface PullRequestRequest{
     viewerSubscription?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestRequest
+    }
 }
 
 
@@ -24384,6 +25446,9 @@ export interface PullRequestChangedFileRequest{
     path?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestChangedFileRequest
+    }
 }
 
 
@@ -24399,6 +25464,9 @@ export interface PullRequestChangedFileConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestChangedFileConnectionRequest
+    }
 }
 
 
@@ -24410,6 +25478,9 @@ export interface PullRequestChangedFileEdgeRequest{
     node?: PullRequestChangedFileRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestChangedFileEdgeRequest
+    }
 }
 
 
@@ -24426,6 +25497,9 @@ export interface PullRequestCommitRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestCommitRequest
+    }
 }
 
 
@@ -24454,6 +25528,9 @@ export interface PullRequestCommitCommentThreadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestCommitCommentThreadRequest
+    }
 }
 
 
@@ -24469,6 +25546,9 @@ export interface PullRequestCommitConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestCommitConnectionRequest
+    }
 }
 
 
@@ -24480,6 +25560,9 @@ export interface PullRequestCommitEdgeRequest{
     node?: PullRequestCommitRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestCommitEdgeRequest
+    }
 }
 
 
@@ -24495,6 +25578,9 @@ export interface PullRequestConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestConnectionRequest
+    }
 }
 
 
@@ -24516,6 +25602,9 @@ export interface PullRequestContributionsByRepositoryRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestContributionsByRepositoryRequest
+    }
 }
 
 
@@ -24527,6 +25616,9 @@ export interface PullRequestEdgeRequest{
     node?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestEdgeRequest
+    }
 }
 
 
@@ -24639,6 +25731,9 @@ export interface PullRequestReviewRequest{
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewRequest
+    }
 }
 
 
@@ -24745,6 +25840,9 @@ export interface PullRequestReviewCommentRequest{
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewCommentRequest
+    }
 }
 
 
@@ -24760,6 +25858,9 @@ export interface PullRequestReviewCommentConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewCommentConnectionRequest
+    }
 }
 
 
@@ -24771,6 +25872,9 @@ export interface PullRequestReviewCommentEdgeRequest{
     node?: PullRequestReviewCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewCommentEdgeRequest
+    }
 }
 
 
@@ -24786,6 +25890,9 @@ export interface PullRequestReviewConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewConnectionRequest
+    }
 }
 
 
@@ -24807,6 +25914,9 @@ export interface PullRequestReviewContributionsByRepositoryRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewContributionsByRepositoryRequest
+    }
 }
 
 
@@ -24818,6 +25928,9 @@ export interface PullRequestReviewEdgeRequest{
     node?: PullRequestReviewRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewEdgeRequest
+    }
 }
 
 
@@ -24862,6 +25975,9 @@ export interface PullRequestReviewThreadRequest{
     viewerCanUnresolve?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewThreadRequest
+    }
 }
 
 
@@ -24877,6 +25993,9 @@ export interface PullRequestReviewThreadConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewThreadConnectionRequest
+    }
 }
 
 
@@ -24888,6 +26007,9 @@ export interface PullRequestReviewThreadEdgeRequest{
     node?: PullRequestReviewThreadRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestReviewThreadEdgeRequest
+    }
 }
 
 
@@ -24901,6 +26023,9 @@ export interface PullRequestRevisionMarkerRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestRevisionMarkerRequest
+    }
 }
 
 
@@ -24916,6 +26041,9 @@ export interface PullRequestTimelineConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestTimelineConnectionRequest
+    }
 }
 
 
@@ -24976,6 +26104,9 @@ export interface PullRequestTimelineItemEdgeRequest{
     node?: PullRequestTimelineItemRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestTimelineItemEdgeRequest
+    }
 }
 
 
@@ -25062,6 +26193,9 @@ export interface PullRequestTimelineItemsConnectionRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestTimelineItemsConnectionRequest
+    }
 }
 
 
@@ -25073,6 +26207,9 @@ export interface PullRequestTimelineItemsEdgeRequest{
     node?: PullRequestTimelineItemsRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PullRequestTimelineItemsEdgeRequest
+    }
 }
 
 
@@ -25091,6 +26228,9 @@ export interface PushRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PushRequest
+    }
 }
 
 
@@ -25103,6 +26243,9 @@ export interface PushAllowanceRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PushAllowanceRequest
+    }
 }
 
 
@@ -25139,6 +26282,9 @@ export interface PushAllowanceConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PushAllowanceConnectionRequest
+    }
 }
 
 
@@ -25150,6 +26296,9 @@ export interface PushAllowanceEdgeRequest{
     node?: PushAllowanceRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: PushAllowanceEdgeRequest
+    }
 }
 
 
@@ -25344,6 +26493,9 @@ export interface QueryRequest{
     viewer?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: QueryRequest
+    }
 }
 
 
@@ -25361,6 +26513,9 @@ export interface RateLimitRequest{
     resetAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RateLimitRequest
+    }
 }
 
 
@@ -25397,6 +26552,9 @@ export interface ReactableRequest{
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactableRequest
+    }
 }
 
 
@@ -25412,6 +26570,9 @@ export interface ReactingUserConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactingUserConnectionRequest
+    }
 }
 
 
@@ -25424,6 +26585,9 @@ export interface ReactingUserEdgeRequest{
     reactedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactingUserEdgeRequest
+    }
 }
 
 
@@ -25442,6 +26606,9 @@ export interface ReactionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactionRequest
+    }
 }
 
 
@@ -25459,6 +26626,9 @@ export interface ReactionConnectionRequest{
     viewerHasReacted?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactionConnectionRequest
+    }
 }
 
 
@@ -25470,6 +26640,9 @@ export interface ReactionEdgeRequest{
     node?: ReactionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactionEdgeRequest
+    }
 }
 
 
@@ -25495,6 +26668,9 @@ export interface ReactionGroupRequest{
     viewerHasReacted?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReactionGroupRequest
+    }
 }
 
 
@@ -25521,6 +26697,9 @@ export interface ReadyForReviewEventRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReadyForReviewEventRequest
+    }
 }
 
 
@@ -25563,6 +26742,9 @@ export interface RefRequest{
     target?: GitObjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RefRequest
+    }
 }
 
 
@@ -25578,6 +26760,9 @@ export interface RefConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RefConnectionRequest
+    }
 }
 
 
@@ -25589,6 +26774,9 @@ export interface RefEdgeRequest{
     node?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RefEdgeRequest
+    }
 }
 
 
@@ -25631,6 +26819,9 @@ export interface ReferencedEventRequest{
     subject?: ReferencedSubjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReferencedEventRequest
+    }
 }
 
 
@@ -25670,6 +26861,9 @@ export interface RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadRequest
     identityProvider?: EnterpriseIdentityProviderRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadRequest
+    }
 }
 
 
@@ -25822,6 +27016,9 @@ export interface RegistryPackageRequest{
     metadatum: RegistryPackageMetadatum},RegistryPackageVersionConnectionRequest]
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageRequest
+    }
 }
 
 
@@ -25837,6 +27034,9 @@ export interface RegistryPackageConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageConnectionRequest
+    }
 }
 
 
@@ -25860,6 +27060,9 @@ export interface RegistryPackageDependencyRequest{
     version?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageDependencyRequest
+    }
 }
 
 
@@ -25875,6 +27078,9 @@ export interface RegistryPackageDependencyConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageDependencyConnectionRequest
+    }
 }
 
 
@@ -25886,6 +27092,9 @@ export interface RegistryPackageDependencyEdgeRequest{
     node?: RegistryPackageDependencyRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageDependencyEdgeRequest
+    }
 }
 
 
@@ -25897,6 +27106,9 @@ export interface RegistryPackageEdgeRequest{
     node?: RegistryPackageRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageEdgeRequest
+    }
 }
 
 
@@ -25952,6 +27164,9 @@ export interface RegistryPackageFileRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageFileRequest
+    }
 }
 
 
@@ -25967,6 +27182,9 @@ export interface RegistryPackageFileConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageFileConnectionRequest
+    }
 }
 
 
@@ -25978,6 +27196,9 @@ export interface RegistryPackageFileEdgeRequest{
     node?: RegistryPackageFileRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageFileEdgeRequest
+    }
 }
 
 
@@ -26024,6 +27245,9 @@ export interface RegistryPackageOwnerRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageOwnerRequest
+    }
 }
 
 
@@ -26052,6 +27276,9 @@ export interface RegistryPackageSearchRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageSearchRequest
+    }
 }
 
 
@@ -26084,6 +27311,9 @@ export interface RegistryPackageStatisticsRequest{
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageStatisticsRequest
+    }
 }
 
 
@@ -26102,6 +27332,9 @@ export interface RegistryPackageTagRequest{
     version?: RegistryPackageVersionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageTagRequest
+    }
 }
 
 
@@ -26117,6 +27350,9 @@ export interface RegistryPackageTagConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageTagConnectionRequest
+    }
 }
 
 
@@ -26128,6 +27364,9 @@ export interface RegistryPackageTagEdgeRequest{
     node?: RegistryPackageTagRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageTagEdgeRequest
+    }
 }
 
 
@@ -26251,6 +27490,9 @@ export interface RegistryPackageVersionRequest{
     viewerCanEdit?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageVersionRequest
+    }
 }
 
 
@@ -26266,6 +27508,9 @@ export interface RegistryPackageVersionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageVersionConnectionRequest
+    }
 }
 
 
@@ -26277,6 +27522,9 @@ export interface RegistryPackageVersionEdgeRequest{
     node?: RegistryPackageVersionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageVersionEdgeRequest
+    }
 }
 
 
@@ -26309,6 +27557,9 @@ export interface RegistryPackageVersionStatisticsRequest{
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RegistryPackageVersionStatisticsRequest
+    }
 }
 
 
@@ -26359,6 +27610,9 @@ export interface ReleaseRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReleaseRequest
+    }
 }
 
 
@@ -26387,6 +27641,9 @@ export interface ReleaseAssetRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReleaseAssetRequest
+    }
 }
 
 
@@ -26402,6 +27659,9 @@ export interface ReleaseAssetConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReleaseAssetConnectionRequest
+    }
 }
 
 
@@ -26413,6 +27673,9 @@ export interface ReleaseAssetEdgeRequest{
     node?: ReleaseAssetRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReleaseAssetEdgeRequest
+    }
 }
 
 
@@ -26428,6 +27691,9 @@ export interface ReleaseConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReleaseConnectionRequest
+    }
 }
 
 
@@ -26439,6 +27705,9 @@ export interface ReleaseEdgeRequest{
     node?: ReleaseRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReleaseEdgeRequest
+    }
 }
 
 
@@ -26468,6 +27737,9 @@ export interface RemoveAssigneesFromAssignablePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveAssigneesFromAssignablePayloadRequest
+    }
 }
 
 
@@ -26495,6 +27767,9 @@ export interface RemoveEnterpriseAdminPayloadRequest{
     viewer?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveEnterpriseAdminPayloadRequest
+    }
 }
 
 
@@ -26514,6 +27789,9 @@ export interface RemoveEnterpriseIdentityProviderPayloadRequest{
     identityProvider?: EnterpriseIdentityProviderRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveEnterpriseIdentityProviderPayloadRequest
+    }
 }
 
 
@@ -26539,6 +27817,9 @@ export interface RemoveEnterpriseOrganizationPayloadRequest{
     viewer?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveEnterpriseOrganizationPayloadRequest
+    }
 }
 
 
@@ -26560,6 +27841,9 @@ export interface RemoveLabelsFromLabelablePayloadRequest{
     labelable?: LabelableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveLabelsFromLabelablePayloadRequest
+    }
 }
 
 
@@ -26581,6 +27865,9 @@ export interface RemoveOutsideCollaboratorPayloadRequest{
     removedUser?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveOutsideCollaboratorPayloadRequest
+    }
 }
 
 
@@ -26604,6 +27891,9 @@ export interface RemoveReactionPayloadRequest{
     subject?: ReactableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveReactionPayloadRequest
+    }
 }
 
 
@@ -26623,6 +27913,9 @@ export interface RemoveStarPayloadRequest{
     starrable?: StarrableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemoveStarPayloadRequest
+    }
 }
 
 
@@ -26641,6 +27934,9 @@ export interface RemovedFromProjectEventRequest{
     projectColumnName?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RemovedFromProjectEventRequest
+    }
 }
 
 
@@ -26659,6 +27955,9 @@ export interface RenamedTitleEventRequest{
     subject?: RenamedTitleSubjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RenamedTitleEventRequest
+    }
 }
 
 
@@ -26698,6 +27997,9 @@ export interface ReopenIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReopenIssuePayloadRequest
+    }
 }
 
 
@@ -26717,6 +28019,9 @@ export interface ReopenPullRequestPayloadRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReopenPullRequestPayloadRequest
+    }
 }
 
 
@@ -26731,6 +28036,9 @@ export interface ReopenedEventRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReopenedEventRequest
+    }
 }
 
 
@@ -26783,6 +28091,9 @@ export interface RepoAccessAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoAccessAuditEntryRequest
+    }
 }
 
 
@@ -26835,6 +28146,9 @@ export interface RepoAddMemberAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoAddMemberAuditEntryRequest
+    }
 }
 
 
@@ -26889,6 +28203,9 @@ export interface RepoAddTopicAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoAddTopicAuditEntryRequest
+    }
 }
 
 
@@ -26941,6 +28258,9 @@ export interface RepoArchivedAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoArchivedAuditEntryRequest
+    }
 }
 
 
@@ -26995,6 +28315,9 @@ export interface RepoChangeMergeSettingAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoChangeMergeSettingAuditEntryRequest
+    }
 }
 
 
@@ -27045,6 +28368,9 @@ export interface RepoConfigDisableAnonymousGitAccessAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigDisableAnonymousGitAccessAuditEntryRequest
+    }
 }
 
 
@@ -27095,6 +28421,9 @@ export interface RepoConfigDisableCollaboratorsOnlyAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigDisableCollaboratorsOnlyAuditEntryRequest
+    }
 }
 
 
@@ -27145,6 +28474,9 @@ export interface RepoConfigDisableContributorsOnlyAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigDisableContributorsOnlyAuditEntryRequest
+    }
 }
 
 
@@ -27195,6 +28527,9 @@ export interface RepoConfigDisableSockpuppetDisallowedAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigDisableSockpuppetDisallowedAuditEntryRequest
+    }
 }
 
 
@@ -27245,6 +28580,9 @@ export interface RepoConfigEnableAnonymousGitAccessAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigEnableAnonymousGitAccessAuditEntryRequest
+    }
 }
 
 
@@ -27295,6 +28633,9 @@ export interface RepoConfigEnableCollaboratorsOnlyAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigEnableCollaboratorsOnlyAuditEntryRequest
+    }
 }
 
 
@@ -27345,6 +28686,9 @@ export interface RepoConfigEnableContributorsOnlyAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigEnableContributorsOnlyAuditEntryRequest
+    }
 }
 
 
@@ -27395,6 +28739,9 @@ export interface RepoConfigEnableSockpuppetDisallowedAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigEnableSockpuppetDisallowedAuditEntryRequest
+    }
 }
 
 
@@ -27445,6 +28792,9 @@ export interface RepoConfigLockAnonymousGitAccessAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigLockAnonymousGitAccessAuditEntryRequest
+    }
 }
 
 
@@ -27495,6 +28845,9 @@ export interface RepoConfigUnlockAnonymousGitAccessAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoConfigUnlockAnonymousGitAccessAuditEntryRequest
+    }
 }
 
 
@@ -27551,6 +28904,9 @@ export interface RepoCreateAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoCreateAuditEntryRequest
+    }
 }
 
 
@@ -27603,6 +28959,9 @@ export interface RepoDestroyAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoDestroyAuditEntryRequest
+    }
 }
 
 
@@ -27655,6 +29014,9 @@ export interface RepoRemoveMemberAuditEntryRequest{
     visibility?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoRemoveMemberAuditEntryRequest
+    }
 }
 
 
@@ -27709,6 +29071,9 @@ export interface RepoRemoveTopicAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepoRemoveTopicAuditEntryRequest
+    }
 }
 
 
@@ -28235,6 +29600,9 @@ export interface RepositoryRequest{
     last?: (Scalars['Int'] | null)},UserConnectionRequest] | UserConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryRequest
+    }
 }
 
 
@@ -28274,6 +29642,9 @@ export interface RepositoryAuditEntryDataRequest{
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryAuditEntryDataRequest
+    }
 }
 
 
@@ -28289,6 +29660,9 @@ export interface RepositoryCollaboratorConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryCollaboratorConnectionRequest
+    }
 }
 
 
@@ -28309,6 +29683,9 @@ export interface RepositoryCollaboratorEdgeRequest{
     permissionSources?: PermissionSourceRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryCollaboratorEdgeRequest
+    }
 }
 
 
@@ -28326,6 +29703,9 @@ export interface RepositoryConnectionRequest{
     totalDiskUsage?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryConnectionRequest
+    }
 }
 
 
@@ -28337,6 +29717,9 @@ export interface RepositoryEdgeRequest{
     node?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryEdgeRequest
+    }
 }
 
 
@@ -28401,6 +29784,9 @@ export interface RepositoryInfoRequest{
     on_Repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryInfoRequest
+    }
 }
 
 
@@ -28425,6 +29811,9 @@ export interface RepositoryInvitationRequest{
     repository?: RepositoryInfoRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryInvitationRequest
+    }
 }
 
 
@@ -28440,6 +29829,9 @@ export interface RepositoryInvitationConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryInvitationConnectionRequest
+    }
 }
 
 
@@ -28451,6 +29843,9 @@ export interface RepositoryInvitationEdgeRequest{
     node?: RepositoryInvitationRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryInvitationEdgeRequest
+    }
 }
 
 
@@ -28477,6 +29872,9 @@ export interface RepositoryNodeRequest{
     on_RepositoryVulnerabilityAlert?: RepositoryVulnerabilityAlertRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryNodeRequest
+    }
 }
 
 
@@ -28539,6 +29937,9 @@ export interface RepositoryOwnerRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryOwnerRequest
+    }
 }
 
 
@@ -28553,6 +29954,9 @@ export interface RepositoryTopicRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryTopicRequest
+    }
 }
 
 
@@ -28568,6 +29972,9 @@ export interface RepositoryTopicConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryTopicConnectionRequest
+    }
 }
 
 
@@ -28579,6 +29986,9 @@ export interface RepositoryTopicEdgeRequest{
     node?: RepositoryTopicRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryTopicEdgeRequest
+    }
 }
 
 
@@ -28627,6 +30037,9 @@ export interface RepositoryVisibilityChangeDisableAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryVisibilityChangeDisableAuditEntryRequest
+    }
 }
 
 
@@ -28675,6 +30088,9 @@ export interface RepositoryVisibilityChangeEnableAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryVisibilityChangeEnableAuditEntryRequest
+    }
 }
 
 
@@ -28703,6 +30119,9 @@ export interface RepositoryVulnerabilityAlertRequest{
     vulnerableRequirements?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryVulnerabilityAlertRequest
+    }
 }
 
 
@@ -28718,6 +30137,9 @@ export interface RepositoryVulnerabilityAlertConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryVulnerabilityAlertConnectionRequest
+    }
 }
 
 
@@ -28729,6 +30151,9 @@ export interface RepositoryVulnerabilityAlertEdgeRequest{
     node?: RepositoryVulnerabilityAlertRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RepositoryVulnerabilityAlertEdgeRequest
+    }
 }
 
 
@@ -28758,6 +30183,9 @@ export interface RequestReviewsPayloadRequest{
     requestedReviewersEdge?: UserEdgeRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RequestReviewsPayloadRequest
+    }
 }
 
 
@@ -28800,6 +30228,9 @@ export interface RerequestCheckSuitePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RerequestCheckSuitePayloadRequest
+    }
 }
 
 
@@ -28819,6 +30250,9 @@ export interface ResolveReviewThreadPayloadRequest{
     thread?: PullRequestReviewThreadRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ResolveReviewThreadPayloadRequest
+    }
 }
 
 
@@ -28840,6 +30274,9 @@ export interface RestrictedContributionRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: RestrictedContributionRequest
+    }
 }
 
 
@@ -28852,6 +30289,9 @@ export interface ReviewDismissalAllowanceRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewDismissalAllowanceRequest
+    }
 }
 
 
@@ -28887,6 +30327,9 @@ export interface ReviewDismissalAllowanceConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewDismissalAllowanceConnectionRequest
+    }
 }
 
 
@@ -28898,6 +30341,9 @@ export interface ReviewDismissalAllowanceEdgeRequest{
     node?: ReviewDismissalAllowanceRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewDismissalAllowanceEdgeRequest
+    }
 }
 
 
@@ -28928,6 +30374,9 @@ export interface ReviewDismissedEventRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewDismissedEventRequest
+    }
 }
 
 
@@ -28942,6 +30391,9 @@ export interface ReviewRequestRequest{
     requestedReviewer?: RequestedReviewerRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewRequestRequest
+    }
 }
 
 
@@ -28957,6 +30409,9 @@ export interface ReviewRequestConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewRequestConnectionRequest
+    }
 }
 
 
@@ -28968,6 +30423,9 @@ export interface ReviewRequestEdgeRequest{
     node?: ReviewRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewRequestEdgeRequest
+    }
 }
 
 
@@ -28984,6 +30442,9 @@ export interface ReviewRequestRemovedEventRequest{
     requestedReviewer?: RequestedReviewerRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewRequestRemovedEventRequest
+    }
 }
 
 
@@ -29000,6 +30461,9 @@ export interface ReviewRequestedEventRequest{
     requestedReviewer?: RequestedReviewerRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewRequestedEventRequest
+    }
 }
 
 
@@ -29016,6 +30480,9 @@ export interface ReviewStatusHovercardContextRequest{
     reviewDecision?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ReviewStatusHovercardContextRequest
+    }
 }
 
 
@@ -29034,6 +30501,9 @@ export interface SavedReplyRequest{
     user?: ActorRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SavedReplyRequest
+    }
 }
 
 
@@ -29049,6 +30519,9 @@ export interface SavedReplyConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SavedReplyConnectionRequest
+    }
 }
 
 
@@ -29060,6 +30533,9 @@ export interface SavedReplyEdgeRequest{
     node?: SavedReplyRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SavedReplyEdgeRequest
+    }
 }
 
 
@@ -29127,6 +30603,9 @@ export interface SearchResultItemConnectionRequest{
     wikiCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SearchResultItemConnectionRequest
+    }
 }
 
 
@@ -29140,6 +30619,9 @@ export interface SearchResultItemEdgeRequest{
     textMatches?: TextMatchRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SearchResultItemEdgeRequest
+    }
 }
 
 
@@ -29190,6 +30672,9 @@ export interface SecurityAdvisoryRequest{
     withdrawnAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryRequest
+    }
 }
 
 
@@ -29205,6 +30690,9 @@ export interface SecurityAdvisoryConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryConnectionRequest
+    }
 }
 
 
@@ -29216,6 +30704,9 @@ export interface SecurityAdvisoryEdgeRequest{
     node?: SecurityAdvisoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryEdgeRequest
+    }
 }
 
 
@@ -29227,6 +30718,9 @@ export interface SecurityAdvisoryIdentifierRequest{
     value?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryIdentifierRequest
+    }
 }
 
 
@@ -29254,6 +30748,9 @@ export interface SecurityAdvisoryPackageRequest{
     name?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryPackageRequest
+    }
 }
 
 
@@ -29263,6 +30760,9 @@ export interface SecurityAdvisoryPackageVersionRequest{
     identifier?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryPackageVersionRequest
+    }
 }
 
 
@@ -29272,6 +30772,9 @@ export interface SecurityAdvisoryReferenceRequest{
     url?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityAdvisoryReferenceRequest
+    }
 }
 
 
@@ -29299,6 +30802,9 @@ export interface SecurityVulnerabilityRequest{
     vulnerableVersionRange?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityVulnerabilityRequest
+    }
 }
 
 
@@ -29314,6 +30820,9 @@ export interface SecurityVulnerabilityConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityVulnerabilityConnectionRequest
+    }
 }
 
 
@@ -29325,6 +30834,9 @@ export interface SecurityVulnerabilityEdgeRequest{
     node?: SecurityVulnerabilityRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SecurityVulnerabilityEdgeRequest
+    }
 }
 
 
@@ -29362,6 +30874,9 @@ export interface SetEnterpriseIdentityProviderPayloadRequest{
     identityProvider?: EnterpriseIdentityProviderRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SetEnterpriseIdentityProviderPayloadRequest
+    }
 }
 
 
@@ -29386,6 +30901,9 @@ export interface SmimeSignatureRequest{
     wasSignedByGitHub?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SmimeSignatureRequest
+    }
 }
 
 
@@ -29448,6 +30966,9 @@ export interface SponsorableRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorableRequest
+    }
 }
 
 
@@ -29480,6 +31001,9 @@ export interface SponsorsListingRequest{
     orderBy?: (SponsorsTierOrder | null)},SponsorsTierConnectionRequest] | SponsorsTierConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorsListingRequest
+    }
 }
 
 
@@ -29506,6 +31030,9 @@ export interface SponsorsTierRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorsTierRequest
+    }
 }
 
 
@@ -29530,6 +31057,9 @@ export interface SponsorsTierAdminInfoRequest{
     orderBy?: (SponsorshipOrder | null)},SponsorshipConnectionRequest] | SponsorshipConnectionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorsTierAdminInfoRequest
+    }
 }
 
 
@@ -29545,6 +31075,9 @@ export interface SponsorsTierConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorsTierConnectionRequest
+    }
 }
 
 
@@ -29556,6 +31089,9 @@ export interface SponsorsTierEdgeRequest{
     node?: SponsorsTierRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorsTierEdgeRequest
+    }
 }
 
 
@@ -29592,6 +31128,9 @@ export interface SponsorshipRequest{
     tier?: SponsorsTierRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorshipRequest
+    }
 }
 
 
@@ -29607,6 +31146,9 @@ export interface SponsorshipConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorshipConnectionRequest
+    }
 }
 
 
@@ -29618,6 +31160,9 @@ export interface SponsorshipEdgeRequest{
     node?: SponsorshipRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SponsorshipEdgeRequest
+    }
 }
 
 
@@ -29649,6 +31194,9 @@ export interface StargazerConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StargazerConnectionRequest
+    }
 }
 
 
@@ -29661,6 +31209,9 @@ export interface StargazerEdgeRequest{
     starredAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StargazerEdgeRequest
+    }
 }
 
 
@@ -29686,6 +31237,9 @@ export interface StarrableRequest{
     on_Topic?: TopicRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StarrableRequest
+    }
 }
 
 
@@ -29703,6 +31257,9 @@ export interface StarredRepositoryConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StarredRepositoryConnectionRequest
+    }
 }
 
 
@@ -29715,6 +31272,9 @@ export interface StarredRepositoryEdgeRequest{
     starredAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StarredRepositoryEdgeRequest
+    }
 }
 
 
@@ -29733,6 +31293,9 @@ export interface StatusRequest{
     state?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StatusRequest
+    }
 }
 
 
@@ -29755,6 +31318,9 @@ export interface StatusCheckRollupRequest{
     state?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StatusCheckRollupRequest
+    }
 }
 
 
@@ -29780,6 +31346,9 @@ export interface StatusCheckRollupContextConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StatusCheckRollupContextConnectionRequest
+    }
 }
 
 
@@ -29791,6 +31360,9 @@ export interface StatusCheckRollupContextEdgeRequest{
     node?: StatusCheckRollupContextRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StatusCheckRollupContextEdgeRequest
+    }
 }
 
 
@@ -29817,6 +31389,9 @@ export interface StatusContextRequest{
     targetUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: StatusContextRequest
+    }
 }
 
 
@@ -29842,6 +31417,9 @@ export interface SubmitPullRequestReviewPayloadRequest{
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SubmitPullRequestReviewPayloadRequest
+    }
 }
 
 
@@ -29859,6 +31437,9 @@ export interface SubmoduleRequest{
     subprojectCommitOid?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SubmoduleRequest
+    }
 }
 
 
@@ -29874,6 +31455,9 @@ export interface SubmoduleConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SubmoduleConnectionRequest
+    }
 }
 
 
@@ -29885,6 +31469,9 @@ export interface SubmoduleEdgeRequest{
     node?: SubmoduleRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SubmoduleEdgeRequest
+    }
 }
 
 
@@ -29903,6 +31490,9 @@ export interface SubscribableRequest{
     on_TeamDiscussion?: TeamDiscussionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SubscribableRequest
+    }
 }
 
 
@@ -29917,6 +31507,9 @@ export interface SubscribedEventRequest{
     subscribable?: SubscribableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SubscribedEventRequest
+    }
 }
 
 
@@ -29930,6 +31523,9 @@ export interface SuggestedReviewerRequest{
     reviewer?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: SuggestedReviewerRequest
+    }
 }
 
 
@@ -29956,6 +31552,9 @@ export interface TagRequest{
     target?: GitObjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TagRequest
+    }
 }
 
 
@@ -30126,6 +31725,9 @@ export interface TeamRequest{
     viewerSubscription?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamRequest
+    }
 }
 
 
@@ -30178,6 +31780,9 @@ export interface TeamAddMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamAddMemberAuditEntryRequest
+    }
 }
 
 
@@ -30238,6 +31843,9 @@ export interface TeamAddRepositoryAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamAddRepositoryAuditEntryRequest
+    }
 }
 
 
@@ -30259,6 +31867,9 @@ export interface TeamAuditEntryDataRequest{
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamAuditEntryDataRequest
+    }
 }
 
 
@@ -30327,6 +31938,9 @@ export interface TeamChangeParentTeamAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamChangeParentTeamAuditEntryRequest
+    }
 }
 
 
@@ -30342,6 +31956,9 @@ export interface TeamConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamConnectionRequest
+    }
 }
 
 
@@ -30452,6 +32069,9 @@ export interface TeamDiscussionRequest{
     viewerSubscription?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamDiscussionRequest
+    }
 }
 
 
@@ -30532,6 +32152,9 @@ export interface TeamDiscussionCommentRequest{
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamDiscussionCommentRequest
+    }
 }
 
 
@@ -30547,6 +32170,9 @@ export interface TeamDiscussionCommentConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamDiscussionCommentConnectionRequest
+    }
 }
 
 
@@ -30558,6 +32184,9 @@ export interface TeamDiscussionCommentEdgeRequest{
     node?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamDiscussionCommentEdgeRequest
+    }
 }
 
 
@@ -30581,6 +32210,9 @@ export interface TeamDiscussionConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamDiscussionConnectionRequest
+    }
 }
 
 
@@ -30592,6 +32224,9 @@ export interface TeamDiscussionEdgeRequest{
     node?: TeamDiscussionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamDiscussionEdgeRequest
+    }
 }
 
 
@@ -30611,6 +32246,9 @@ export interface TeamEdgeRequest{
     node?: TeamRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamEdgeRequest
+    }
 }
 
 
@@ -30626,6 +32264,9 @@ export interface TeamMemberConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamMemberConnectionRequest
+    }
 }
 
 
@@ -30642,6 +32283,9 @@ export interface TeamMemberEdgeRequest{
     role?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamMemberEdgeRequest
+    }
 }
 
 
@@ -30710,6 +32354,9 @@ export interface TeamRemoveMemberAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamRemoveMemberAuditEntryRequest
+    }
 }
 
 
@@ -30770,6 +32417,9 @@ export interface TeamRemoveRepositoryAuditEntryRequest{
     userUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamRemoveRepositoryAuditEntryRequest
+    }
 }
 
 
@@ -30785,6 +32435,9 @@ export interface TeamRepositoryConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamRepositoryConnectionRequest
+    }
 }
 
 
@@ -30803,6 +32456,9 @@ export interface TeamRepositoryEdgeRequest{
     permission?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TeamRepositoryEdgeRequest
+    }
 }
 
 
@@ -30824,6 +32480,9 @@ export interface TextMatchRequest{
     property?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TextMatchRequest
+    }
 }
 
 
@@ -30837,6 +32496,9 @@ export interface TextMatchHighlightRequest{
     text?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TextMatchHighlightRequest
+    }
 }
 
 
@@ -30868,6 +32530,9 @@ export interface TopicRequest{
     viewerHasStarred?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TopicRequest
+    }
 }
 
 
@@ -30881,6 +32546,9 @@ export interface TopicAuditEntryDataRequest{
     on_RepoRemoveTopicAuditEntry?: RepoRemoveTopicAuditEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TopicAuditEntryDataRequest
+    }
 }
 
 
@@ -30896,6 +32564,9 @@ export interface TopicConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TopicConnectionRequest
+    }
 }
 
 
@@ -30907,6 +32578,9 @@ export interface TopicEdgeRequest{
     node?: TopicRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TopicEdgeRequest
+    }
 }
 
 
@@ -30928,6 +32602,9 @@ export interface TransferIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TransferIssuePayloadRequest
+    }
 }
 
 
@@ -30944,6 +32621,9 @@ export interface TransferredEventRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TransferredEventRequest
+    }
 }
 
 
@@ -30964,6 +32644,9 @@ export interface TreeRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TreeRequest
+    }
 }
 
 
@@ -30985,6 +32668,9 @@ export interface TreeEntryRequest{
     type?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: TreeEntryRequest
+    }
 }
 
 
@@ -31004,6 +32690,9 @@ export interface UnarchiveRepositoryPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnarchiveRepositoryPayloadRequest
+    }
 }
 
 
@@ -31025,6 +32714,9 @@ export interface UnassignedEventRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnassignedEventRequest
+    }
 }
 
 
@@ -31044,6 +32736,9 @@ export interface UnfollowUserPayloadRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnfollowUserPayloadRequest
+    }
 }
 
 
@@ -31077,6 +32772,9 @@ export interface UniformResourceLocatableRequest{
     on_User?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UniformResourceLocatableRequest
+    }
 }
 
 
@@ -31101,6 +32799,9 @@ export interface UnknownSignatureRequest{
     wasSignedByGitHub?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnknownSignatureRequest
+    }
 }
 
 
@@ -31117,6 +32818,9 @@ export interface UnlabeledEventRequest{
     labelable?: LabelableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnlabeledEventRequest
+    }
 }
 
 
@@ -31140,6 +32844,9 @@ export interface UnlinkRepositoryFromProjectPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnlinkRepositoryFromProjectPayloadRequest
+    }
 }
 
 
@@ -31161,6 +32868,9 @@ export interface UnlockLockablePayloadRequest{
     unlockedRecord?: LockableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnlockLockablePayloadRequest
+    }
 }
 
 
@@ -31175,6 +32885,9 @@ export interface UnlockedEventRequest{
     lockable?: LockableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnlockedEventRequest
+    }
 }
 
 
@@ -31196,6 +32909,9 @@ export interface UnmarkIssueAsDuplicatePayloadRequest{
     duplicate?: IssueOrPullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnmarkIssueAsDuplicatePayloadRequest
+    }
 }
 
 
@@ -31208,6 +32924,9 @@ export interface UnmarkedAsDuplicateEventRequest{
     id?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnmarkedAsDuplicateEventRequest
+    }
 }
 
 
@@ -31227,6 +32946,9 @@ export interface UnminimizeCommentPayloadRequest{
     unminimizedComment?: MinimizableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnminimizeCommentPayloadRequest
+    }
 }
 
 
@@ -31246,6 +32968,9 @@ export interface UnpinIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnpinIssuePayloadRequest
+    }
 }
 
 
@@ -31260,6 +32985,9 @@ export interface UnpinnedEventRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnpinnedEventRequest
+    }
 }
 
 
@@ -31279,6 +33007,9 @@ export interface UnresolveReviewThreadPayloadRequest{
     thread?: PullRequestReviewThreadRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnresolveReviewThreadPayloadRequest
+    }
 }
 
 
@@ -31293,6 +33024,9 @@ export interface UnsubscribedEventRequest{
     subscribable?: SubscribableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UnsubscribedEventRequest
+    }
 }
 
 
@@ -31312,6 +33046,9 @@ export interface UpdatableRequest{
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdatableRequest
+    }
 }
 
 
@@ -31330,6 +33067,9 @@ export interface UpdatableCommentRequest{
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdatableCommentRequest
+    }
 }
 
 
@@ -31377,6 +33117,9 @@ export interface UpdateBranchProtectionRulePayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateBranchProtectionRulePayloadRequest
+    }
 }
 
 
@@ -31416,6 +33159,9 @@ export interface UpdateCheckRunPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateCheckRunPayloadRequest
+    }
 }
 
 
@@ -31437,6 +33183,9 @@ export interface UpdateCheckSuitePreferencesPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateCheckSuitePreferencesPayloadRequest
+    }
 }
 
 
@@ -31460,6 +33209,9 @@ export interface UpdateEnterpriseActionExecutionCapabilitySettingPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseActionExecutionCapabilitySettingPayloadRequest
+    }
 }
 
 
@@ -31483,6 +33235,9 @@ export interface UpdateEnterpriseAdministratorRolePayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseAdministratorRolePayloadRequest
+    }
 }
 
 
@@ -31506,6 +33261,9 @@ export interface UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadRequ
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadRequest
+    }
 }
 
 
@@ -31529,6 +33287,9 @@ export interface UpdateEnterpriseDefaultRepositoryPermissionSettingPayloadReques
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseDefaultRepositoryPermissionSettingPayloadRequest
+    }
 }
 
 
@@ -31552,6 +33313,9 @@ export interface UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayl
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadRequest
+    }
 }
 
 
@@ -31586,6 +33350,9 @@ export interface UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadReque
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadRequest
+    }
 }
 
 
@@ -31609,6 +33376,9 @@ export interface UpdateEnterpriseMembersCanDeleteIssuesSettingPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanDeleteIssuesSettingPayloadRequest
+    }
 }
 
 
@@ -31632,6 +33402,9 @@ export interface UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadReque
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadRequest
+    }
 }
 
 
@@ -31655,6 +33428,9 @@ export interface UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadRequ
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadRequest
+    }
 }
 
 
@@ -31678,6 +33454,9 @@ export interface UpdateEnterpriseMembersCanMakePurchasesSettingPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanMakePurchasesSettingPayloadRequest
+    }
 }
 
 
@@ -31701,6 +33480,9 @@ export interface UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadRequest
+    }
 }
 
 
@@ -31724,6 +33506,9 @@ export interface UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadR
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadRequest
+    }
 }
 
 
@@ -31747,6 +33532,9 @@ export interface UpdateEnterpriseOrganizationProjectsSettingPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseOrganizationProjectsSettingPayloadRequest
+    }
 }
 
 
@@ -31774,6 +33562,9 @@ export interface UpdateEnterpriseProfilePayloadRequest{
     enterprise?: EnterpriseRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseProfilePayloadRequest
+    }
 }
 
 
@@ -31797,6 +33588,9 @@ export interface UpdateEnterpriseRepositoryProjectsSettingPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseRepositoryProjectsSettingPayloadRequest
+    }
 }
 
 
@@ -31820,6 +33614,9 @@ export interface UpdateEnterpriseTeamDiscussionsSettingPayloadRequest{
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseTeamDiscussionsSettingPayloadRequest
+    }
 }
 
 
@@ -31843,6 +33640,9 @@ export interface UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadRe
     message?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadRequest
+    }
 }
 
 
@@ -31864,6 +33664,9 @@ export interface UpdateIpAllowListEnabledSettingPayloadRequest{
     owner?: IpAllowListOwnerRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateIpAllowListEnabledSettingPayloadRequest
+    }
 }
 
 
@@ -31889,6 +33692,9 @@ export interface UpdateIpAllowListEntryPayloadRequest{
     ipAllowListEntry?: IpAllowListEntryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateIpAllowListEntryPayloadRequest
+    }
 }
 
 
@@ -31910,6 +33716,9 @@ export interface UpdateIssueCommentPayloadRequest{
     issueComment?: IssueCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateIssueCommentPayloadRequest
+    }
 }
 
 
@@ -31945,6 +33754,9 @@ export interface UpdateIssuePayloadRequest{
     issue?: IssueRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateIssuePayloadRequest
+    }
 }
 
 
@@ -31970,6 +33782,9 @@ export interface UpdateLabelPayloadRequest{
     label?: LabelRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateLabelPayloadRequest
+    }
 }
 
 
@@ -31993,6 +33808,9 @@ export interface UpdateProjectCardPayloadRequest{
     projectCard?: ProjectCardRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateProjectCardPayloadRequest
+    }
 }
 
 
@@ -32014,6 +33832,9 @@ export interface UpdateProjectColumnPayloadRequest{
     projectColumn?: ProjectColumnRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateProjectColumnPayloadRequest
+    }
 }
 
 
@@ -32041,6 +33862,9 @@ export interface UpdateProjectPayloadRequest{
     project?: ProjectRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateProjectPayloadRequest
+    }
 }
 
 
@@ -32083,6 +33907,9 @@ export interface UpdatePullRequestPayloadRequest{
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdatePullRequestPayloadRequest
+    }
 }
 
 
@@ -32104,6 +33931,9 @@ export interface UpdatePullRequestReviewCommentPayloadRequest{
     pullRequestReviewComment?: PullRequestReviewCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdatePullRequestReviewCommentPayloadRequest
+    }
 }
 
 
@@ -32125,6 +33955,9 @@ export interface UpdatePullRequestReviewPayloadRequest{
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdatePullRequestReviewPayloadRequest
+    }
 }
 
 
@@ -32148,6 +33981,9 @@ export interface UpdateRefPayloadRequest{
     ref?: RefRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateRefPayloadRequest
+    }
 }
 
 
@@ -32167,6 +34003,9 @@ export interface UpdateRefsPayloadRequest{
     clientMutationId?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateRefsPayloadRequest
+    }
 }
 
 
@@ -32203,6 +34042,9 @@ export interface UpdateRepositoryPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateRepositoryPayloadRequest
+    }
 }
 
 
@@ -32224,6 +34066,9 @@ export interface UpdateSubscriptionPayloadRequest{
     subscribable?: SubscribableRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateSubscriptionPayloadRequest
+    }
 }
 
 
@@ -32247,6 +34092,9 @@ export interface UpdateTeamDiscussionCommentPayloadRequest{
     teamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateTeamDiscussionCommentPayloadRequest
+    }
 }
 
 
@@ -32277,6 +34125,9 @@ export interface UpdateTeamDiscussionPayloadRequest{
     teamDiscussion?: TeamDiscussionRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateTeamDiscussionPayloadRequest
+    }
 }
 
 
@@ -32306,6 +34157,9 @@ export interface UpdateTeamReviewAssignmentPayloadRequest{
     team?: TeamRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateTeamReviewAssignmentPayloadRequest
+    }
 }
 
 
@@ -32329,6 +34183,9 @@ export interface UpdateTopicsPayloadRequest{
     repository?: RepositoryRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UpdateTopicsPayloadRequest
+    }
 }
 
 
@@ -32820,6 +34677,9 @@ export interface UserRequest{
     websiteUrl?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserRequest
+    }
 }
 
 
@@ -32836,6 +34696,9 @@ export interface UserBlockedEventRequest{
     subject?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserBlockedEventRequest
+    }
 }
 
 
@@ -32851,6 +34714,9 @@ export interface UserConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserConnectionRequest
+    }
 }
 
 
@@ -32873,6 +34739,9 @@ export interface UserContentEditRequest{
     updatedAt?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserContentEditRequest
+    }
 }
 
 
@@ -32888,6 +34757,9 @@ export interface UserContentEditConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserContentEditConnectionRequest
+    }
 }
 
 
@@ -32899,6 +34771,9 @@ export interface UserContentEditEdgeRequest{
     node?: UserContentEditRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserContentEditEdgeRequest
+    }
 }
 
 
@@ -32910,6 +34785,9 @@ export interface UserEdgeRequest{
     node?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserEdgeRequest
+    }
 }
 
 
@@ -32937,6 +34815,9 @@ export interface UserStatusRequest{
     user?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserStatusRequest
+    }
 }
 
 
@@ -32952,6 +34833,9 @@ export interface UserStatusConnectionRequest{
     totalCount?: boolean | number
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserStatusConnectionRequest
+    }
 }
 
 
@@ -32963,6 +34847,9 @@ export interface UserStatusEdgeRequest{
     node?: UserStatusRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: UserStatusEdgeRequest
+    }
 }
 
 
@@ -32984,6 +34871,9 @@ export interface ViewerHovercardContextRequest{
     viewer?: UserRequest
     __typename?: boolean | number
     __scalar?: boolean | number
+    __alias?: {
+      [alias: string]: ViewerHovercardContextRequest
+    }
 }
 
 

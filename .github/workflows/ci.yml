@@ -61,6 +61,12 @@ jobs:
         with:
           bun-version: 1.5.0
 
+      # graphql 17 and @apollo/server 6 need Node 22+; match the engines field.
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
       - name: Bun
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -75,3 +81,45 @@ jobs:
       - name: Build and Test Demo APP
         run: |
           ./demo-apps/build-and-test.sh
+
+  # @gqlts/cli and @gqlts/runtime accept any graphql version: generate and test on graphql 16 as well.
+  graphql-16:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Install graphql 16
+        run: |
+          bun ci
+          bun pm pkg set resolutions.graphql=^16
+          bun install --no-save
+          cd cli && bun -e "const { version } = require('graphql'); console.log('graphql', version); if (!version.startsWith('16.')) process.exit(1)"
+
+      - name: Generate and test
+        run: |
+          bun run buildall
+          bun run --cwd cli test
+          bun run --cwd runtime test
+          bun run --cwd demo-apps/backend build-sdk
+          bun run --cwd demo-apps/backend test
+          bun run --cwd demo-apps/try-clients gen
+          bun run --cwd demo-apps/integration-tests gen
+          cd demo-apps/integration-tests && bun test ./tests/simple.ts
+
+      - name: Generated clients match graphql 17 output
+        run: git diff --exit-code -- ':(glob)demo-apps/**/generated/**/*.ts' ':(glob)demo-apps/**/generated/**/*.js'

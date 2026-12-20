@@ -4,7 +4,7 @@ Gqlts does not currently have a dedicated `__api_flow__` folder or a separately 
 
 The API behavior that matters to generated clients is covered by demo and integration tests:
 
-- `demo-apps/backend`: GraphQL Yoga/Nexus server used as the real API surface.
+- `demo-apps/backend`: GraphQL Yoga server (SDL-first from `src/schema.graphql`) used as the real API surface.
 - `demo-apps/backend/sdk`: generated SDK consumed by backend tests.
 - `demo-apps/integration-tests`: operation generation and execution against an in-process GraphQL server.
 - `demo-apps/html`: browser bundle and upload flow against the demo backend.

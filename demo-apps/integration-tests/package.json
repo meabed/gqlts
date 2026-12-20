@@ -15,8 +15,8 @@
     "typecheck": "tsgo -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@apollo/server": "5.5.5",
-    "@as-integrations/express5": "1.1.2",
+    "@apollo/server": "6.0.1",
+    "@as-integrations/express5": "2.0.0",
     "@gqlts/cli": "workspace:*",
     "@gqlts/runtime": "workspace:*",
     "@graphql-tools/schema": "11.0.10",
@@ -41,7 +41,7 @@
     "@types/ws": "8.18.2"
   },
   "resolutions": {
-    "graphql": "17.0.2",
-    "ws": "8.23.0"
+    "graphql": "17.1.0",
+    "ws": "8.23.4"
   }
 }

@@ -4,12 +4,8 @@ import { join } from 'node:path';
 import { generate } from '@gqlts/cli';
 import { buildSchema } from 'graphql';
 
-function stripNexusHeader(schemaString: string) {
-  return schemaString.replace(/^(?:###.*\r?\n)+\r?\n?/, '');
-}
-
 export async function buildSdk({ skipIfExists = false }: { skipIfExists?: boolean } = {}) {
-  const schemaString = stripNexusHeader(readFileSync(join(__dirname, '../src/schema.graphql')).toString());
+  const schemaString = readFileSync(join(__dirname, '../src/schema.graphql')).toString();
   let schemaStringDist = '';
   try {
     schemaStringDist = readFileSync(join(__dirname, './dist/schema.graphql')).toString();

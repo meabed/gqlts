@@ -9,7 +9,7 @@
     "rootDir": ".",
     "declaration": true,
     "target": "ES2015",
-    "module": "Node16",
+    "module": "node20",
     "moduleResolution": "node16",
     "outDir": "./dist",
     "esModuleInterop": true,

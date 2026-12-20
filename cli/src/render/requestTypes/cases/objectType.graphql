@@ -4,7 +4,7 @@ enum Enum {
 }
 
 interface Interface {
-  noArgs: Boolean
+  noArgs: Boolean @deprecated
   "single line description"
   other: Boolean @deprecated
 }

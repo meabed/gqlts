@@ -11,7 +11,7 @@ Gqlts has two published workspace packages and several demo apps that behave lik
 - `cli`: generator package published as `@gqlts/cli`.
 - `runtime`: runtime package published as `@gqlts/runtime`.
 - `website`: this Nextra documentation site.
-- `demo-apps/backend`: GraphQL Yoga/Nexus backend used by SDK, upload, browser, and Next.js tests.
+- `demo-apps/backend`: GraphQL Yoga backend (SDL-first from `src/schema.graphql`) used by SDK, upload, browser, and Next.js tests.
 - `demo-apps/backend/sdk`: generated SDK package for the backend demo.
 - `demo-apps/html`: standalone browser bundle test.
 - `demo-apps/next`: Next.js SSR, CSR, and API route test app.
@@ -230,7 +230,7 @@ bun run --cwd demo-apps/try-clients test
 
 ```mermaid
 flowchart TD
-  install["bun ci"] --> backend["backend schema + SDK"]
+  install["bun ci"] --> backend["backend SDK"]
   backend --> backendTests["backend typecheck, build, tests"]
   backendTests --> html["standalone HTML upload/browser test"]
   html --> nextDev["Next.js dev SSR/CSR/API tests"]
@@ -246,13 +246,17 @@ Run this before pushing changes that touch generator output, runtime behavior, u
 
 The script runs:
 
-1. Workspace install and schema generation through Bun's TypeScript runtime.
+1. Workspace install.
 2. Backend SDK generation.
-3. Backend typecheck, build, production schema generation, and Bun tests.
+3. Backend typecheck, build, and Bun tests.
 4. Standalone HTML bundle tests against the backend.
 5. Next.js app tests in dev mode.
 6. Next.js production build and tests against `next start`.
 7. Integration generation and tests.
+
+## graphql 16 compatibility
+
+The repo develops on graphql 17, while `@gqlts/cli` and `@gqlts/runtime` accept any `graphql` version. The CI `graphql-16` job sets the root `graphql` resolution to `^16`, then runs the CLI and runtime tests, backend SDK generation and tests, try-clients and integration generation, and fails if any generated `.ts` or `.js` file differs from the committed graphql 17 output. Printed `schema.graphql` files may differ: graphql 17 prints SDL default values as written. The integration `execution.ts` suite is not part of that job because `@apollo/server` 6 requires graphql 17.
 
 ## Release workflow
 

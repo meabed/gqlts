@@ -1,4 +1,5 @@
 export interface InterfaceRequest {
+  /** @deprecated No longer supported */
   noArgs?: boolean | number
   /**
    * @deprecated No longer supported

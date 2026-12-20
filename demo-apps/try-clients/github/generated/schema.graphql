@@ -1798,7 +1798,7 @@ type Commit implements GitObject & Node & Subscribable & UniformResourceLocatabl
     last: Int
 
     """Ordering options for pull requests."""
-    orderBy: PullRequestOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: PullRequestOrder = { field: CREATED_AT, direction: ASC }
   ): PullRequestConnection
 
   """Authorship details of the commit."""
@@ -1894,7 +1894,7 @@ type Commit implements GitObject & Node & Subscribable & UniformResourceLocatabl
     last: Int
 
     """Ordering options for deployments returned from the connection."""
-    orderBy: DeploymentOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: DeploymentOrder = { field: CREATED_AT, direction: ASC }
   ): DeploymentConnection
 
   """
@@ -2300,7 +2300,7 @@ type CommitContributionsByRepository {
     """
     Ordering options for commit contributions returned from the connection.
     """
-    orderBy: CommitContributionOrder = {direction: DESC, field: OCCURRED_AT}
+    orderBy: CommitContributionOrder = { field: OCCURRED_AT, direction: DESC }
   ): CreatedCommitContributionConnection!
 
   """The repository in which the commits were made."""
@@ -2578,7 +2578,7 @@ type ContributionsCollection {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedIssueContributionConnection!
 
   """Issue contributions made by the user, grouped by repository."""
@@ -2654,7 +2654,7 @@ type ContributionsCollection {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedPullRequestContributionConnection!
 
   """Pull request contributions made by the user, grouped by repository."""
@@ -2688,7 +2688,7 @@ type ContributionsCollection {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedPullRequestReviewContributionConnection!
 
   """
@@ -2721,7 +2721,7 @@ type ContributionsCollection {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedRepositoryContributionConnection!
 
   """
@@ -4635,7 +4635,7 @@ type Enterprise implements Node {
     last: Int
 
     """Ordering options for members returned from the connection."""
-    orderBy: EnterpriseMemberOrder = {direction: ASC, field: LOGIN}
+    orderBy: EnterpriseMemberOrder = { field: LOGIN, direction: ASC }
 
     """Only return members within the organizations with these logins"""
     organizationLogins: [String!]
@@ -4667,7 +4667,7 @@ type Enterprise implements Node {
     last: Int
 
     """Ordering options for organizations returned from the connection."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The search string to look for."""
     query: String
@@ -5133,7 +5133,7 @@ type EnterpriseOutsideCollaboratorEdge {
     last: Int
 
     """Ordering options for repositories."""
-    orderBy: RepositoryOrder = {direction: ASC, field: NAME}
+    orderBy: RepositoryOrder = { field: NAME, direction: ASC }
   ): EnterpriseRepositoryInfoConnection!
 }
 
@@ -5158,7 +5158,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
   ): OrganizationConnection!
 
   """A list of all of the administrators for this enterprise."""
@@ -5178,7 +5178,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for administrators returned from the connection."""
-    orderBy: EnterpriseMemberOrder = {direction: ASC, field: LOGIN}
+    orderBy: EnterpriseMemberOrder = { field: LOGIN, direction: ASC }
 
     """The search string to look for."""
     query: String
@@ -5235,7 +5235,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5265,7 +5265,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The permission to find organizations for."""
     value: DefaultRepositoryPermissionField!
@@ -5293,7 +5293,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for Enterprise Server installations returned."""
-    orderBy: EnterpriseServerInstallationOrder = {direction: ASC, field: HOST_NAME}
+    orderBy: EnterpriseServerInstallationOrder = { field: HOST_NAME, direction: ASC }
   ): EnterpriseServerInstallationConnection!
 
   """
@@ -5320,7 +5320,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for IP allow list entries returned."""
-    orderBy: IpAllowListEntryOrder = {direction: ASC, field: ALLOW_LIST_VALUE}
+    orderBy: IpAllowListEntryOrder = { field: ALLOW_LIST_VALUE, direction: ASC }
   ): IpAllowListEntryConnection!
 
   """
@@ -5358,7 +5358,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5403,7 +5403,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting to find organizations for."""
     value: OrganizationMembersCanCreateRepositoriesSettingValue!
@@ -5433,7 +5433,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5463,7 +5463,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5493,7 +5493,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5528,7 +5528,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5556,7 +5556,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5586,7 +5586,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5616,7 +5616,7 @@ type EnterpriseOwnerInfo {
     """
     Ordering options for outside collaborators returned from the connection.
     """
-    orderBy: EnterpriseMemberOrder = {direction: ASC, field: LOGIN}
+    orderBy: EnterpriseMemberOrder = { field: LOGIN, direction: ASC }
 
     """The search string to look for."""
     query: String
@@ -5646,7 +5646,7 @@ type EnterpriseOwnerInfo {
     """
     Ordering options for pending enterprise administrator invitations returned from the connection.
     """
-    orderBy: EnterpriseAdministratorInvitationOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: EnterpriseAdministratorInvitationOrder = { field: CREATED_AT, direction: DESC }
 
     """The search string to look for."""
     query: String
@@ -5676,7 +5676,7 @@ type EnterpriseOwnerInfo {
     """
     Ordering options for pending repository collaborator invitations returned from the connection.
     """
-    orderBy: RepositoryInvitationOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: RepositoryInvitationOrder = { field: CREATED_AT, direction: DESC }
 
     """The search string to look for."""
     query: String
@@ -5703,7 +5703,7 @@ type EnterpriseOwnerInfo {
     """
     Ordering options for pending repository collaborator invitations returned from the connection.
     """
-    orderBy: RepositoryInvitationOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: RepositoryInvitationOrder = { field: CREATED_AT, direction: DESC }
 
     """The search string to look for."""
     query: String
@@ -5755,7 +5755,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5783,7 +5783,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: IdentityProviderConfigurationState!
@@ -5813,7 +5813,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5843,7 +5843,7 @@ type EnterpriseOwnerInfo {
     last: Int
 
     """Ordering options for organizations with this setting."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The setting value to find organizations for."""
     value: Boolean!
@@ -5897,7 +5897,7 @@ type EnterprisePendingCollaboratorEdge {
     last: Int
 
     """Ordering options for repositories."""
-    orderBy: RepositoryOrder = {direction: ASC, field: NAME}
+    orderBy: RepositoryOrder = { field: NAME, direction: ASC }
   ): EnterpriseRepositoryInfoConnection!
 }
 
@@ -6008,7 +6008,7 @@ type EnterpriseServerInstallation implements Node {
     """
     Ordering options for Enterprise Server user accounts returned from the connection.
     """
-    orderBy: EnterpriseServerUserAccountOrder = {direction: ASC, field: LOGIN}
+    orderBy: EnterpriseServerUserAccountOrder = { field: LOGIN, direction: ASC }
   ): EnterpriseServerUserAccountConnection!
 
   """User accounts uploads for the Enterprise Server installation."""
@@ -6030,7 +6030,7 @@ type EnterpriseServerInstallation implements Node {
     """
     Ordering options for Enterprise Server user accounts uploads returned from the connection.
     """
-    orderBy: EnterpriseServerUserAccountsUploadOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: EnterpriseServerUserAccountsUploadOrder = { field: CREATED_AT, direction: DESC }
   ): EnterpriseServerUserAccountsUploadConnection!
 }
 
@@ -6105,7 +6105,7 @@ type EnterpriseServerUserAccount implements Node {
     """
     Ordering options for Enterprise Server user account emails returned from the connection.
     """
-    orderBy: EnterpriseServerUserAccountEmailOrder = {direction: ASC, field: EMAIL}
+    orderBy: EnterpriseServerUserAccountEmailOrder = { field: EMAIL, direction: ASC }
   ): EnterpriseServerUserAccountEmailConnection!
 
   """The Enterprise Server installation on which this user account exists."""
@@ -6368,7 +6368,7 @@ type EnterpriseUserAccount implements Actor & Node {
     last: Int
 
     """Ordering options for organizations returned from the connection."""
-    orderBy: OrganizationOrder = {direction: ASC, field: LOGIN}
+    orderBy: OrganizationOrder = { field: LOGIN, direction: ASC }
 
     """The search string to look for."""
     query: String
@@ -7423,7 +7423,7 @@ type Issue implements Assignable & Closable & Comment & Labelable & Lockable & N
     last: Int
 
     """Ordering options for labels returned from the connection."""
-    orderBy: LabelOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: LabelOrder = { field: CREATED_AT, direction: ASC }
   ): LabelConnection
 
   """The moment the editor made the last edit"""
@@ -7796,7 +7796,7 @@ type IssueContributionsByRepository {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedIssueContributionConnection!
 
   """The repository in which the issues were opened."""
@@ -8226,7 +8226,7 @@ interface Labelable {
     last: Int
 
     """Ordering options for labels returned from the connection."""
-    orderBy: LabelOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: LabelOrder = { field: CREATED_AT, direction: ASC }
   ): LabelConnection
 }
 
@@ -8806,7 +8806,7 @@ interface MemberStatusable {
     last: Int
 
     """Ordering options for user statuses returned from the connection."""
-    orderBy: UserStatusOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: UserStatusOrder = { field: UPDATED_AT, direction: DESC }
   ): UserStatusConnection!
 }
 
@@ -11926,7 +11926,7 @@ type Organization implements Actor & MemberStatusable & Node & PackageOwner & Pr
     last: Int
 
     """Ordering options for the returned audit log entries."""
-    orderBy: AuditLogOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: AuditLogOrder = { field: CREATED_AT, direction: DESC }
 
     """The query string to filter audit entries"""
     query: String
@@ -11978,7 +11978,7 @@ type Organization implements Actor & MemberStatusable & Node & PackageOwner & Pr
     last: Int
 
     """Ordering options for IP allow list entries returned."""
-    orderBy: IpAllowListEntryOrder = {direction: ASC, field: ALLOW_LIST_VALUE}
+    orderBy: IpAllowListEntryOrder = { field: ALLOW_LIST_VALUE, direction: ASC }
   ): IpAllowListEntryConnection!
 
   """Whether the organization has verified its profile email and website."""
@@ -12015,7 +12015,7 @@ type Organization implements Actor & MemberStatusable & Node & PackageOwner & Pr
     last: Int
 
     """Ordering options for user statuses returned from the connection."""
-    orderBy: UserStatusOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: UserStatusOrder = { field: UPDATED_AT, direction: DESC }
   ): UserStatusConnection!
 
   """A list of users who are members of this organization."""
@@ -12067,7 +12067,7 @@ type Organization implements Actor & MemberStatusable & Node & PackageOwner & Pr
     names: [String]
 
     """Ordering of the returned packages."""
-    orderBy: PackageOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: PackageOrder = { field: CREATED_AT, direction: DESC }
 
     """Find packages in a repository by ID."""
     repositoryId: ID
@@ -12802,7 +12802,7 @@ type Package implements Node {
     last: Int
 
     """Ordering of the returned packages."""
-    orderBy: PackageVersionOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: PackageVersionOrder = { field: CREATED_AT, direction: DESC }
   ): PackageVersionConnection!
 }
 
@@ -12937,7 +12937,7 @@ interface PackageOwner {
     names: [String]
 
     """Ordering of the returned packages."""
-    orderBy: PackageOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: PackageOrder = { field: CREATED_AT, direction: DESC }
 
     """Find packages in a repository by ID."""
     repositoryId: ID
@@ -13006,7 +13006,7 @@ type PackageVersion implements Node {
     last: Int
 
     """Ordering of the returned package files."""
-    orderBy: PackageFileOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: PackageFileOrder = { field: CREATED_AT, direction: ASC }
   ): PackageFileConnection!
   id: ID!
 
@@ -14179,7 +14179,7 @@ type PullRequest implements Assignable & Closable & Comment & Labelable & Lockab
     last: Int
 
     """Ordering options for labels returned from the connection."""
-    orderBy: LabelOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: LabelOrder = { field: CREATED_AT, direction: ASC }
   ): LabelConnection
 
   """The moment the editor made the last edit"""
@@ -14626,7 +14626,7 @@ type PullRequestContributionsByRepository {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedPullRequestContributionConnection!
 
   """The repository in which the pull requests were opened."""
@@ -15064,7 +15064,7 @@ type PullRequestReviewContributionsByRepository {
     last: Int
 
     """Ordering options for contributions returned from the connection."""
-    orderBy: ContributionOrder = {direction: DESC}
+    orderBy: ContributionOrder = { direction: DESC }
   ): CreatedPullRequestReviewContributionConnection!
 
   """The repository in which the pull request reviews were made."""
@@ -15785,7 +15785,7 @@ type Query {
     last: Int
 
     """Ordering options for the returned topics."""
-    orderBy: SecurityAdvisoryOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: SecurityAdvisoryOrder = { field: UPDATED_AT, direction: DESC }
 
     """Filter advisories to those published since a time in the past."""
     publishedSince: DateTime
@@ -15820,7 +15820,7 @@ type Query {
     last: Int
 
     """Ordering options for the returned topics."""
-    orderBy: SecurityVulnerabilityOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: SecurityVulnerabilityOrder = { field: UPDATED_AT, direction: DESC }
 
     """A package name to filter vulnerabilities by."""
     package: String
@@ -18907,7 +18907,7 @@ type Repository implements Node & PackageOwner & ProjectOwner & RegistryPackageO
     last: Int
 
     """Ordering options for deployments returned from the connection."""
-    orderBy: DeploymentOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: DeploymentOrder = { field: CREATED_AT, direction: ASC }
   ): DeploymentConnection!
 
   """The description of the repository."""
@@ -19071,7 +19071,7 @@ type Repository implements Node & PackageOwner & ProjectOwner & RegistryPackageO
     last: Int
 
     """Ordering options for labels returned from the connection."""
-    orderBy: LabelOrder = {direction: ASC, field: CREATED_AT}
+    orderBy: LabelOrder = { field: CREATED_AT, direction: ASC }
 
     """If provided, searches labels by name and description."""
     query: String
@@ -19203,7 +19203,7 @@ type Repository implements Node & PackageOwner & ProjectOwner & RegistryPackageO
     names: [String]
 
     """Ordering of the returned packages."""
-    orderBy: PackageOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: PackageOrder = { field: CREATED_AT, direction: DESC }
 
     """Find packages in a repository by ID."""
     repositoryId: ID
@@ -20741,7 +20741,7 @@ type SecurityAdvisory implements Node {
     last: Int
 
     """Ordering options for the returned topics."""
-    orderBy: SecurityVulnerabilityOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: SecurityVulnerabilityOrder = { field: UPDATED_AT, direction: DESC }
 
     """A package name to filter vulnerabilities by."""
     package: String
@@ -21112,7 +21112,7 @@ type SponsorsListing implements Node {
     last: Int
 
     """Ordering options for Sponsors tiers returned from the connection."""
-    orderBy: SponsorsTierOrder = {direction: ASC, field: MONTHLY_PRICE_IN_CENTS}
+    orderBy: SponsorsTierOrder = { field: MONTHLY_PRICE_IN_CENTS, direction: ASC }
   ): SponsorsTierConnection
 }
 
@@ -21821,7 +21821,7 @@ type Team implements MemberStatusable & Node & Subscribable {
     last: Int
 
     """Ordering options for user statuses returned from the connection."""
-    orderBy: UserStatusOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: UserStatusOrder = { field: UPDATED_AT, direction: DESC }
   ): UserStatusConnection!
 
   """A list of users who are members of this team."""
@@ -25003,7 +25003,7 @@ type User implements Actor & Node & PackageOwner & ProfileOwner & ProjectOwner &
     names: [String]
 
     """Ordering of the returned packages."""
-    orderBy: PackageOrder = {direction: DESC, field: CREATED_AT}
+    orderBy: PackageOrder = { field: CREATED_AT, direction: DESC }
 
     """Find packages in a repository by ID."""
     repositoryId: ID
@@ -25313,7 +25313,7 @@ type User implements Actor & Node & PackageOwner & ProfileOwner & ProjectOwner &
     last: Int
 
     """The field to order saved replies by."""
-    orderBy: SavedReplyOrder = {direction: DESC, field: UPDATED_AT}
+    orderBy: SavedReplyOrder = { field: UPDATED_AT, direction: DESC }
   ): SavedReplyConnection
 
   """The GitHub Sponsors listing for this user."""
