@@ -19,7 +19,7 @@
     "@as-integrations/express5": "2.0.0",
     "@gqlts/cli": "workspace:*",
     "@gqlts/runtime": "workspace:*",
-    "@graphql-tools/schema": "11.0.10",
+    "@graphql-tools/schema": "11.0.11",
     "await-sleep": "0.0.1",
     "axios": "1.22.0",
     "body-parser": "2.4.0",
