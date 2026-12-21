@@ -79,7 +79,7 @@
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "bun-types": "1.5.0",
     "concurrently": "10.1.0",
-    "conventional-changelog-conventionalcommits": "10.4.2",
+    "conventional-changelog-conventionalcommits": "10.4.3",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
