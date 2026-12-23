@@ -21,7 +21,7 @@
     "@gqlts/runtime": "workspace:*",
     "@graphql-tools/schema": "11.0.11",
     "await-sleep": "0.0.1",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "body-parser": "2.4.0",
     "deep-equal": "2.2.3",
     "express": "5.3.0",

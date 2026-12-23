@@ -29,6 +29,6 @@
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "@types/supertest": "7.2.1",
-    "oxfmt": "0.83.0"
+    "oxfmt": "0.84.0"
   }
 }
