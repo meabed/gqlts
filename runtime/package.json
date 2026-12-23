@@ -91,7 +91,7 @@
     "watch": "tsgo -p tsconfig.json --watch"
   },
   "dependencies": {
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "form-data": "4.0.7",
     "graphql-ws": "6.5.0",
     "is-plain-obj": "4.1.0",
