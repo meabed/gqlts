@@ -17,7 +17,7 @@
   "dependencies": {
     "@envelop/parser-cache": "11.0.2",
     "@envelop/validation-cache": "11.0.2",
-    "@pothos/core": "4.18.1",
+    "@pothos/core": "4.18.2",
     "graphql": "17.1.0",
     "graphql-scalars": "2.0.1",
     "graphql-yoga": "6.2.1",
