@@ -33,7 +33,7 @@ describe('github', () => {
       repository: [
         {
           name: 'gqlts',
-          owner: 'remorses',
+          owner: 'meabed',
         },
         {
           ...everything,

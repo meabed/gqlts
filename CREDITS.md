@@ -1,6 +1,5 @@
 Inspirations of this library are existing projects like
 
-- [Genql](https://github.com/remorses/genql/)
 - [Graphql Zeus](https://github.com/graphql-editor/graphql-zeus)
 - [Graphql typed client](https://github.com/helios1138/graphql-typed-client)
 

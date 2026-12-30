@@ -217,7 +217,7 @@ describe('execute queries', async function () {
         repository: [
           {
             name: 'gqlts',
-            owner: 'remorses',
+            owner: 'meabed',
           },
           {
             ...everything,

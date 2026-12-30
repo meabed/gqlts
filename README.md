@@ -27,10 +27,6 @@
 [![Downloads](https://img.shields.io/npm/dm/@gqlts/runtime.svg)](https://www.npmjs.com/package/@gqlts/runtime)
 [![UNPKG](https://img.shields.io/badge/UNPKG-RUNTIME%20Files-179BD7.svg)](https://unpkg.com/browse/@gqlts/runtime@latest/)
 
-> This package is forked version from [genql](https://github.com/remorses/genql/)
->
-> It has been updated, fixed few bugs, actively adding features and updated dependencies and codebase to the latest packages
-
 Read the [quick start guide](https://gqlts.vercel.app/quick-start) to generate a client locally.
 
 ## Documentation

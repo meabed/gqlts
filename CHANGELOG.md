@@ -186,7 +186,7 @@ Added `enumGraphqlEnumName` exports to get access to enum strings
 
 ## 2.4.0
 
-- Ability to query interfaces that a union implements https://github.com/remorses/gqlts/issues/44
+- Ability to query interfaces that a union implements
 
 ## 2.3.3
 
