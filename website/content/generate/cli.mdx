@@ -1,20 +1,17 @@
 ---
-name: CLI generation
+title: CLI generation
 ---
 
 # CLI generation
 
 Use the CLI when generation is part of your app setup, CI job, or package script. The command accepts either a local schema file or an introspection endpoint.
 
-## Package manager runners
+## Run it
 
-Use whichever runner matches your project:
+Without installing anything:
 
-```bash
-npx gqlts --schema ./schema.graphql --output ./generated
-pnpm dlx gqlts --schema ./schema.graphql --output ./generated
-yarn gqlts --schema ./schema.graphql --output ./generated
-bunx gqlts --schema ./schema.graphql --output ./generated
+```sh npm2yarn
+npx @gqlts/cli --schema ./schema.graphql --output ./generated
 ```
 
 When `@gqlts/cli` is installed in the project, call it from a package script:
@@ -69,7 +66,7 @@ gqlts \
   --output ./generated \
   -S DateTime:string \
   -S Upload:File \
-  -S JSON:Record<string,unknown>
+  -S 'JSON:Record<string, unknown>'
 ```
 
 If a custom scalar is not mapped, the generated type falls back to `any`.
@@ -113,17 +110,30 @@ gqlts --sort --endpoint https://api.example.com/graphql --output ./generated
 
 Most servers return stable introspection order. Add this flag only when generated diffs are noisy.
 
-## Common flags
+## Build a browser bundle
 
-| Flag                            | Purpose                                            |
-| ------------------------------- | -------------------------------------------------- |
-| `--schema <path>`               | Read SDL from a local file.                        |
-| `--endpoint <url>` / `-e <url>` | Introspect a GraphQL endpoint.                     |
-| `--output <path>` / `-o <path>` | Write the generated client directory.              |
-| `--get`                         | Use HTTP GET for endpoint introspection.           |
-| `-H 'Name: value'`              | Add a request header for endpoint introspection.   |
-| `-S Scalar:Type`                | Map a GraphQL scalar to a TypeScript type.         |
-| `--esm`                         | Generate ESM output only.                          |
-| `--esm-and-cjs`                 | Generate ESM and CommonJS output.                  |
-| `--sort`                        | Sort generated object properties for stable diffs. |
-| `--strict-selection`            | Make selecting an unknown field a type error.      |
+`--standalone-name` writes one minified file, `standalone.js`, that puts the client on `window` under the name you give. Use it on a page without a bundler. Add `--standalone-compress=false` for a readable file.
+
+```bash
+gqlts --standalone-name api --schema ./schema.graphql --output ./generated
+```
+
+## All flags
+
+| Flag                           | Purpose                                                       |
+| ------------------------------ | ------------------------------------------------------------- |
+| `-o`, `--output <path>`        | Directory for the generated client. Required.                 |
+| `-s`, `--schema <path>`        | Read the schema from an SDL file.                             |
+| `-e`, `--endpoint <url>`       | Read the schema from a GraphQL endpoint.                      |
+| `-g`, `--get`                  | Introspect with HTTP GET.                                     |
+| `-H`, `--header 'Name: value'` | Header for the introspection request. Repeatable.             |
+| `-S`, `--scalar Name:Type`     | Map a custom scalar to a TypeScript type. Repeatable.         |
+| `--strict-selection`           | Make a selected field that is not in the schema a type error. |
+| `--esm`                        | Write ES modules.                                             |
+| `--esm-and-cjs`                | Write ES modules and CommonJS.                                |
+| `--standalone-name <name>`     | Write a single browser bundle.                                |
+| `--standalone-compress`        | Minify the browser bundle. On by default.                     |
+| `--sort`                       | Sort properties for stable diffs.                             |
+| `--methodPrefix`, `--mp`       | Prefix for the generated operation helpers.                   |
+| `--methodSuffix`, `--ms`       | Suffix for the generated operation helpers.                   |
+| `-v`, `--verbose`              | Print more about each step.                                   |

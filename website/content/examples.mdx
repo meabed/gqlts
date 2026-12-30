@@ -1,5 +1,5 @@
 ---
-name: Examples and recipes
+title: Examples and recipes
 ---
 
 # Examples and recipes
@@ -77,18 +77,18 @@ data?.nextPlan?.name;
 Generate the GraphQL operation and let your data library own caching, retries, and suspense.
 
 ```ts
-import { generateQueryOp, type QueryResult } from './generated';
+import { generateQueryOp, type QueryRequest, type QueryResult } from './generated';
 
 const countriesRequest = {
   countries: {
     name: true,
     code: true,
   },
-};
+} satisfies QueryRequest;
 
 const operation = generateQueryOp(countriesRequest);
 
-type CountriesResult = QueryResult<typeof countriesRequest>;
+type CountriesData = NonNullable<QueryResult<typeof countriesRequest>['data']>;
 ```
 
 ## File upload

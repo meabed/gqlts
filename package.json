@@ -97,6 +97,7 @@
   },
   "packageManager": "bun@1.5.0",
   "patchedDependencies": {
+    "nextra-theme-docs@4.6.1": "patches/nextra-theme-docs@4.6.1.patch",
     "nextra@4.6.1": "patches/nextra@4.6.1.patch"
   }
 }

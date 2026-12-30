@@ -1,10 +1,15 @@
 export default {
-  index: 'Overview',
-  'quick-start': 'Quick Start',
-  examples: 'Examples',
-  features: 'Feature Coverage',
-  usage: 'Core Concepts',
-  generate: 'Generation',
+  index: {
+    title: 'Home',
+    type: 'page',
+    display: 'hidden',
+    theme: { layout: 'full', sidebar: false, toc: false, pagination: false, timestamp: false, copyPage: false },
+  },
+  'quick-start': '',
+  examples: '',
+  features: '',
+  usage: 'Write requests',
+  generate: 'Generate clients',
   comparisons: 'Compare',
   development: 'Contributing',
 };

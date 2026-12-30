@@ -1,5 +1,5 @@
 ---
-name: Type Helpers
+title: Type helpers
 ---
 
 # Type helpers
@@ -25,52 +25,36 @@ const countriesRequest = {
 const result = await client.query(countriesRequest);
 ```
 
-`satisfies` validates the request without widening it to every possible query field.
+`satisfies` checks the request and keeps the exact fields, so the result type stays exact too.
 
 ## Reuse a response type
 
-Use `QueryResult`, `MutationResult`, or `SubscriptionResult` when another function needs the selected response shape.
+`QueryResult`, `MutationResult` and `SubscriptionResult` describe the whole response, `{ data, errors }`, for a request. Take `data` from it when you need only the fields:
 
 ```ts
 import { type QueryResult } from './generated';
 
-function tuple<TArgs, TFields>(value: [TArgs, TFields]): [TArgs, TFields] {
-  return value;
-}
-
 const countriesRequest = {
-  countries: tuple([
-    { filter: { continent: { eq: 'EU' } } },
-    {
-      name: true,
-      code: true,
-    },
-  ]),
-};
+  countries: { name: true, code: true },
+} satisfies QueryRequest;
 
-type CountriesResult = QueryResult<typeof countriesRequest>;
+type Countries = NonNullable<QueryResult<typeof countriesRequest>['data']>['countries'];
 
-function renderCountries(result: CountriesResult) {
-  return result.countries.map((country) => country.name);
+function renderCountries(countries: Countries) {
+  return countries.map((country) => country.name);
 }
 ```
 
-Use a tuple helper for fields with arguments so TypeScript keeps tuple semantics.
+## Fields with arguments
 
-## Tuple helper
-
-If your project prefers helpers over `as const`, define a small tuple helper:
+A field with arguments is a pair. In a separate object TypeScript reads a pair as a plain array, so add `satisfies QueryRequest` to keep it a pair:
 
 ```ts
-function tuple<TArgs, TFields>(value: [TArgs, TFields]): [TArgs, TFields] {
-  return value;
-}
+const countryRequest = {
+  country: [{ code: 'CA' }, { name: true, emoji: true }],
+} satisfies QueryRequest;
 
-const request = {
-  country: tuple([{ code: 'CA' }, { name: true, emoji: true }]),
-};
-
-type CountryResult = QueryResult<typeof request>;
+type Country = NonNullable<QueryResult<typeof countryRequest>['data']>['country'];
 ```
 
-Do not annotate a request as `QueryRequest` when you need `QueryResult<typeof request>`. The explicit annotation widens the selected fields and TypeScript can no longer infer the exact response.
+Do not write `const request: QueryRequest = {...}` when you need the result type. The annotation hides which fields you selected.

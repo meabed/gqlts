@@ -1,73 +1,70 @@
+import type { Metadata } from 'next';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import Link from 'next/link';
+import { Footer, Layout, Navbar } from 'nextra-theme-docs';
 import { Head } from 'nextra/components';
-
-import { ThemeToggle } from './theme-toggle';
+import { getPageMap } from 'nextra/page-map';
 
 import 'nextra-theme-docs/style.css';
 import './globals.css';
 
-export const metadata = {
-  title: {
-    default: 'Gqlts',
-    template: '%s - Gqlts',
-  },
-  description: 'Gqlts generates type-safe GraphQL SDKs for modern TypeScript apps in Node.js, Bun, and browsers.',
-  openGraph: {
-    title: 'Gqlts: type-safe GraphQL client generation',
-    description:
-      'Generate typed GraphQL clients with selection-derived response types, aliases, subscriptions, uploads, batching, and custom fetchers.',
-  },
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-code' });
+
+const description =
+  'Generate a typed GraphQL client from your schema. Write selections as TypeScript objects and get the exact response type.';
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://gqlts.vercel.app'),
+  title: { default: 'Gqlts', template: '%s | Gqlts' },
+  description,
+  openGraph: { siteName: 'Gqlts', type: 'website', images: '/banner.jpg' },
+  twitter: { card: 'summary_large_image' },
 };
 
-const links = [
-  { href: '/', label: 'Gqlts' },
-  { href: '/quick-start', label: 'Quick Start' },
-  { href: '/examples', label: 'Examples' },
-  { href: '/features', label: 'Features' },
-  { href: '/usage/selecting-fields', label: 'Concepts' },
-  { href: '/generate/cli', label: 'Generation' },
-  { href: '/development', label: 'Contributing' },
-];
+const navbar = (
+  <Navbar
+    logo={
+      <span className='logo'>
+        <svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'>
+          <path d='M12 3.5 21 20H3Z' fill='none' stroke='currentColor' strokeWidth='2.4' strokeLinejoin='round' />
+        </svg>
+        Gqlts
+      </span>
+    }
+    projectLink='https://github.com/meabed/gqlts'
+  >
+    <span className='nav-links'>
+      <Link href='/quick-start'>Docs</Link>
+      <Link href='/examples'>Examples</Link>
+      <Link href='/features'>Features</Link>
+    </span>
+  </Navbar>
+);
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' dir='ltr' suppressHydrationWarning>
-      <Head />
+    <html lang='en' dir='ltr' suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+      <Head
+        color={{ hue: 311, saturation: 56, lightness: { light: 40, dark: 76 } }}
+        backgroundColor={{ light: '#fdfcfe', dark: '#120e18' }}
+      />
       <body>
-        <a className='gqlts-skip-link' href='#main-content'>
-          Skip to Content
-        </a>
-        <header className='gqlts-nav'>
-          <div className='gqlts-nav__inner'>
-            <Link className='gqlts-nav__brand' href='/'>
-              Gqlts
-            </Link>
-            <nav aria-label='Documentation'>
-              {links.slice(1).map((link) => (
-                <Link key={link.href} href={link.href}>
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-            <div className='gqlts-nav__actions'>
-              <a className='gqlts-nav__repo' href='https://github.com/meabed/gqlts'>
-                GitHub
-              </a>
-              <ThemeToggle />
-            </div>
-          </div>
-        </header>
-        <div id='main-content'>{children}</div>
-        <footer className='gqlts-footer'>
-          <p>Gqlts is MIT licensed.</p>
-          <nav aria-label='Footer'>
-            <Link href='/quick-start'>Quick Start</Link>
-            <Link href='/generate/cli'>CLI</Link>
-            <Link href='/usage/selecting-fields'>Concepts</Link>
-            <a href='https://github.com/meabed/gqlts'>GitHub</a>
-          </nav>
-          <small>Copyright {new Date().getFullYear()} Gqlts contributors.</small>
-        </footer>
+        <Layout
+          navbar={navbar}
+          pageMap={await getPageMap()}
+          docsRepositoryBase='https://github.com/meabed/gqlts/tree/master/website'
+          sidebar={{ defaultMenuCollapseLevel: 2 }}
+          footer={
+            <Footer>
+              <span>
+                MIT licensed. Source and issues on <a href='https://github.com/meabed/gqlts'>GitHub</a>.
+              </span>
+            </Footer>
+          }
+        >
+          {children}
+        </Layout>
       </body>
     </html>
   );

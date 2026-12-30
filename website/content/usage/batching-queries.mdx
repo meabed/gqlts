@@ -1,8 +1,16 @@
+---
+title: Batching
+---
+
+import { BatchDiagram } from '../../components/batch-diagram';
+
 # Batching
 
 Batching groups GraphQL operations that happen close together into one HTTP request. Use it when your GraphQL server accepts batched request payloads.
 
 > Apollo Server, Hasura, and many GraphQL gateways can support batching, but it must be enabled server-side.
+
+<BatchDiagram />
 
 ## Enable default batching
 
@@ -16,6 +24,8 @@ const client = createClient({
 ```
 
 ## Tune batching
+
+By default a batch waits 40 ms and holds up to 10 operations.
 
 ```ts
 const client = createClient({

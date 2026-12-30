@@ -1,11 +1,11 @@
 <div align='center'>
     <br/>
     <br/>
-    <img src='https://gqlts.vercel.app/banner.jpg' width='420px'>
+    <img src='https://gqlts.vercel.app/banner.jpg' width='640px' alt='A request object, the GraphQL it becomes, and the type of the response'>
     <br/>
     <br/>
     <h3>Type safe Graphql query builder</h3>
-    <h4>Write Graphql queries with type validation and auto-completion with batteries included</h4>
+    <h4>Write GraphQL as TypeScript objects, with a typed client generated from your schema</h4>
     <br/>
     <br/>
 </div>
@@ -43,18 +43,15 @@ Read the [quick start guide](https://gqlts.vercel.app/quick-start) to generate a
 
 ## **Features**
 
-- Type completion
-- Type validation
-- Easily fetch all fields in a type
-- Support subscription ( ws, graphql-ws, observable, etc )
-- Built in file upload support
-- Graphql Client built in
-- Works with any client
-- Works in node and the browser
-- Built in Axios Client, and exported to extend with interceptors.
-- Client Operation support for Axios configuration, such as headers, timeout, cancelToken, abortSignal, etc.
-- Support batching queries
-- Consistent response format { data, errors, extensions }
+- Selections as TypeScript objects, with completion and exact response types
+- `--strict-selection` turns a misspelled field into a type error
+- Aliases, unions and interfaces, scalar expansion, custom scalars
+- Built-in client on Axios, or your own fetcher
+- Works with Apollo, SWR, TanStack Query and `fetch` through `generateQueryOp`
+- `{ data, errors }` responses, or `throwOnErrors`
+- Batching, file uploads, request headers, timeouts and `AbortSignal`
+- Subscriptions with `graphql-ws`, or any client such as `graphql-sse`
+- Runs in Node.js, Bun and the browser
 
 > Find more server-client examples in the [examples repo](https://github.com/meabed/graphql-examples)
 > You will find multiple examples with different tools of building schema, query, mutation, websocket subscriptions and more.
@@ -66,10 +63,10 @@ First generate your client executing
 ```sh
 npm install -D @gqlts/cli # cli to generate the client code
 npm install @gqlts/runtime graphql # runtime dependencies
-npx gqlts --schema ./schema.graphql --output ./generated
+npx @gqlts/cli --schema ./schema.graphql --output ./generated
 ```
 
-Use the equivalent commands for your package manager: `pnpm dlx gqlts`, `yarn gqlts`, or `bunx gqlts` all work too.
+Use the equivalent commands for your package manager: `pnpm dlx @gqlts/cli`, `yarn dlx @gqlts/cli`, or `bunx @gqlts/cli`. In a package script the command is `gqlts`.
 
 Then you can use your client as follows
 

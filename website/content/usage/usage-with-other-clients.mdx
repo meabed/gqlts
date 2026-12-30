@@ -1,5 +1,5 @@
 ---
-name: Apollo and custom clients
+title: Apollo and custom clients
 ---
 
 # Apollo and custom clients
@@ -26,21 +26,21 @@ operation.variables;
 
 ```tsx
 import { gql, useQuery } from '@apollo/client';
-import { generateQueryOp, type QueryResult } from './generated';
+import { generateQueryOp, type QueryRequest, type QueryResult } from './generated';
 
 const countriesRequest = {
   countries: {
     name: true,
     code: true,
   },
-};
+} satisfies QueryRequest;
 
-type CountriesResult = QueryResult<typeof countriesRequest>;
+type CountriesData = NonNullable<QueryResult<typeof countriesRequest>['data']>;
 
 export function CountriesPanel() {
   const operation = generateQueryOp(countriesRequest);
 
-  const { data, error, loading } = useQuery<CountriesResult>(gql(operation.query), {
+  const { data, error, loading } = useQuery<CountriesData>(gql(operation.query), {
     variables: operation.variables,
   });
 

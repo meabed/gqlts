@@ -1,205 +1,221 @@
-import Image from 'next/image';
+---
+title: 'Gqlts: write GraphQL as TypeScript objects'
+description: Generate a typed GraphQL client from your schema. Write selections as TypeScript objects and get the exact response type.
+---
 
-<section className='gqlts-hero'>
-  <Image
-    src='/banner.jpg'
-    alt='Gqlts generated TypeScript client preview'
-    fill
-    priority
-    sizes='(max-width: 768px) 100vw, 1100px'
-    className='gqlts-hero__image'
-  />
-  <div className='gqlts-hero__shade' />
-  <div className='gqlts-hero__content'>
-    <p className='gqlts-kicker'>GraphQL SDK generation for TypeScript apps</p>
-    <h1>Generate a typed GraphQL client from your schema.</h1>
-    <p className='gqlts-hero__lead'>
-      {
-        'Install the CLI, point it at a schema, and write GraphQL selections as TypeScript objects. Gqlts prints normal GraphQL operations and gives you response types that match the fields you selected.'
-      }
-    </p>
-    <div className='gqlts-actions'>
-      <a className='gqlts-button' href='/quick-start'>
-        Start in five steps
-      </a>
-      <a className='gqlts-button gqlts-button--secondary' href='/usage/selecting-fields'>
-        Learn request objects
-      </a>
-    </div>
-  </div>
+import { Tabs } from 'nextra/components';
+
+import { BatchDiagram } from '../components/batch-diagram';
+import { EditorVideo } from '../components/editor-video';
+import { Playground } from '../components/playground';
+import { Terminal } from '../components/terminal';
+
+<div className='home'>
+
+# Write GraphQL as TypeScript objects
+
+<div className='home-lead'>
+
+Point Gqlts at a schema and get a typed client. The fields you pick become the query, and the response has exactly those fields.
+
+</div>
+
+<div className='home-actions'>
+  <a href='/quick-start'>Generate a client</a>
+  <a href='https://github.com/meabed/gqlts'>View on GitHub</a>
+</div>
+
+<Playground />
+
+<section className='home-section'>
+
+## The editor knows your schema
+
+Fields, arguments and results complete as you type. With `--strict-selection`, a misspelled field is a type error at any depth.
+
+<div className='home-media'>
+  <EditorVideo />
+</div>
+
 </section>
 
-<div className='gqlts-stat-row'>
-  <div className='gqlts-stat'>
-    <strong>Schema to response types</strong>
-    <span>The generated request object controls the returned TypeScript shape.</span>
-  </div>
-  <div className='gqlts-stat'>
-    <strong>Runtime agnostic output</strong>
-    <span>Generated clients work in Node.js, Bun, browsers, and framework code.</span>
-  </div>
-  <div className='gqlts-stat'>
-    <strong>Practical GraphQL coverage</strong>
-    <span>Queries, mutations, subscriptions, fragments, uploads, batching, aliases, and scalar mapping.</span>
-  </div>
+<section className='home-split'>
+<div>
+
+## One command, plain files
+
+<div className='home-lead'>
+
+Read a schema file or a running endpoint. The output is JavaScript and type declarations you can commit, publish as a package, or import from Node.js, Bun and the browser.
+
+</div>
 </div>
 
-## Start here
+<Terminal />
 
-<div className='gqlts-path' aria-label='Recommended developer path'>
-  <a href='/quick-start#1-install-the-packages'>
-    <strong>1. Install</strong>
-    <span>Add the CLI, runtime, and GraphQL to your app.</span>
-  </a>
-  <a href='/quick-start#2-generate-a-client'>
-    <strong>2. Generate</strong>
-    <span>Use a schema file or introspect a GraphQL endpoint.</span>
-  </a>
-  <a href='/quick-start#3-create-a-client'>
-    <strong>3. Connect</strong>
-    <span>Create the generated client with your endpoint and headers.</span>
-  </a>
-  <a href='/quick-start#4-select-fields'>
-    <strong>4. Query</strong>
-    <span>Select fields in TypeScript and get matching result types.</span>
-  </a>
-  <a href='/quick-start#5-choose-your-next-page'>
-    <strong>5. Expand</strong>
-    <span>Add React, custom fetchers, subscriptions, uploads, or batching.</span>
-  </a>
-</div>
+</section>
 
-## Why use Gqlts
+<section className='home-section'>
 
-<div className='gqlts-feature-grid'>
-  <div className='gqlts-feature'>
-    <h3>Use TypeScript as the operation builder</h3>
-    <p>Write the fields you need as an object and let Gqlts print the GraphQL document.</p>
-  </div>
-  <div className='gqlts-feature'>
-    <h3>Keep response types honest</h3>
-    <p>Select two fields and the result type exposes those fields, including nested arrays and unions.</p>
-  </div>
-  <div className='gqlts-feature'>
-    <h3>Choose the transport per app</h3>
-    <p>
-      {
-        'Use the built-in Axios fetcher, provide a custom fetcher, or generate operations for Apollo, SWR, React Query, or fetch.'
-      }
-    </p>
-  </div>
-  <div className='gqlts-feature'>
-    <h3>Cover common app features</h3>
-    <p>
-      {
-        'GraphQL multipart uploads, graphql-ws subscriptions, batched queries, scalar overrides, and generated type guards.'
-      }
-    </p>
-  </div>
-</div>
+## What apps need after the first query
 
-## Read the docs in this order
-
-<div className='gqlts-link-grid'>
-  <a className='gqlts-link-card' href='/quick-start'>
-    <strong>Quick Start</strong>
-    <span>Install with npm, pnpm, Yarn, or Bun, then generate from a schema file or endpoint.</span>
-  </a>
-  <a className='gqlts-link-card' href='/usage/selecting-fields'>
-    <strong>Core Concepts</strong>
-    <span>Learn request objects, arguments, aliases, scalar expansion, unions, subscriptions, and type helpers.</span>
-  </a>
-  <a className='gqlts-link-card' href='/examples'>
-    <strong>Examples and Recipes</strong>
-    <span>See product screens, admin tables, React Query, uploads, realtime updates, and server scripts.</span>
-  </a>
-  <a className='gqlts-link-card' href='/features'>
-    <strong>Feature Coverage</strong>
-    <span>Check what the SDK generator supports and where hand-written GraphQL is still the better tool.</span>
-  </a>
-</div>
-
-## Typed GraphQL as code
+<div className='home-media'>
+<Tabs items={['Aliases', 'Unions', 'Uploads', 'Subscriptions', 'Errors', 'Any client']}>
+<Tabs.Tab>
+Ask for the same field twice. Each alias keeps its own type.
 
 ```ts
-import { createClient, everything } from './generated';
-
-const client = createClient({
-  url: 'https://countries.trevorblades.com',
-});
-
 const { data } = await client.query({
-  countries: [
-    { filter: { continent: { eq: 'EU' } } },
-    {
-      code: true,
-      name: true,
-      languages: {
-        ...everything,
-      },
-    },
-  ],
   __alias: {
-    featuredCountry: {
-      country: [{ code: 'CA' }, { name: true, emoji: true }],
-    },
+    home: { country: [{ code: 'CA' }, { name: true, emoji: true }] },
+    away: { country: [{ code: 'JP' }, { capital: true }] },
   },
 });
 
-data?.countries[0].languages[0].name;
-data?.featuredCountry?.emoji;
+data?.home?.emoji;
+data?.away?.capital;
 ```
 
-The generated operation stays ordinary GraphQL:
+</Tabs.Tab>
+<Tabs.Tab>
+Select per member with `on_` fields, then narrow with a generated guard.
 
-```graphql
-query ($v1: CountryFilterInput, $v2: ID!) {
-  countries(filter: $v1) {
-    code
-    name
-    languages {
-      code
-      name
-      native
-      rtl
-    }
-  }
-  featuredCountry: country(code: $v2) {
-    name
-    emoji
-  }
+```ts
+const { data } = await client.query({
+  account: {
+    __typename: true,
+    on_User: { name: true },
+    on_Guest: { surname: true },
+  },
+});
+
+if (isUser(data?.account)) {
+  data.account.name;
 }
 ```
 
-## Feedback while you type
+</Tabs.Tab>
+<Tabs.Tab>
+Pass a `File` anywhere in the arguments. The request is sent as GraphQL multipart.
 
-<div className='gqlts-media-grid'>
-  <figure className='gqlts-media-panel'>
-    <Image
-      src='/completion.png'
-      width={491}
-      height={417}
-      alt='Generated field completion in an editor'
-      loading='eager'
-    />
-    <figcaption>Generated request types expose schema-aware completions.</figcaption>
-  </figure>
-  <figure className='gqlts-media-panel'>
-    <Image
-      src='/auto-completions.png'
-      width={470}
-      height={351}
-      alt='TypeScript autocomplete for a GraphQL selection object'
-      loading='eager'
-    />
-    <figcaption>Invalid fields fail where developers work: in the editor and in typecheck.</figcaption>
-  </figure>
+```ts
+const [file] = input.files;
+
+const { data } = await client.mutation({
+  uploadAvatar: [{ file }, { id: true, url: true }],
+});
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+Subscribe over WebSocket out of the box, or bring a server-sent events client.
+
+```ts
+const subscription = client
+  .subscription({ messageAdded: { id: true, text: true } })
+  .subscribe({ next: ({ data }) => console.log(data?.messageAdded.text) });
+
+subscription.unsubscribe();
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+Read `errors` beside partial data, or reject like the rest of your code.
+
+```ts
+const client = createClient({ url: '/graphql', throwOnErrors: true });
+
+try {
+  await client.query({ viewer: { id: true } });
+} catch (error) {
+  if (error instanceof ClientError) console.log(error.errors);
+}
+```
+
+</Tabs.Tab>
+<Tabs.Tab>
+Keep Apollo, SWR, TanStack Query or `fetch`. Gqlts only builds the operation.
+
+```ts
+const { query, variables } = generateQueryOp({
+  countries: [{ filter: { continent: { eq: 'EU' } } }, { name: true }],
+});
+
+await fetch('/graphql', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ query, variables }),
+});
+```
+
+</Tabs.Tab>
+</Tabs>
 </div>
 
-## Works with the GraphQL stack you already use
+</section>
 
-<div className='gqlts-logo-row'>
-  <Image src='/apollo-logo.svg' width={120} height={40} alt='Apollo' loading='eager' />
-  <Image src='/nextjs-logo.svg' width={120} height={40} alt='Next.js' loading='eager' />
-  <Image src='/hasura-logo.svg' width={120} height={40} alt='Hasura' loading='eager' />
+<section className='home-split'>
+<div>
+
+## Many calls, one request
+
+<div className='home-lead'>
+
+Turn on `batch` and components can each ask for what they need. See [batching](/usage/batching-queries) for intervals and errors.
+
+</div>
+</div>
+
+<BatchDiagram />
+
+</section>
+
+<section className='home-section'>
+
+## Fast on large schemas
+
+Version 3.6 measured against 3.5 on the public GitHub schema, which has 994 types, with Node.js 26.
+
+<table className='bench'>
+  <thead>
+    <tr>
+      <th scope='col'>Step</th>
+      <th scope='col'>3.5</th>
+      <th scope='col'>3.6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope='row'>Build a nested query</th>
+      <td>79 µs</td>
+      <td>7.5 µs</td>
+    </tr>
+    <tr>
+      <th scope='row'>Load the generated client</th>
+      <td>15 ms</td>
+      <td>5 ms</td>
+    </tr>
+    <tr>
+      <th scope='row'>Runtime in the browser, gzip</th>
+      <td>35.3 KB</td>
+      <td>33.4 KB</td>
+    </tr>
+  </tbody>
+</table>
+
+</section>
+
+<section className='home-section'>
+
+## Generate yours
+
+Install two packages and run one command.
+
+<div className='home-actions'>
+  <a href='/quick-start'>Open the quick start</a>
+  <a href='/examples'>Browse examples</a>
+</div>
+
+</section>
+
 </div>

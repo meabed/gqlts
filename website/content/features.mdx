@@ -1,122 +1,40 @@
 ---
-name: Feature Coverage
+title: Feature coverage
 ---
 
 # Feature coverage
 
-Gqlts focuses on generated SDKs: schema-driven TypeScript types, request objects, selected response types, and runtime helpers for common GraphQL app behavior.
+What Gqlts supports, and where to read about it.
 
-<div className='gqlts-matrix'>
-  <div>
-    <strong>Schema inputs</strong>
-    SDL files, introspection endpoints, HTTP headers, GET introspection, scalar overrides.
-  </div>
-  <div>
-    <strong>Operation roots</strong>
-    Query, mutation, and subscription roots are generated when the schema exposes them.
-  </div>
-  <div>
-    <strong>Selections</strong>
-    Nested objects, arrays, scalar expansion, field exclusions, `__typename`, operation names, and aliases.
-  </div>
-  <div>
-    <strong>Polymorphism</strong>
-    Union and interface fragments through generated `on_TypeName` request fields.
-  </div>
-  <div>
-    <strong>Runtime transport</strong>
-    Axios fetcher, custom fetcher methods, batching, uploads, and `graphql-ws` subscriptions.
-  </div>
-  <div>
-    <strong>TypeScript output</strong>
-    Request types, response types, result helpers, generated type guards, ESM, CommonJS, and declarations.
-  </div>
-</div>
+| Area           | Supported                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Schema input   | SDL files and introspection over POST or GET, with headers. See [CLI](/generate/cli).                                    |
+| Output         | CommonJS, ES modules or both, a standalone browser bundle, type declarations.                                            |
+| Operations     | Queries, mutations and subscriptions, with names and variables.                                                          |
+| Selections     | Nested fields, arguments, aliases, all scalars at once, exclusions. See [Request objects](/usage/selecting-fields).      |
+| Unions         | `on_TypeName` selections and generated `isTypeName` guards. See [Unions and interfaces](/usage/unions-and-interfaces).   |
+| Type safety    | Response types from the selection, and `--strict-selection` to reject unknown fields.                                    |
+| Transport      | Built-in Axios fetcher, your own fetcher, headers per client or per request, `AbortSignal`.                              |
+| Errors         | `{ data, errors }`, or a thrown `ClientError` with `throwOnErrors`. See [Client setup](/usage/create-the-client#errors). |
+| Batching       | Interval and size limits. See [Batching](/usage/batching-queries).                                                       |
+| Uploads        | `File`, `Blob` and streams anywhere in the arguments, sent as GraphQL multipart.                                         |
+| Subscriptions  | `graphql-ws` built in, or any client such as `graphql-sse`. See [Subscriptions](/usage/subscriptions).                   |
+| Other clients  | `generateQueryOp` and friends return `{ query, variables }`. See [Apollo and others](/usage/usage-with-other-clients).   |
+| Custom scalars | Map each one to a TypeScript type with `-S`.                                                                             |
 
-## Supported request syntax
+## Request syntax
 
-| GraphQL need                     | Gqlts request object                                                       |
-| -------------------------------- | -------------------------------------------------------------------------- |
-| Select a scalar field            | `{ name: true }`                                                           |
-| Select nested fields             | `{ country: { name: true } }`                                              |
-| Pass field arguments             | `{ country: [{ code: 'CA' }, { name: true }] }`                            |
-| Name an operation                | `{ __name: 'CountryDashboard', countries: { name: true } }`                |
-| Select scalar fields quickly     | `{ country: { __scalar: true } }`                                          |
-| Exclude a scalar from `__scalar` | `{ country: { __scalar: true, id: false } }`                               |
-| Alias a field                    | `{ __alias: { featured: { country: [{ code: 'CA' }, { name: true }] } } }` |
-| Select a union member            | `{ search: { __typename: true, on_User: { id: true } } }`                  |
+| Need                     | Request object                                                         |
+| ------------------------ | ---------------------------------------------------------------------- |
+| Select a field           | `{ name: true }`                                                       |
+| Select nested fields     | `{ country: { name: true } }`                                          |
+| Pass arguments           | `{ country: [{ code: 'CA' }, { name: true }] }`                        |
+| Name the operation       | `{ __name: 'Countries', countries: { name: true } }`                   |
+| Select all scalar fields | `{ countries: { __scalar: true } }`                                    |
+| Leave one out            | `{ countries: { __scalar: true, emoji: false } }`                      |
+| Alias a field            | `{ __alias: { home: { country: [{ code: 'CA' }, { name: true }] } } }` |
+| Select a union member    | `{ account: { __typename: true, on_User: { name: true } } }`           |
 
-## Operation example
+## What it leaves out
 
-```ts
-await client.query({
-  __name: 'CountryDashboard',
-  countries: [
-    { filter: { continent: { eq: 'EU' } } },
-    {
-      code: true,
-      name: true,
-      languages: {
-        name: true,
-      },
-    },
-  ],
-  __alias: {
-    featuredCountry: {
-      country: [{ code: 'CA' }, { name: true, emoji: true }],
-    },
-  },
-});
-```
-
-## Unions and interfaces
-
-```ts
-const { data } = await client.query({
-  search: [
-    { text: 'gqlts' },
-    {
-      __typename: true,
-      on_User: {
-        id: true,
-        name: true,
-      },
-      on_Repository: {
-        id: true,
-        name: true,
-        stars: true,
-      },
-    },
-  ],
-});
-```
-
-## Scalar overrides
-
-Map custom scalars to application types while generating:
-
-```bash
-npx gqlts \
-  --schema ./schema.graphql \
-  --output ./generated \
-  -S DateTime:string \
-  -S Upload:File \
-  -S JSON:Record<string,unknown>
-```
-
-## Generated SDK surface
-
-Generated clients expose:
-
-- `createClient` for runtime execution.
-- `generateQueryOp`, `generateMutationOp`, and `generateSubscriptionOp` for external clients.
-- `QueryRequest`, `MutationRequest`, and `SubscriptionRequest` for reusable request objects.
-- `QueryResult`, `MutationResult`, and `SubscriptionResult` for selection-derived response types.
-- `everything` for selecting scalar fields.
-- `is<TypeName>` helpers for unions and interfaces.
-
-## Intentional boundaries
-
-Gqlts keeps the request-object API small. It does not try to replace every hand-written GraphQL document workflow.
-
-Use an existing GraphQL client or hand-written documents when you need directives, persisted document registries, client-only fields, or fragment documents shared across non-TypeScript clients. You can still use Gqlts beside those workflows by calling `generateQueryOp` and passing the generated operation to the client that owns execution.
+Gqlts does not cover directives such as `@include`, client-only fields, persisted documents, or fragments shared with other languages. Write those as GraphQL documents. Both ways work side by side in one app.

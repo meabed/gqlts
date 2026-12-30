@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body {
+    box-sizing: border-box;
+    width: 1280px;
+    height: 640px;
+    margin: 0;
+    padding: 62px 68px 0;
+    overflow: hidden;
+    background: #17121f;
+    color: #f3eef9;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 34px;
+    font-weight: 700;
+  }
+  h1 {
+    margin: 26px 0 44px;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    border: 1px solid #453656;
+    border-radius: 12px;
+    background: #100c17;
+  }
+  pre {
+    margin: 0;
+    padding: 22px 0;
+    font:
+      22px/1.55 Menlo,
+      monospace;
+  }
+  pre + pre {
+    border-left: 1px solid #453656;
+  }
+  pre span {
+    display: block;
+    padding: 0 26px;
+  }
+  .on {
+    background: #4a2a52;
+  }
+  b {
+    color: #f08bdc;
+    font-weight: 400;
+  }
+  i {
+    color: #9cc4ff;
+    font-style: normal;
+  }
+</style>
+<div class="name">
+  <svg viewBox="0 0 24 24" width="38" fill="none" stroke="#f08bdc" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M12 3.5 21 20H3Z" /></svg
+  >Gqlts
+</div>
+<h1>Write GraphQL as<br />TypeScript objects</h1>
+<main>
+  <pre><span>client.query({</span><span>  country: {</span><span class="on">    name: <b>true</b>,</span><span>    emoji: <b>true</b>,</span><span>  },</span><span>});</span></pre>
+  <pre><span>query {</span><span>  country {</span><span class="on">    name</span><span>    emoji</span><span>  }</span><span>}</span></pre>
+  <pre><span>data: {</span><span>  country?: {</span><span class="on">    name: <i>string</i></span><span>    emoji: <i>string</i></span><span>  }</span><span>}</span></pre>
+</main>

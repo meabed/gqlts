@@ -1,0 +1,119 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/vs/editor/editor.main.css" />
+<style>
+  body {
+    margin: 0;
+    background: #17121f;
+    color: #cfc6dc;
+    font:
+      500 22px/1 ui-sans-serif,
+      system-ui,
+      sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 28px;
+    background: #100c17;
+  }
+  header span {
+    padding: 20px 24px;
+    background: #17121f;
+    color: #f3eef9;
+  }
+  #editor {
+    height: 550px;
+    padding-top: 20px;
+  }
+  footer {
+    display: flex;
+    align-items: center;
+    height: 90px;
+    padding: 0 36px;
+    background: #100c17;
+    color: #f3eef9;
+    font-size: 27px;
+  }
+</style>
+<header><span>country.ts</span></header>
+<footer id="caption"></footer>
+<div id="editor"></div>
+<script src="/vs/loader.js"></script>
+<script>
+  require.config({ paths: { vs: '/vs' } });
+  require(['vs/editor/editor.main'], async () => {
+    const ts = monaco.typescript ?? monaco.languages.typescript;
+    ts.typescriptDefaults.setCompilerOptions({
+      strict: true,
+      target: 99,
+      module: 99,
+      moduleResolution: 2,
+      allowNonTsExtensions: true,
+      baseUrl: 'file:///',
+      paths: { '@gqlts/runtime': ['file:///runtime/index.d.ts'] },
+    });
+    for (const [path, text] of Object.entries(await (await fetch('/types.json')).json()))
+      ts.typescriptDefaults.addExtraLib(text, 'file:///' + path);
+    monaco.editor.defineTheme('gqlts', {
+      base: 'vs-dark',
+      inherit: true,
+      rules: [
+        { token: 'keyword', foreground: 'f08bdc' },
+        { token: 'string', foreground: '9ee6c0' },
+        { token: 'identifier', foreground: 'e9e2f3' },
+        { token: 'type.identifier', foreground: '9cc4ff' },
+      ],
+      colors: {
+        'editor.background': '#17121f',
+        'editor.lineHighlightBackground': '#1f1829',
+        'editorSuggestWidget.background': '#221a2e',
+        'editorSuggestWidget.selectedBackground': '#4a2a52',
+        'editorHoverWidget.background': '#221a2e',
+        'editorLineNumber.foreground': '#5b4f6b',
+      },
+    });
+    const model = monaco.editor.createModel(
+      "import { createClient } from './generated';\n\nconst client = createClient();\n\n",
+      'typescript',
+      monaco.Uri.parse('file:///country.ts'),
+    );
+    window.editor = monaco.editor.create(document.getElementById('editor'), {
+      model,
+      theme: 'gqlts',
+      fontSize: 25,
+      lineHeight: 38,
+      fontFamily: 'Menlo, monospace',
+      minimap: { enabled: false },
+      scrollbar: { vertical: 'hidden', horizontal: 'hidden' },
+      overviewRulerLanes: 0,
+      lineNumbersMinChars: 3,
+      automaticLayout: true,
+      stickyScroll: { enabled: false },
+      tabSize: 2,
+      quickSuggestionsDelay: 60,
+      wordBasedSuggestions: 'off',
+      autoClosingBrackets: 'never',
+      autoClosingQuotes: 'never',
+      autoIndent: 'keep',
+      acceptSuggestionOnCommitCharacter: false,
+      formatOnType: false,
+      cursorBlinking: 'solid',
+      guides: { indentation: false },
+      suggestFontSize: 19,
+      suggestLineHeight: 34,
+      suggest: { showWords: false },
+    });
+    model.updateOptions({ bracketColorizationOptions: { enabled: false, independentColorPoolPerBracketType: false } });
+    editor.setPosition(model.getFullModelRange().getEndPosition());
+    editor.focus();
+    const worker = await (await ts.getTypeScriptWorker())(model.uri);
+    window.problems = async () =>
+      (await worker.getSemanticDiagnostics(model.uri.toString())).map((d) =>
+        typeof d.messageText === 'string' ? d.messageText : d.messageText.messageText,
+      );
+    await problems();
+    window.ready = true;
+  });
+</script>

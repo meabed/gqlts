@@ -1,5 +1,5 @@
 ---
-name: React Query and SWR
+title: React Query and SWR
 ---
 
 # React Query and SWR
@@ -10,11 +10,8 @@ Gqlts does not replace your React data library. Use the generated client or oper
 
 Install SWR with your package manager of choice:
 
-```bash
+```sh npm2yarn
 npm install swr
-pnpm add swr
-yarn add swr
-bun add swr
 ```
 
 Declare the fetcher outside the hook call so TypeScript can infer the generated client result.
@@ -49,11 +46,8 @@ export function CountriesPanel({ continent }: { continent: string }) {
 
 ## TanStack Query
 
-```bash
+```sh npm2yarn
 npm install @tanstack/react-query
-pnpm add @tanstack/react-query
-yarn add @tanstack/react-query
-bun add @tanstack/react-query
 ```
 
 ```tsx
