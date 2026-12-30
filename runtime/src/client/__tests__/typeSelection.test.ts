@@ -1,4 +1,4 @@
-import { describe, test } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 
 import { FieldsSelection, StrictSelection } from '@gqlts/runtime/src/client/typeSelection';
 
@@ -661,5 +661,57 @@ describe('strict selection', () => {
     query({ user: [{ id: '1' }, { friends: [{ limit: 1 }, { id: 1, nope: 1 }] }] });
     // @ts-expect-error unknown field in a union fragment
     query({ user: [{ id: '1' }, { pet: { on_Cat: { lives: 1, nope: 1 } } }] });
+  });
+});
+
+describe('a whole request type, as in a mock of client.query', () => {
+  interface Account {
+    id: string;
+    name?: string;
+    __typename: 'Account';
+  }
+  interface Query {
+    account?: Account;
+    total: number;
+    __typename: 'Query';
+  }
+  interface AccountRequest {
+    id?: boolean | number;
+    name?: boolean | number;
+    __typename?: boolean | number;
+    __scalar?: boolean | number;
+  }
+  interface QueryRequest {
+    account?: AccountRequest;
+    total?: boolean | number;
+    __typename?: boolean | number;
+    __scalar?: boolean | number;
+  }
+
+  test('accepts the part of the response that the mock needs', () => {
+    const response: FieldsSelection<Query, QueryRequest> = { account: { id: '1' } };
+    expect(response.account?.id).toBe('1');
+    // @ts-expect-error the fields keep their types
+    response.account = { id: 1 };
+  });
+
+  test('a request with __scalar still has every scalar field', () => {
+    const response: FieldsSelection<Query, { account: { __scalar: true } }> = {
+      account: { id: '1', __typename: 'Account' },
+    };
+    const id: string | undefined = response.account?.id;
+    expect(id).toBe('1');
+    // @ts-expect-error `id` is always there
+    response.account = { __typename: 'Account' };
+  });
+
+  test('fields chosen at run time have the scalar fields of the type', () => {
+    const response: FieldsSelection<Query, { account: Record<string, 1> }> = {
+      account: { id: '1', __typename: 'Account' },
+    };
+    const id: string | undefined = response.account?.id;
+    expect(id).toBe('1');
+    // @ts-expect-error `id` is always there
+    response.account = { __typename: 'Account' };
   });
 });

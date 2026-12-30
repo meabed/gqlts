@@ -21,7 +21,7 @@ export type FieldsSelection<SRC, DST> = DST extends Nil
             : SRC extends { __isUnion?: any }
               ? Omit<SRC, MetaFields>
               : DST extends { __scalar?: any }
-                ? ScalarSelection<SRC, DST>
+                ? ScalarFields<SRC, DST>
                 : DST extends {}
                   ? ObjectSelection<SRC, DST>
                   : never;
@@ -43,6 +43,18 @@ type AliasedFields<SRC, ALIASES> =
 type AliasedField<SRC, ALIAS> = {
   [Key in keyof ALIAS & keyof SRC]: FieldsSelection<NonNullable<SRC[Key]>, NonNullable<ALIAS[Key]>>;
 }[keyof ALIAS & keyof SRC];
+
+/**
+ * Three requests match an optional `__scalar`:
+ * - one that sets it: every scalar field is there;
+ * - fields chosen at run time (`Record<string, 1>`): typed the same, as their names are not known;
+ * - a whole request type such as `QueryRequest`, as in a mock of `client.query`: any field may be missing.
+ */
+type ScalarFields<SRC, DST> = string extends keyof DST
+  ? ScalarSelection<SRC, DST>
+  : DST extends { __scalar: any }
+    ? ScalarSelection<SRC, DST>
+    : Partial<ScalarSelection<SRC, DST>>;
 
 /** `__scalar` selects every scalar field, next to the fields that are selected by name. */
 type ScalarSelection<SRC, DST> = {
