@@ -3,11 +3,17 @@
   "framework": null,
   "buildCommand": "npm run export",
   "outputDirectory": "out",
+  "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../cli ../runtime ../patches ../package.json ../bun.lock",
   "cleanUrls": true,
   "headers": [
     {
       "source": "/_next/static/(.*)",
-      "headers": [{ "key": "cache-control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
