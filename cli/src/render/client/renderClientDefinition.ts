@@ -23,7 +23,7 @@ export function renderClientDefinition(schema: GraphQLSchema, ctx: RenderContext
     } from '${RUNTIME_LIB_NAME}'
     import type { Client as RuntimeWSClient } from "graphql-ws"
     import type { AxiosInstance as RuntimeAxiosInstance } from 'axios'
-    export * from './schema'
+    export * from './schema.js'
     ${renderClientTypesImports({ mutationType, queryType, subscriptionType })}
     export type { FieldsSelection } from '${RUNTIME_LIB_NAME}'
     export interface GraphqlOperation extends RuntimeGraphqlOperation {}
@@ -65,7 +65,7 @@ function renderClientTypesImports({ queryType, mutationType, subscriptionType })
     imports.push(requestTypeName(subscriptionType), subscriptionType.name);
   }
   if (imports.length > 0) {
-    return `import {${imports.join(',')}} from './schema'`;
+    return `import {${imports.join(',')}} from './schema.js'`;
   }
   return '';
 }

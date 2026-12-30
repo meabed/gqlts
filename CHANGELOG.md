@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.5.1 - 2026-12-30](https://github.com/meabed/gqlts/compare/v3.5.0...v3.5.1)
+
+- Generated declarations import `./schema.js` with its extension, so their types resolve under `Node16` and `NodeNext` in an ES module package. No option is needed; other resolution modes work as before.
+
 ## [3.5.0 - 2026-12-30](https://github.com/meabed/gqlts/compare/v3.4.2...v3.5.0)
 
 - Add `--strict-selection` (`strictSelection` in `generate`): selecting a field that the schema does not have is a type error at any depth. Off by default.

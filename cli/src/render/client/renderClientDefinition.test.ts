@@ -77,6 +77,8 @@ test('exported inferred clients are portable when runtime is nested under the ge
       JSON.stringify({
         name: '@example/sdk',
         version: '1.0.0',
+        // An ES module under Node16 resolution also needs file extensions in the declarations.
+        type: 'module',
         main: './index.js',
         types: './index.d.ts',
         exports: {
@@ -129,6 +131,7 @@ test('exported inferred clients are portable when runtime is nested under the ge
     );
     writeFileSync(join(sdkDir, 'node_modules/axios/index.d.ts'), 'export interface AxiosInstance {}\n');
     writeFileSync(join(sdkDir, 'node_modules/graphql-ws/index.d.ts'), 'export interface Client {}\n');
+    writeFileSync(join(tempDir, 'package.json'), JSON.stringify({ type: 'module' }));
     writeFileSync(
       join(tempDir, 'src/sdks/module-user.ts'),
       `

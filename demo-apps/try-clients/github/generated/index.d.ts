@@ -8,8 +8,8 @@
     } from '@gqlts/runtime'
     import type { Client as RuntimeWSClient } from "graphql-ws"
     import type { AxiosInstance as RuntimeAxiosInstance } from 'axios'
-    export * from './schema'
-    import {QueryRequest,Query,MutationRequest,Mutation} from './schema'
+    export * from './schema.js'
+    import {QueryRequest,Query,MutationRequest,Mutation} from './schema.js'
     export type { FieldsSelection } from '@gqlts/runtime'
     export interface GraphqlOperation extends RuntimeGraphqlOperation {}
     export interface ClientOptions extends RuntimeClientOptions {}
