@@ -40,7 +40,7 @@ const navbar = (
       <Link href='/examples'>Examples</Link>
       <Link href='/features'>Features</Link>
     </span>
-    <ThemeSwitch lite className='nav-theme' />
+    <ThemeSwitch lite />
   </Navbar>
 );
 

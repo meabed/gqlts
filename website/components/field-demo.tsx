@@ -127,7 +127,7 @@ export function FieldDemo() {
 
   return (
     <div className='pg' ref={ref} onPointerDown={() => setHasTakenOver(true)} onKeyDown={() => setHasTakenOver(true)}>
-      <section className='pg-pane pg-pane--request' aria-label='Request object'>
+      <section className='pg-pane' aria-label='Request object'>
         <header>
           <h3>You write</h3>
           <span>click a field</span>
