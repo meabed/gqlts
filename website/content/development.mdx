@@ -62,7 +62,7 @@ The generator starts from either the CLI command or the programmatic `generate(c
 
 1. `cli/src/cli.ts` parses flags such as `--schema`, `--endpoint`, `--output`, `--esm`, `--esm-and-cjs`, `--sort`, `-H`, and `-S`.
 2. `cli/src/tasks/validateConfigs.ts` rejects missing or conflicting schema sources.
-3. `cli/src/main.ts` creates the Listr pipeline.
+3. `cli/src/main.ts` runs the generation tasks in order.
 4. `cli/src/tasks/schemaTask.ts` loads a schema from SDL or endpoint introspection.
 5. `cli/src/tasks/clientTasks.ts` creates the output directory and writes the generated files.
 6. Renderers add code into `RenderContext`; file writes stay centralized in the task layer.

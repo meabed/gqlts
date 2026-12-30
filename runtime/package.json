@@ -82,7 +82,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "rm -rf dist esm *.tsbuildinfo && tsgo -p tsconfig.json && tsgo -p tsconfig.esm.json",
+    "build": "rm -rf dist esm *.tsbuildinfo && tsgo -p tsconfig.json && tsgo -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > esm/package.json && node scripts/check-esm.mjs",
     "test": "bun run typecheck:test && bun test src",
     "tsgo": "tsgo -p tsconfig.json --noEmit && tsgo -p src/client/__tests__/tsconfig.json",
     "typecheck": "tsgo -p tsconfig.json --noEmit",

@@ -1,12 +1,12 @@
 import { GraphQLFileLoader } from '@graphql-tools/graphql-file-loader';
 import { loadSchema } from '@graphql-tools/load';
 import { assertValidSchema, lexicographicSortSchema } from 'graphql';
-import { ListrTask } from 'listr';
 
 import { Config } from '../config';
 import { fetchSchema } from '../schema/fetchSchema';
+import { Task } from './task';
 
-export function schemaTask(config: Config): ListrTask {
+export function schemaTask(config: Config): Task {
   const processSchema = (schema) => {
     if (config.sortProperties) {
       return lexicographicSortSchema(schema);
@@ -17,9 +17,8 @@ export function schemaTask(config: Config): ListrTask {
   if (config.endpoint) {
     const endpoint = config.endpoint;
     return {
-      title: `fetching schema using ${config.useGet ? 'GET' : 'POST'} ${endpoint} and headers ${JSON.stringify(
-        config.headers,
-      )}`,
+      // Header names only: the values carry credentials.
+      title: `fetching schema using ${config.useGet ? 'GET' : 'POST'} ${endpoint} and headers ${Object.keys(config.headers ?? {}).join(', ')}`,
       task: async (ctx) => {
         ctx.schema = processSchema(
           await fetchSchema({

@@ -1,4 +1,4 @@
-import { type ClientRequestConfig } from './createClient';
+import { type ClientRequestConfig } from './createClient.js';
 
 type Variables = Record<string, any>;
 type Query = {

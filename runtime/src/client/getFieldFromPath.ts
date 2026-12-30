@@ -1,6 +1,6 @@
 import startsWith from 'lodash.startswith';
 
-import type { LinkedField, LinkedType } from '../types';
+import type { LinkedField, LinkedType } from '../types.js';
 
 export function getFieldFromPath(root: LinkedType | undefined, path: string[]) {
   let current: LinkedField | undefined;

@@ -6,9 +6,9 @@ import {
 } from 'graphql-ws';
 import { Observable } from 'zen-observable-ts';
 
-import { type BatchOptions, createFetcher } from '../fetcher';
-import { type LinkedType } from '../types';
-import { generateGraphqlOperation, type GraphqlOperation, ParseRequestOptions } from './generateGraphqlOperation';
+import { type BatchOptions, createFetcher } from '../fetcher.js';
+import { type LinkedType } from '../types.js';
+import { generateGraphqlOperation, type GraphqlOperation, ParseRequestOptions } from './generateGraphqlOperation.js';
 
 type HeaderValue = string | string[] | number | boolean | null;
 type RawHeaders = Record<string, HeaderValue>;

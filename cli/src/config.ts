@@ -18,6 +18,8 @@ export interface Config {
   onlyEsModules?: boolean;
   onlyCJSModules?: boolean;
   sortProperties?: boolean;
+  // make a selected field that the schema does not have a type error
+  strictSelection?: boolean;
 }
 
 // export interface Options {

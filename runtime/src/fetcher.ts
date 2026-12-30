@@ -1,10 +1,10 @@
 import axios, { type AxiosInstance } from 'axios';
 import FormData from 'form-data';
 
-import { QueryBatcher } from './client/batcher';
-import { type ClientOptions, ClientRequestConfig } from './client/createClient';
-import { type GraphqlOperation } from './client/generateGraphqlOperation';
-import { extractFiles } from './extract-files/extract-files';
+import { QueryBatcher } from './client/batcher.js';
+import { type ClientOptions, ClientRequestConfig } from './client/createClient.js';
+import { type GraphqlOperation } from './client/generateGraphqlOperation.js';
+import { extractFiles } from './extract-files/extract-files.js';
 
 export interface Fetcher {
   fetcherMethod: (gql: GraphqlOperation, config?: ClientRequestConfig) => Promise<any>;

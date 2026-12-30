@@ -93,3 +93,32 @@ type Handle__scalar<SRC, DST> = SRC extends Nil
  * Handle__isUnion processes union types in the selection
  */
 type Handle__isUnion<SRC> = SRC extends Nil ? never : Omit<SRC, FieldsToRemove>;
+
+// Strict selection: `StrictSelection<REQ, R>` is `R` with every field that `REQ` does not declare typed as `never`.
+// Generic inference (`R extends QueryRequest`) skips excess-property checks, so unknown fields pass without it.
+
+type SelectionLeaf = boolean | number | string | null | undefined;
+type KeysOfUnion<T> = T extends unknown ? keyof T : never;
+type ValueOfUnion<T, K extends PropertyKey> = T extends unknown ? (K extends keyof T ? T[K] : never) : never;
+
+/** The object part of a request type, whether the field takes arguments (`[args, fields]`) or not. */
+type RequestFields<REQ> =
+  | Exclude<REQ, SelectionLeaf | readonly unknown[]>
+  | (Extract<REQ, readonly unknown[]> extends readonly [any, (infer FIELDS)?] ? Exclude<FIELDS, SelectionLeaf> : never);
+
+export type StrictSelection<REQ, R> = R extends SelectionLeaf
+  ? R
+  : R extends readonly [infer ARGS, infer FIELDS]
+    ? readonly [ARGS, StrictSelection<RequestFields<REQ>, FIELDS>]
+    : R extends readonly unknown[]
+      ? R
+      : // Fields chosen at run time (`Record<string, 1>`) have no known keys to check.
+        string extends keyof R
+        ? R
+        : {
+            [K in keyof R]: K extends KeysOfUnion<RequestFields<REQ>>
+              ? StrictSelection<ValueOfUnion<RequestFields<REQ>, K>, R[K]>
+              : K extends '__name' | '__alias'
+                ? R[K]
+                : never;
+          };

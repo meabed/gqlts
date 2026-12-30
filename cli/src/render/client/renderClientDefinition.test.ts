@@ -33,6 +33,22 @@ test('renders portable generated client public types', async () => {
   expect(code).toContain('export interface Client<FI = AxiosInstance, RC = ClientRequestConfig>');
 });
 
+test('checks selected fields only when strictSelection is on', async () => {
+  const schema = await toClientSchema(/* GraphQL */ `
+    type Query {
+      user: String
+    }
+  `);
+  const render = async (strictSelection?: boolean) => {
+    const ctx = new RenderContext(schema, { strictSelection });
+    renderClientDefinition(schema, ctx);
+    return ctx.toCode('typescript', true);
+  };
+
+  expect(await render(true)).toContain('request: R & StrictSelection<QueryRequest, R> & { __name?: string }');
+  expect(await render()).not.toContain('StrictSelection');
+});
+
 test('exported inferred clients are portable when runtime is nested under the generated sdk', async () => {
   const schema = await toClientSchema(/* GraphQL */ `
     type Query {
@@ -95,7 +111,7 @@ test('exported inferred clients are portable when runtime is nested under the ge
     writeFileSync(
       join(sdkDir, 'node_modules/@gqlts/runtime/index.d.ts'),
       `
-        export type FieldsSelection<SRC, DST> = SRC
+        export type FieldsSelection<SRC, DST> = { [K in keyof SRC]: K extends keyof DST ? FieldsSelection<SRC[K], DST[K]> : never }
         export interface GraphqlOperation {
           query: string
           variables?: Record<string, unknown>
@@ -116,11 +132,21 @@ test('exported inferred clients are portable when runtime is nested under the ge
     writeFileSync(
       join(tempDir, 'src/sdks/module-user.ts'),
       `
-        import { createClient } from '@example/sdk'
+        import { createClient, type UserRequest } from '@example/sdk'
 
         export const moduleUser = createClient({
           url: 'http://localhost/graphql',
         })
+
+        export async function getUser() {
+          const { data } = await moduleUser.query({ user: { id: true } })
+          return data?.user
+        }
+
+        export async function getAny<R extends UserRequest>(user: R) {
+          const { data } = await moduleUser.query({ user })
+          return data
+        }
       `,
     );
     writeFileSync(

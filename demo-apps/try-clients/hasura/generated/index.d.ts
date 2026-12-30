@@ -1,6 +1,6 @@
 
     import type {
-      FieldsSelection as RuntimeFieldsSelection,
+      FieldsSelection,
       GraphqlOperation as RuntimeGraphqlOperation,
       ClientOptions as RuntimeClientOptions,
       ClientRequestConfig as RuntimeClientRequestConfig,
@@ -10,7 +10,7 @@
     import type { AxiosInstance as RuntimeAxiosInstance } from 'axios'
     export * from './schema'
     import {query_rootRequest,query_root,mutation_rootRequest,mutation_root,subscription_rootRequest,subscription_root} from './schema'
-    export type FieldsSelection<SRC, DST> = RuntimeFieldsSelection<SRC, DST>
+    export type { FieldsSelection } from '@gqlts/runtime'
     export interface GraphqlOperation extends RuntimeGraphqlOperation {}
     export interface ClientOptions extends RuntimeClientOptions {}
     export interface ClientRequestConfig<D = any> extends RuntimeClientRequestConfig<D> {}

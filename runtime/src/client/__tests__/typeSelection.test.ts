@@ -1,6 +1,6 @@
 import { describe, test } from 'bun:test';
 
-import { FieldsSelection } from '@gqlts/runtime/src/client/typeSelection';
+import { FieldsSelection, StrictSelection } from '@gqlts/runtime/src/client/typeSelection';
 
 import { NoExtraProperties } from '../../';
 
@@ -620,3 +620,46 @@ test(
 function dontExecute(f: any) {
   return () => {};
 }
+
+describe('strict selection', () => {
+  interface UserRequest {
+    id?: boolean | number;
+    friends?: [{ limit?: number | null }, UserRequest] | UserRequest;
+    pet?: {
+      on_Cat?: { lives?: boolean | number };
+      on_Dog?: { barks?: boolean | number };
+      __typename?: boolean | number;
+    };
+    __alias?: { [alias: string]: UserRequest };
+    __scalar?: boolean | number;
+  }
+  interface QueryRequest {
+    user?: [{ id: string }, UserRequest];
+    count?: [{ filter?: string }?] | boolean | number;
+  }
+  function query<R extends QueryRequest>(_request: R & StrictSelection<QueryRequest, R> & { __name?: string }) {}
+
+  test('accepts every declared shape', () => {
+    query({ __name: 'Named', user: [{ id: '1' }, { id: 1, friends: { id: 1 } }], count: 1 });
+    query({
+      user: [{ id: '1' }, { friends: [{ limit: 1 }, { id: 1 }], pet: { __typename: 1, on_Cat: { lives: 1 } } }],
+    });
+    query({ user: [{ id: '1' }, { __scalar: 1, __alias: { me: { id: 1 } } }] });
+    query({ count: [{ filter: 'a' }] });
+    const chosenAtRunTime: Record<string, 1> = { id: 1 };
+    query({ user: [{ id: '1' }, chosenAtRunTime] });
+  });
+
+  test('rejects unknown fields at any depth', () => {
+    // @ts-expect-error unknown root field
+    query({ nope: 1 });
+    // @ts-expect-error unknown field next to a known one
+    query({ user: [{ id: '1' }, { id: 1, nope: 1 }] });
+    // @ts-expect-error unknown field below a field without arguments
+    query({ user: [{ id: '1' }, { friends: { id: 1, nope: 1 } }] });
+    // @ts-expect-error unknown field below a field with arguments
+    query({ user: [{ id: '1' }, { friends: [{ limit: 1 }, { id: 1, nope: 1 }] }] });
+    // @ts-expect-error unknown field in a union fragment
+    query({ user: [{ id: '1' }, { pet: { on_Cat: { lives: 1, nope: 1 } } }] });
+  });
+});

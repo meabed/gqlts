@@ -1,7 +1,6 @@
 import { resolve } from 'path';
 
 import { build } from 'esbuild';
-import Listr, { ListrTask } from 'listr';
 import camelCase from 'lodash/camelCase';
 
 import { Config } from '../config';
@@ -14,6 +13,7 @@ import { renderResponseTypes } from '../render/responseTypes/renderResponseTypes
 import { renderSchema } from '../render/schema/renderSchema';
 import { renderTypeGuards } from '../render/typeGuards/renderTypeGuards';
 import { renderTypeMap } from '../render/typeMap/renderTypeMap';
+import { Task } from './task';
 
 const schemaGqlFile = 'schema.graphql';
 const schemaTypesFile = 'schema.ts';
@@ -30,14 +30,14 @@ function toStandaloneGlobalName(packageName: string) {
   return /^[A-Za-z_$]/.test(globalName) ? globalName : `_${globalName}`;
 }
 
-export function clientTasks(config: Config): ListrTask[] {
+export function clientTasks(config: Config): Task[] {
   const clientFileEsm = config.onlyEsModules ? 'index.js' : 'index.esm.js';
 
   if (!config.output) throw new Error('`output` must be defined in the config');
 
   const output = config.output;
 
-  const tasks: (false | ListrTask)[] = [
+  const writeTasks: (false | Task)[] = [
     {
       title: `writing ${schemaGqlFile}`,
       task: async (ctx) => {
@@ -120,28 +120,10 @@ export function clientTasks(config: Config): ListrTask[] {
         await writeFileToPath([output, clientTypesFile], await renderCtx.toCode('typescript'));
       },
     },
-    !!config?.['standalone-name'] && {
-      title: `writing UMD`,
-      task: async () => {
-        const standaloneName = config['standalone-name'];
-        if (!standaloneName) return;
-
-        const inFile = resolve(output, clientFileCjs);
-        const outFile = resolve(output, 'standalone.js');
-
-        await build({
-          entryPoints: [inFile],
-          outfile: outFile,
-          bundle: true,
-          format: 'iife',
-          globalName: toStandaloneGlobalName(standaloneName),
-          minify: Boolean(config['standalone-compress']),
-          platform: 'browser',
-          target: 'es2018',
-        });
-      },
-    },
   ];
+
+  const files = writeTasks.filter((task) => task !== false);
+  const standaloneName = config['standalone-name'];
 
   return [
     {
@@ -149,8 +131,31 @@ export function clientTasks(config: Config): ListrTask[] {
       task: () => ensurePath([output], true),
     },
     {
-      title: `writing files`,
-      task: () => new Listr(tasks.filter((x) => Boolean(x)) as ReadonlyArray<ListrTask>, { concurrent: true }),
+      title: files.map(({ title }) => title).join('\n'),
+      task: (ctx) => Promise.all(files.map(({ task }) => task(ctx))),
     },
+    // Bundles the files written above, so it runs after them.
+    ...(standaloneName
+      ? [
+          {
+            title: `writing UMD`,
+            task: async () => {
+              const inFile = resolve(output, clientFileCjs);
+              const outFile = resolve(output, 'standalone.js');
+
+              await build({
+                entryPoints: [inFile],
+                outfile: outFile,
+                bundle: true,
+                format: 'iife',
+                globalName: toStandaloneGlobalName(standaloneName),
+                minify: Boolean(config['standalone-compress']),
+                platform: 'browser',
+                target: 'es2018',
+              });
+            },
+          },
+        ]
+      : []),
   ];
 }

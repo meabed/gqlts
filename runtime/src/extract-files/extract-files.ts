@@ -26,9 +26,16 @@ export function isExtractableFile(value: File | Blob | ReadableStream | ReactNat
   );
 }
 
-export function extractFiles(value, path = '', isExtractableFileMethod = isExtractableFile) {
+export interface ExtractedFiles<T> {
+  /** The input with every file replaced by `null`. */
+  clone: T;
+  /** Each file with the object paths it was found at. */
+  files: Map<any, string[]>;
+}
+
+export function extractFiles<T>(value: T, path = '', isExtractableFileMethod = isExtractableFile): ExtractedFiles<T> {
   // Map of extracted files and their object paths within the input value.
-  const files = new Map();
+  const files = new Map<any, string[]>();
 
   // Map of arrays and objects recursive within the input value and their clones,
   // for reusing clones of values that are referenced multiple times within the

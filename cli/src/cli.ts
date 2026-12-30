@@ -86,6 +86,11 @@ const program = yargs(process.argv.slice(2))
     default: false,
     description: 'sort object properties to not create diffs after generations',
   })
+  .option('strict-selection', {
+    type: 'boolean',
+    default: false,
+    description: 'make selecting a field that is not in the schema a type error',
+  })
   .option('verbose', { alias: 'v', type: 'boolean', default: false })
   .example(
     '$0 --output ./generated --endpoint http://localhost:3000  -H "Authorization: Bearer xxx"',
@@ -126,6 +131,7 @@ const config: Config = {
   'standalone-compress': program['standalone-compress'],
   verbose: program.verbose,
   sortProperties: program.sort,
+  strictSelection: program['strict-selection'],
 };
 
 if (!validateConfigs([config])) {

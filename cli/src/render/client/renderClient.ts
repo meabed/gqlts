@@ -118,9 +118,9 @@ export function renderClientEsm(schema: GraphQLSchema, ctx: RenderContext) {
       generateGraphqlOperation,
       assertSameVersion,
   } from '${RUNTIME_LIB_NAME}'
-  import types from './types.esm'
+  import types from './types.esm.js'
   var typeMap = linkTypeMap(types)
-  export * from './guards.esm'
+  export * from './guards.esm.js'
 
   export var version = ${JSON.stringify(version)}
   assertSameVersion(version)

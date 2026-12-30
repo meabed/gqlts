@@ -5,9 +5,9 @@
       generateGraphqlOperation,
       assertSameVersion,
   } from '@gqlts/runtime'
-  import types from './types.esm'
+  import types from './types.esm.js'
   var typeMap = linkTypeMap(types)
-  export * from './guards.esm'
+  export * from './guards.esm.js'
 
   export var version = "3.4.1-beta.0"
   assertSameVersion(version)

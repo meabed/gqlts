@@ -1,5 +1,5 @@
-import { type LinkedType } from '../types';
-import { getFieldFromPath } from './getFieldFromPath';
+import { type LinkedType } from '../types.js';
+import { getFieldFromPath } from './getFieldFromPath.js';
 
 export interface Args {
   [arg: string]: any | undefined;

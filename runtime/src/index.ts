@@ -1,14 +1,16 @@
-export { createClient } from './client/createClient';
-export type { ClientOptions, ClientRequestConfig, GraphQLClient } from './client/createClient';
-export type { FieldsSelection } from './client/typeSelection';
-export type { NoExtraProperties } from './types';
-export { generateGraphqlOperation } from './client/generateGraphqlOperation';
-export type { GraphqlOperation, Request, Fields, Args } from './client/generateGraphqlOperation';
-export { linkTypeMap } from './client/linkTypeMap';
+export { createClient } from './client/createClient.js';
+export type { ClientOptions, ClientRequestConfig, GraphQLClient } from './client/createClient.js';
+export type { FieldsSelection, StrictSelection } from './client/typeSelection.js';
+export type { NoExtraProperties } from './types.js';
+export { generateGraphqlOperation } from './client/generateGraphqlOperation.js';
+export type { GraphqlOperation, Request, Fields, Args } from './client/generateGraphqlOperation.js';
+export { linkTypeMap } from './client/linkTypeMap.js';
 export { Observable } from 'zen-observable-ts';
-export { createFetcher } from './fetcher';
-export type { Fetcher, BatchOptions, GraphQLErrorResult } from './fetcher';
-export { ClientError } from './error';
+export { createFetcher } from './fetcher.js';
+export type { Fetcher, BatchOptions, GraphQLErrorResult } from './fetcher.js';
+export { ClientError } from './error.js';
+export { extractFiles, ReactNativeFile } from './extract-files/extract-files.js';
+export type { ExtractedFiles } from './extract-files/extract-files.js';
 
 /**
  * Convenience object to request all scalar fields of a type

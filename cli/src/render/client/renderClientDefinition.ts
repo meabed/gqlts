@@ -11,10 +11,11 @@ export function renderClientDefinition(schema: GraphQLSchema, ctx: RenderContext
   const subscriptionType = schema.getSubscriptionType();
   const prefix = ctx.config?.methodPrefix || '';
   const suffix = ctx.config?.methodSuffix || '';
+  const strictSelection = Boolean(ctx.config?.strictSelection);
 
   ctx.addCodeBlock(`
     import type {
-      FieldsSelection as RuntimeFieldsSelection,
+      FieldsSelection,${strictSelection ? ' StrictSelection,' : ''}
       GraphqlOperation as RuntimeGraphqlOperation,
       ClientOptions as RuntimeClientOptions,
       ClientRequestConfig as RuntimeClientRequestConfig,
@@ -24,7 +25,7 @@ export function renderClientDefinition(schema: GraphQLSchema, ctx: RenderContext
     import type { AxiosInstance as RuntimeAxiosInstance } from 'axios'
     export * from './schema'
     ${renderClientTypesImports({ mutationType, queryType, subscriptionType })}
-    export type FieldsSelection<SRC, DST> = RuntimeFieldsSelection<SRC, DST>
+    export type { FieldsSelection } from '${RUNTIME_LIB_NAME}'
     export interface GraphqlOperation extends RuntimeGraphqlOperation {}
     export interface ClientOptions extends RuntimeClientOptions {}
     export interface ClientRequestConfig<D = any> extends RuntimeClientRequestConfig<D> {}
@@ -37,7 +38,7 @@ export function renderClientDefinition(schema: GraphQLSchema, ctx: RenderContext
   `);
 
   // Client interface
-  ctx.addCodeBlock(renderClientType({ mutationType, queryType, subscriptionType }));
+  ctx.addCodeBlock(renderClientType({ mutationType, queryType, subscriptionType, strictSelection }));
 
   // generateQueryOp and QueryResult types
   ctx.addCodeBlock(
@@ -69,13 +70,17 @@ function renderClientTypesImports({ queryType, mutationType, subscriptionType })
   return '';
 }
 
-function renderClientType({ queryType, mutationType, subscriptionType }) {
+function renderClientType({ queryType, mutationType, subscriptionType, strictSelection }) {
   let interfaceContent = '';
+  const requestParam = (type) =>
+    strictSelection
+      ? `R & StrictSelection<${requestTypeName(type)}, R> & { __name?: string }`
+      : 'R & { __name?: string }';
 
   if (queryType) {
     interfaceContent += `
         query<R extends ${requestTypeName(queryType)}>(
-            request: R & { __name?: string },
+            request: ${requestParam(queryType)},
             config?: RC,
         ): Promise<GraphqlResponse<FieldsSelection<${queryType.name}, R>>>
         `;
@@ -84,7 +89,7 @@ function renderClientType({ queryType, mutationType, subscriptionType }) {
   if (mutationType) {
     interfaceContent += `
         mutation<R extends ${requestTypeName(mutationType)}>(
-            request: R & { __name?: string },
+            request: ${requestParam(mutationType)},
             config?: RC,
         ): Promise<GraphqlResponse<FieldsSelection<${mutationType.name}, R>>>
         `;
@@ -93,7 +98,7 @@ function renderClientType({ queryType, mutationType, subscriptionType }) {
   if (subscriptionType) {
     interfaceContent += `
         subscription<R extends ${requestTypeName(subscriptionType)}>(
-            request: R & { __name?: string },
+            request: ${requestParam(subscriptionType)},
         ): Observable<GraphqlResponse<FieldsSelection<${subscriptionType.name}, R>>>
         `;
   }

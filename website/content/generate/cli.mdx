@@ -74,6 +74,21 @@ gqlts \
 
 If a custom scalar is not mapped, the generated type falls back to `any`.
 
+## Reject unknown fields
+
+Use `--strict-selection` to make a selected field that the schema does not have a type error, at any depth. Without it, an unknown field next to a valid one compiles and fails when the operation is generated or sent.
+
+```bash
+gqlts --strict-selection --schema ./schema.graphql --output ./generated
+```
+
+```ts
+await client.query({ countries: { name: true, nmae: true } });
+//                                            ^ type error
+```
+
+Selections typed as `Record<string, 1>`, such as fields chosen at run time, are still accepted. A generic wrapper that forwards its type parameter (`<T extends CountryRequest>(fields: T)`) does not compile in this mode: type the parameter as `CountryRequest` instead.
+
 ## Choose module output
 
 By default, Gqlts writes CommonJS output. Use ESM when your app or package is ESM-first:
@@ -111,3 +126,4 @@ Most servers return stable introspection order. Add this flag only when generate
 | `--esm`                         | Generate ESM output only.                          |
 | `--esm-and-cjs`                 | Generate ESM and CommonJS output.                  |
 | `--sort`                        | Sort generated object properties for stable diffs. |
+| `--strict-selection`            | Make selecting an unknown field a type error.      |
