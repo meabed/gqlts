@@ -1,12 +1,15 @@
 # Changelog
 
-## Unreleased
+## [3.5.0 - 2026-12-30](https://github.com/meabed/gqlts/compare/v3.4.2...v3.5.0)
 
 - Add `--strict-selection` (`strictSelection` in `generate`): selecting a field that the schema does not have is a type error at any depth. Off by default.
 - Fix the ESM build of `@gqlts/runtime` in Node.js: relative imports carry their file extension and `esm` is marked as a module, so `import` from an ES module works. The generated ESM client imports its own files the same way.
 - Fix TS2883 on exported functions whose inferred return type contains a selected response: the generated client re-exports `FieldsSelection` instead of aliasing it.
 - Remove the unmaintained `listr` from the CLI: it could not find `rxjs` in isolated installs, so generation crashed. A schema that fails to load no longer empties the output directory, the standalone bundle is built after the files it reads, and `--verbose` prints header names without their values.
 - Export `extractFiles`, `ReactNativeFile` and the `ExtractedFiles` type from `@gqlts/runtime`.
+
+## 3.3.0 to 3.4.2
+
 - Generate portable SDK-owned client declaration types so exported inferred generated clients no longer require TypeScript references to nested dependency paths such as `sdk/node_modules/@gqlts/runtime`, `sdk/node_modules/axios`, or `sdk/node_modules/graphql-ws`.
 - Refresh the Bun lockfile after the latest dependency batch so `bun ci` stays clean with frozen installs on `develop`.
 - Replace Changesets with semantic-release so one release run computes the version, stamps `@gqlts/runtime` and `@gqlts/cli`, and publishes both packages at the same version.

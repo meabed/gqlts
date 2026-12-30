@@ -96,11 +96,9 @@ jobs:
           set -euo pipefail
           npx semantic-release $DRY_RUN_FLAG 2>&1 | tee release-output.txt
 
-          if grep -qE 'Published release|Created tag' release-output.txt; then
-            VERSION=$(grep -oE 'Published release [0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?' release-output.txt | sed 's/^Published release //' | head -1)
-            if [[ -z "$VERSION" ]]; then
-              VERSION=$(grep -oE 'Created tag v[0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9.]+)?' release-output.txt | sed 's/^Created tag v//' | head -1)
-            fi
+          # A dry run creates no tag, so it reports no release.
+          VERSION=$(sed -nE 's/.*Created tag v([0-9][0-9A-Za-z.-]*).*/\1/p' release-output.txt | head -1)
+          if [[ -n "$VERSION" ]]; then
             echo "release_published=true" >> "$GITHUB_OUTPUT"
             echo "version=$VERSION" >> "$GITHUB_OUTPUT"
             echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
