@@ -75,6 +75,10 @@
           {
             "type": "chore",
             "release": false
+          },
+          {
+            "scope": "website",
+            "release": false
           }
         ],
         "parserOpts": {
