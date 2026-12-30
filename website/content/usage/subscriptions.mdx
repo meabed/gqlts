@@ -18,7 +18,7 @@ const client = createClient({
   },
 });
 
-const { unsubscribe } = client
+const subscription = client
   .subscription({
     userUpdated: {
       ...everything,
@@ -28,6 +28,9 @@ const { unsubscribe } = client
     next: (event) => console.log(event.data?.userUpdated),
     error: console.error,
   });
+
+// later
+subscription.unsubscribe();
 ```
 
 ## Subscription URL
@@ -66,6 +69,24 @@ const client = createClient({
   webSocketImpl: WebSocket,
 });
 ```
+
+## Server-sent events
+
+Pass your own client to use another protocol. The client of [`graphql-sse`](https://github.com/enisdenjo/graphql-sse) works as it is:
+
+```ts
+import { createClient as createSseClient } from 'graphql-sse';
+import { createClient } from './generated';
+
+const client = createClient({
+  url: 'https://api.example.com/graphql',
+  subscription: {
+    client: createSseClient({ url: 'https://api.example.com/graphql/stream' }),
+  },
+});
+```
+
+Any object with a `subscribe(operation, sink)` method that returns an unsubscribe function is accepted.
 
 ## SSR and Next.js
 

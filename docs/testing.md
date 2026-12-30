@@ -39,7 +39,10 @@ flowchart TD
 - `cli/src/render/schema/renderSchema.test.ts`: printed schema output.
 - `cli/src/render/typeMap/index.test.ts`: compressed type map output.
 - `runtime/src/client/__tests__/typeSelection.test.ts`: compile-time response selection behavior.
-- `runtime/src/client/__tests__/createClient.test.ts`: subscription client options and explicit WebSocket implementation handling.
+- `runtime/src/client/__tests__/createClient.test.ts`: subscription clients, explicit WebSocket implementations, and `throwOnErrors`.
+- `runtime/src/client/__tests__/batcher.test.ts`: batch splitting, and settling every request when a batch fails.
+- `runtime/src/extract-files/__tests__/extract-files.test.ts`: upload paths and circular references.
+- `runtime/scripts/check-build.mjs`: the published entry points load, and import only declared dependencies.
 - `runtime/src/client/__tests__/generateGraphqlOperation.test.ts`: generated GraphQL operation strings.
 - `demo-apps/integration-tests/tests/simple.ts`: generated operation strings and snapshots.
 - `demo-apps/integration-tests/tests/execution.ts`: query, mutation, batching, headers, and subscription execution against an in-process server.

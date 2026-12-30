@@ -112,7 +112,7 @@ await client.mutation({
 Subscriptions return observables. The runtime uses `graphql-ws` and accepts an explicit WebSocket implementation when the runtime needs one.
 
 ```ts
-const subscription = client.subscription({
+const notifications = client.subscription({
   notificationCreated: {
     id: true,
     title: true,
@@ -120,7 +120,7 @@ const subscription = client.subscription({
   },
 });
 
-const { unsubscribe } = subscription.subscribe({
+const subscription = notifications.subscribe({
   next: (event) => console.log(event.data?.notificationCreated),
   error: console.error,
 });

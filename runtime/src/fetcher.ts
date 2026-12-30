@@ -57,6 +57,7 @@ function createAxiosFetcher(axiosInstance: AxiosInstance, options: ClientOptions
     fetcherInstance: _fetcherInstance,
     subscription: _subscription,
     webSocketImpl: _webSocketImpl,
+    throwOnErrors: _throwOnErrors,
     ...axiosConfig
   } = options;
 

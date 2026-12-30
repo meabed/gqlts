@@ -51,4 +51,10 @@ await Promise.all([
 ]);
 ```
 
+## Errors
+
+Each caller settles with its own response. In batch mode a response with errors rejects with that response. When the whole batch fails, such as on a network error, every request in it rejects.
+
+A batch is sent with the per-request config of its first request.
+
 Keep the batch interval small for interactive screens. Larger intervals reduce network requests but can delay visible UI updates.

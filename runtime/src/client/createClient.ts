@@ -6,9 +6,16 @@ import {
 } from 'graphql-ws';
 import { Observable } from 'zen-observable-ts';
 
-import { type BatchOptions, createFetcher } from '../fetcher.js';
+import { ClientError } from '../error.js';
+import { createFetcher } from '../fetcher.js';
 import { type LinkedType } from '../types.js';
-import { generateGraphqlOperation, type GraphqlOperation, ParseRequestOptions } from './generateGraphqlOperation.js';
+import type { BatchOptions } from './batcher.js';
+import {
+  type Fields,
+  generateGraphqlOperation,
+  type GraphqlOperation,
+  type ParseRequestOptions,
+} from './generateGraphqlOperation.js';
 
 type HeaderValue = string | string[] | number | boolean | null;
 type RawHeaders = Record<string, HeaderValue>;
@@ -24,6 +31,9 @@ export type BaseFetcher = {
   fetcherInstance: AxiosInstance | unknown | undefined;
 };
 
+/** Runs a subscription; the clients of `graphql-ws` and `graphql-sse` both have this shape. */
+export type SubscriptionClient = Pick<WSClient, 'subscribe'>;
+
 export type ClientOptions = Omit<ClientRequestConfig, 'body' | 'headers'> & {
   url?: string;
   timeout?: number;
@@ -31,7 +41,14 @@ export type ClientOptions = Omit<ClientRequestConfig, 'body' | 'headers'> & {
   fetcherMethod?: BaseFetcher['fetcherMethod'];
   fetcherInstance?: BaseFetcher['fetcherInstance'];
   headers?: Headers;
-  subscription?: { url?: string; headers?: Headers } & Partial<WSClientOptions>;
+  /** Reject with a `ClientError` when the response has errors, instead of resolving with them in `errors`. */
+  throwOnErrors?: boolean;
+  subscription?: {
+    url?: string;
+    headers?: Headers;
+    /** Replaces the built-in `graphql-ws` client, for example with one from `graphql-sse`. */
+    client?: SubscriptionClient;
+  } & Partial<WSClientOptions>;
   webSocketImpl?: unknown;
   generateGraphqlOperationOptions?: ParseRequestOptions;
 };
@@ -62,64 +79,61 @@ export function createClient({
     fetcherMethod,
   };
 
-  if (queryRoot) {
-    client.query = (request, config) => {
-      if (!queryRoot) throw new Error('queryRoot argument is missing');
-      return client.fetcherMethod(
-        generateGraphqlOperation('query', queryRoot, request, generateGraphqlOperationOptions),
-        config,
-      );
-    };
-  }
+  const execute = (
+    operation: 'query' | 'mutation',
+    root: LinkedType,
+    request: Fields,
+    config?: ClientRequestConfig,
+  ) => {
+    const response = client.fetcherMethod(
+      generateGraphqlOperation(operation, root, request, generateGraphqlOperationOptions),
+      config,
+    );
+    return options.throwOnErrors ? rejectOnErrors(response) : response;
+  };
 
-  if (mutationRoot) {
-    client.mutation = (request, config) => {
-      if (!mutationRoot) throw new Error('mutationRoot argument is missing');
-      return client.fetcherMethod(
-        generateGraphqlOperation('mutation', mutationRoot, request, generateGraphqlOperationOptions),
-        config,
-      );
-    };
-  }
+  if (queryRoot) client.query = (request, config) => execute('query', queryRoot, request, config);
+  if (mutationRoot) client.mutation = (request, config) => execute('mutation', mutationRoot, request, config);
 
   if (subscriptionRoot) {
     client.subscription = (request, config) => {
-      if (!subscriptionRoot) {
-        throw new Error('subscriptionRoot argument is missing');
-      }
-      const op = generateGraphqlOperation('subscription', subscriptionRoot, request, generateGraphqlOperationOptions);
-      if (!client.wsClient) {
-        client.wsClient = getSubscriptionClient(options, config);
-      }
-      return new Observable<any>((observer) => {
-        const unsubscribe = client.wsClient?.subscribe(op, {
-          next: (data) => observer.next(data),
-          error: (err) => observer.error(err),
-          complete: () => observer.complete(),
-        });
+      const operation = generateGraphqlOperation(
+        'subscription',
+        subscriptionRoot,
+        request,
+        generateGraphqlOperationOptions,
+      );
+      const subscriptionClient =
+        options.subscription?.client ?? (client.wsClient ??= getSubscriptionClient(options, config));
 
-        return () => {
-          unsubscribe?.();
-        };
-      });
+      return new Observable<any>((observer) =>
+        subscriptionClient.subscribe(operation, {
+          next: (data) => observer.next(data),
+          error: (error) => observer.error(error),
+          complete: () => observer.complete(),
+        }),
+      );
     };
   }
 
   return client;
 }
 
-function getSubscriptionClient(opts: ClientOptions = {}, config?: ClientOptions): WSClient {
-  const { url: httpClientUrl, subscription, webSocketImpl } = opts || {};
-  let { url, headers = {}, ...restOpts } = subscription || {};
+async function rejectOnErrors(response: Promise<any>): Promise<any> {
+  // A batched request rejects with the response that has the errors.
+  const result = await response.catch((reason) => {
+    if (reason?.errors?.length) return reason;
+    throw reason;
+  });
+  if (result?.errors?.length) throw new ClientError(result.errors);
+  return result;
+}
 
-  // by default use the top level url
-  if (!url && httpClientUrl) {
-    url = httpClientUrl?.replace(/^http/, 'ws');
-  }
+function getSubscriptionClient(options: ClientOptions, config?: ClientOptions): WSClient {
+  const { url: httpUrl, subscription, webSocketImpl } = options;
+  const { url = httpUrl?.replace(/^http/, 'ws'), headers = {}, ...restOpts } = subscription ?? {};
 
-  if (!url) {
-    throw new Error('Subscription client error: missing url parameter');
-  }
+  if (!url) throw new Error('Subscription client error: missing url parameter');
 
   const explicitWebSocketImpl = getExplicitWebSocketImpl(
     config?.webSocketImpl ?? restOpts.webSocketImpl ?? webSocketImpl,
@@ -130,13 +144,9 @@ function getSubscriptionClient(opts: ClientOptions = {}, config?: ClientOptions)
     lazy: true,
     shouldRetry: () => true,
     retryAttempts: 3,
-    connectionParams: async () => {
-      let headersObject = typeof headers == 'function' ? await headers() : headers;
-      headersObject = headersObject || {};
-      return {
-        headers: headersObject,
-      };
-    },
+    connectionParams: async () => ({
+      headers: (typeof headers === 'function' ? await headers() : headers) || {},
+    }),
     ...restOpts,
     ...config,
   };
@@ -148,21 +158,11 @@ function getSubscriptionClient(opts: ClientOptions = {}, config?: ClientOptions)
   return createWSClient(wsOpts);
 }
 
+const webSocketStates = ['CONNECTING', 'OPEN', 'CLOSING', 'CLOSED'];
+
+/** Ignores values that are not a WebSocket class, such as the empty module a bundler leaves on the server. */
 function getExplicitWebSocketImpl(webSocketImpl: unknown): unknown {
-  if (!webSocketImpl) {
-    return undefined;
-  }
-
-  if (
-    typeof webSocketImpl === 'function' &&
-    'constructor' in webSocketImpl &&
-    'CLOSED' in webSocketImpl &&
-    'CLOSING' in webSocketImpl &&
-    'CONNECTING' in webSocketImpl &&
-    'OPEN' in webSocketImpl
-  ) {
-    return webSocketImpl;
-  }
-
-  return undefined;
+  const isWebSocketClass =
+    typeof webSocketImpl === 'function' && webSocketStates.every((state) => state in webSocketImpl);
+  return isWebSocketClass ? webSocketImpl : undefined;
 }

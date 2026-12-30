@@ -1,5 +1,5 @@
 export { createClient } from './client/createClient.js';
-export type { ClientOptions, ClientRequestConfig, GraphQLClient } from './client/createClient.js';
+export type { ClientOptions, ClientRequestConfig, GraphQLClient, SubscriptionClient } from './client/createClient.js';
 export type { FieldsSelection, StrictSelection } from './client/typeSelection.js';
 export type { NoExtraProperties } from './types.js';
 export { generateGraphqlOperation } from './client/generateGraphqlOperation.js';

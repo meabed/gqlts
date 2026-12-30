@@ -45,6 +45,22 @@ const client = createClient({
 });
 ```
 
+## Errors
+
+By default a request resolves with `{ data, errors }`, also when the network fails, so you can use partial data. Set `throwOnErrors` to reject with a `ClientError` instead, which is what React Query and SWR expect:
+
+```ts
+const client = createClient({ url: '/graphql', throwOnErrors: true });
+
+try {
+  await client.query({ viewer: { id: true } });
+} catch (error) {
+  // error.errors holds the GraphQL errors
+}
+```
+
+`ClientError` is exported from `@gqlts/runtime`.
+
 ## Custom fetcher
 
 Use `fetcherMethod` when your app already owns HTTP behavior, logging, retries, or auth refresh.
@@ -83,4 +99,12 @@ await client.query(
     },
   },
 );
+```
+
+Pass an `AbortSignal` the same way to cancel a request:
+
+```ts
+const controller = new AbortController();
+
+await client.query({ viewer: { id: true } }, { signal: controller.signal });
 ```
