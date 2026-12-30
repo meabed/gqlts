@@ -23,6 +23,7 @@
     "export": "bun run build",
     "gen": "node ../cli/dist/cli.js --schema ./lib/countries.graphql --output ./generated --esm --strict-selection && node scripts/copy-playground-assets.mjs",
     "lint": "oxlint . --react-plugin --jsx-a11y-plugin --nextjs-plugin",
+    "test": "bun test components",
     "tsgo": "tsgo -p tsconfig.json --noEmit",
     "typecheck": "tsgo -p tsconfig.json --noEmit"
   },

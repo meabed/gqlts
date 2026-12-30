@@ -65,7 +65,7 @@
     "release:publish": "bun ./scripts/release/publish-packages.mjs",
     "release:stamp": "bun ./scripts/release/stamp-version.mjs",
     "release:verify": "bun run buildall && bun run test && ./demo-apps/build-and-test.sh",
-    "test": "bun run --parallel --filter '@gqlts/*' test",
+    "test": "bun run --parallel --filter '@gqlts/*' --filter website test",
     "tsgo": "bun run --parallel --filter '*' --if-present tsgo",
     "typecheck": "bun run --parallel --filter '*' --if-present typecheck",
     "watch": "bun run --parallel --filter '@gqlts/*' watch"

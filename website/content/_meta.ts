@@ -7,7 +7,15 @@ export default {
   },
   playground: {
     title: 'Playground',
-    theme: { layout: 'full', sidebar: false, toc: false, pagination: false, timestamp: false, copyPage: false },
+    theme: {
+      layout: 'full',
+      breadcrumb: false,
+      sidebar: false,
+      toc: false,
+      pagination: false,
+      timestamp: false,
+      copyPage: false,
+    },
   },
   'quick-start': '',
   agents: '',

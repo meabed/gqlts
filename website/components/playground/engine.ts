@@ -1,21 +1,22 @@
-import { type RenderConfig, renderFiles } from '@gqlts/cli/render';
-import * as runtime from '@gqlts/runtime';
-import {
-  assertValidSchema,
-  buildClientSchema,
-  buildSchema,
-  getIntrospectionQuery,
-  getNamedType,
-  type GraphQLField,
-  type GraphQLSchema,
-  isCompositeType,
-  isLeafType,
-  isObjectType,
-  isRequiredArgument,
-} from 'graphql';
+import type { RenderConfig } from '@gqlts/cli/render';
+import { assertValidSchema, buildClientSchema, buildSchema, getIntrospectionQuery, type GraphQLSchema } from 'graphql';
 
 export type Files = Record<string, string>;
 export type Operation = { query: string; variables?: Record<string, unknown> };
+
+export type GenerateJob = { type: 'generate'; sdl: string; config: RenderConfig };
+export type RunJob = {
+  type: 'run';
+  files: Files;
+  code: string;
+  sdl: string;
+  /** Unset answers with made-up data, and nothing leaves the page. */
+  live?: { endpoint: string; headers: Record<string, string> };
+};
+export type RunEvent =
+  | { type: 'request'; kind: 'sent' | 'subscribed' | 'generated'; operations: Operation[] }
+  | { type: 'response'; text: string; ms?: number }
+  | { type: 'log'; level: 'log' | 'warn' | 'error'; text: string };
 
 export async function introspect(endpoint: string, headers: Record<string, string>): Promise<GraphQLSchema> {
   let response: Response;
@@ -27,7 +28,7 @@ export async function introspect(endpoint: string, headers: Record<string, strin
     });
   } catch {
     throw new Error(
-      'The endpoint cannot be reached from this page. It may not allow requests from other sites (CORS). Paste its schema instead, or run the CLI.',
+      'The endpoint cannot be reached from this page. It may not allow requests from other sites (CORS). Use its schema instead, or run the CLI.',
     );
   }
   const result = await response.json().catch(() => undefined);
@@ -49,115 +50,47 @@ function assertSchema(schema: GraphQLSchema) {
   return schema;
 }
 
-export function generateFiles(schema: GraphQLSchema, config: RenderConfig): Files {
-  return renderFiles(schema, config);
-}
+/** One background worker that does one job at a time. A new job ends the one before it. */
+export function createWorker() {
+  let worker: Worker | undefined;
+  let count = 0;
+  let cancel: (() => void) | undefined;
 
-/** A first query for any schema: a field without required arguments, and a few of its plain fields. */
-export function starterCode(schema: GraphQLSchema): string {
-  const fields = Object.values(schema.getQueryType()?.getFields() ?? {});
-  const isCallable = (field: GraphQLField<unknown, unknown>) => !field.args.some(isRequiredArgument);
-  const field =
-    fields.find((item) => isCallable(item) && isObjectType(getNamedType(item.type))) ??
-    fields.find((item) => isCallable(item) && isLeafType(getNamedType(item.type)));
-
-  let selection = 'true';
-  const type = field && getNamedType(field.type);
-  if (isCompositeType(type)) {
-    const plain = isObjectType(type)
-      ? Object.values(type.getFields()).filter((item) => isCallable(item) && isLeafType(getNamedType(item.type)))
-      : [];
-    const names = plain.length ? plain.slice(0, 3).map(({ name }) => name) : ['__typename'];
-    selection = `{\n${names.map((name) => `    ${name}: true,\n`).join('')}  }`;
-  }
-
-  return `import { createClient } from './generated';
-
-const client = createClient();
-
-const { data, errors } = await client.query({
-  ${field ? `${field.name}: ${selection}` : '__typename: true'},
-});
-
-console.log(data);
-`;
-}
-
-type RunOptions = {
-  headers: Record<string, string>;
-  /** False only collects the operations; nothing leaves the page. */
-  shouldSend: boolean;
-  onOperation: (operation: Operation) => void;
-  onResponse?: (response: unknown) => void;
-  onLog?: (...values: unknown[]) => void;
-};
-
-const hosts: Record<number, unknown> = {};
-let runCount = 0;
-
-/** Runs compiled playground code against the generated ES modules, the same files a user gets. */
-export async function run(files: Files, code: string, options: RunOptions): Promise<void> {
-  const { headers, shouldSend, onOperation, onResponse, onLog } = options;
-  const id = ++runCount;
-  const report = (operation: Operation | Operation[]) => [operation].flat().forEach(onOperation);
-
-  hosts[id] = {
-    runtime: {
-      ...runtime,
-      generateGraphqlOperation: (...args: Parameters<typeof runtime.generateGraphqlOperation>) => {
-        const operation = runtime.generateGraphqlOperation(...args);
-        report(operation);
-        return operation;
-      },
-      createClient: (clientOptions: Parameters<typeof runtime.createClient>[0]) => {
-        const withHeaders = { headers, ...clientOptions };
-        // Without sending, a client needs no URL. The outer client does the batching.
-        const sender = shouldSend ? runtime.createClient({ ...withHeaders, batch: false }) : undefined;
-        return runtime.createClient({
-          ...withHeaders,
-          fetcherMethod: async (operation, config) => {
-            report(operation);
-            if (!sender) return Array.isArray(operation) ? operation.map(() => ({})) : {};
-            const response = await sender.fetcherMethod(operation, config);
-            onResponse?.(response);
-            return response;
-          },
-          ...(!shouldSend && {
-            subscription: {
-              client: {
-                subscribe: (operation: Operation) => (report(operation), () => {}),
-              } as runtime.SubscriptionClient,
-            },
-          }),
-        });
-      },
-    },
-    console: { ...console, log: onLog ?? (() => {}) },
-  };
-  (globalThis as Record<string, unknown>).__gqltsPlayground = hosts;
-
-  const urls: string[] = [];
-  const toModule = (source: string, imports: Record<string, string> = {}) => {
-    const linked = source.replace(/(from\s*|import\s*)(['"])([^'"\n]+)\2/g, (match, keyword, quote, name) =>
-      imports[name] ? `${keyword}${quote}${imports[name]}${quote}` : match,
-    );
-    const url = URL.createObjectURL(new Blob([linked], { type: 'text/javascript' }));
-    urls.push(url);
-    return url;
+  const stop = () => {
+    cancel?.();
+    cancel = undefined;
   };
 
-  const host = `globalThis.__gqltsPlayground[${id}]`;
-  const generated = toModule(files['index.js'], {
-    '@gqlts/runtime': toModule(`export const { ${Object.keys(runtime).join(', ')} } = ${host}.runtime;`),
-    './types.esm.js': toModule(files['types.esm.js']),
-    './guards.esm.js': toModule(files['guards.esm.js']),
-  });
-  const entry = toModule(`const { console } = ${host};\n${code}`, { './generated': generated });
+  const start = <T>(job: GenerateJob | RunJob, onEvent?: (event: RunEvent) => void) => {
+    stop();
+    worker ??= new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+    const current = worker;
+    const id = ++count;
+    return new Promise<T | undefined>((resolve, reject) => {
+      cancel = () => {
+        current.terminate();
+        worker = undefined;
+        resolve(undefined);
+      };
+      current.onerror = () => reject(new Error('The playground did not load. Reload the page to try again.'));
+      current.onmessage = ({ data }) => {
+        if (data.id !== id) return;
+        if (data.event) return onEvent?.(data.event);
+        cancel = undefined;
+        if (data.error === undefined) resolve(data);
+        else reject(new Error(data.error));
+      };
+      current.postMessage({ id, job });
+    });
+  };
 
-  try {
-    await import(/* turbopackIgnore: true */ /* webpackIgnore: true */ entry);
-  } finally {
-    urls.forEach((url) => URL.revokeObjectURL(url));
-    delete hosts[id];
-  }
+  return {
+    stop,
+    /** Resolves with nothing when a newer job took over. */
+    generate: async (sdl: string, config: RenderConfig) =>
+      (await start<{ files: Files }>({ type: 'generate', sdl, config }))?.files,
+    /** Resolves to false when it was stopped. */
+    run: async (job: Omit<RunJob, 'type'>, onEvent: (event: RunEvent) => void) =>
+      (await start<object>({ ...job, type: 'run' }, onEvent)) !== undefined,
+  };
 }
