@@ -13,7 +13,16 @@ export const generateStaticParams = generateStaticParamsFor('mdxPath');
 export async function generateMetadata(props: PageProps) {
   const { mdxPath } = await props.params;
   const { metadata } = await importPage(mdxPath);
-  return mdxPath ? metadata : { ...metadata, title: { absolute: metadata.title } };
+  const path = mdxPath?.join('/') ?? '';
+  return {
+    ...metadata,
+    title: path ? metadata.title : { absolute: metadata.title },
+    alternates: {
+      canonical: `/${path}`,
+      // The playground has no Markdown version.
+      ...(path !== 'playground' && { types: { 'text/markdown': `/${path || 'index'}.md` } }),
+    },
+  };
 }
 
 const { wrapper: Wrapper } = getMDXComponents();

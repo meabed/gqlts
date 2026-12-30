@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import Link from 'next/link';
-import { Footer, Layout, Navbar } from 'nextra-theme-docs';
+import { Layout, Navbar, ThemeSwitch } from 'nextra-theme-docs';
 import { Head } from 'nextra/components';
 import { getPageMap } from 'nextra/page-map';
 
@@ -36,9 +36,11 @@ const navbar = (
   >
     <span className='nav-links'>
       <Link href='/quick-start'>Docs</Link>
+      <Link href='/playground'>Playground</Link>
       <Link href='/examples'>Examples</Link>
       <Link href='/features'>Features</Link>
     </span>
+    <ThemeSwitch lite className='nav-theme' />
   </Navbar>
 );
 
@@ -48,20 +50,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <Head
         color={{ hue: 311, saturation: 56, lightness: { light: 40, dark: 76 } }}
         backgroundColor={{ light: '#fdfcfe', dark: '#120e18' }}
-      />
+      >
+        <link rel='describedby' type='text/markdown' href='/llms.txt' />
+      </Head>
       <body>
         <Layout
           navbar={navbar}
           pageMap={await getPageMap()}
           docsRepositoryBase='https://github.com/meabed/gqlts/tree/master/website'
           sidebar={{ defaultMenuCollapseLevel: 2 }}
-          footer={
-            <Footer>
-              <span>
-                MIT licensed. Source and issues on <a href='https://github.com/meabed/gqlts'>GitHub</a>.
-              </span>
-            </Footer>
-          }
         >
           {children}
         </Layout>

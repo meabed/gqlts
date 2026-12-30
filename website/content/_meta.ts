@@ -5,7 +5,12 @@ export default {
     display: 'hidden',
     theme: { layout: 'full', sidebar: false, toc: false, pagination: false, timestamp: false, copyPage: false },
   },
+  playground: {
+    title: 'Playground',
+    theme: { layout: 'full', sidebar: false, toc: false, pagination: false, timestamp: false, copyPage: false },
+  },
   'quick-start': '',
+  agents: '',
   examples: '',
   features: '',
   usage: 'Write requests',

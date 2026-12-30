@@ -35,6 +35,8 @@ Read the [quick start guide](https://gqlts.vercel.app/quick-start) to generate a
 
 ## Documentation
 
+- [Playground](https://gqlts.vercel.app/playground): generate a client from your schema and run queries in the browser.
+- [Coding agents](https://gqlts.vercel.app/agents): install the skill with `npx skills add meabed/gqlts`, or read [llms.txt](https://gqlts.vercel.app/llms.txt).
 - [Docs site](https://gqlts.vercel.app): quick start, examples, feature coverage, and usage guides.
 - [Development guide](./DEVELOPMENT.md): local setup, release workflow, and contributor commands.
 - [Architecture](./docs/architecture.md): package map, generation flow, runtime flow, and release diagram.

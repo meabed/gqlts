@@ -5,6 +5,7 @@
   --pane: #ffffff;
   --mark: #f8e4f4;
   --accent: #9f2d8a;
+  --error: #b42323;
   --tok-key: #9f2d8a;
   --tok-type: #1f5fbf;
   --tok-value: #1b7a4b;
@@ -18,6 +19,7 @@ html.dark {
   --pane: #1a1422;
   --mark: #40234a;
   --accent: #ee95dd;
+  --error: #ff9d9d;
   --tok-key: #f08bdc;
   --tok-type: #9cc4ff;
   --tok-value: #9ee6c0;
@@ -62,6 +64,11 @@ pre,
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+/* The theme switch is in the top bar, on every page. */
+.nextra-sidebar-footer button[title='Change theme'] {
+  display: none;
 }
 
 /* Home */
@@ -283,6 +290,214 @@ button.pg-line[aria-pressed='false'] i {
   cursor: default;
 }
 
+/* Playground */
+
+.play {
+  color: var(--ink);
+  padding-block: 28px 48px;
+}
+
+.play h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.play-lead p {
+  max-width: 68ch;
+  margin: 10px 0 24px;
+  color: var(--ink-muted);
+}
+
+.play-source {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.play-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.play input[type='url'],
+.play textarea,
+.play select {
+  min-height: 42px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--pane);
+  padding: 8px 12px;
+  color: var(--ink);
+  font: 500 0.85rem/1.6 var(--font-mono);
+}
+
+.play input[type='url'] {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.play textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.play label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.play input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+
+.play-headers {
+  display: grid !important;
+  gap: 6px;
+}
+
+.play-headers span,
+.play-status {
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+}
+
+.play-status[data-error] {
+  color: var(--error);
+}
+
+.play-button {
+  min-height: 42px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  padding: 0 18px;
+  color: var(--pane);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.play-button--quiet {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+
+.play-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.play-tabs {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.play-tabs button {
+  min-height: 36px;
+  border-radius: 6px;
+  padding: 0 12px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.play-tabs button[aria-pressed='true'] {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+.play-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--pane);
+}
+
+.play-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 600px;
+}
+
+.play-pane + .play-pane {
+  border-left: 1px solid var(--rule);
+}
+
+.play-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 12px;
+}
+
+.play-bar strong {
+  padding-left: 6px;
+  font-size: 0.92rem;
+}
+
+.play-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+.play-note {
+  flex: none;
+  min-height: 42px;
+  border-top: 1px solid var(--rule);
+  padding: 10px 18px;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.play-note[data-error] {
+  color: var(--error);
+}
+
+.play-output {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 18px;
+}
+
+.play-output pre {
+  margin: 0;
+  overflow-x: auto;
+  font: 500 0.82rem/1.7 var(--font-mono);
+  tab-size: 2;
+}
+
+.play-output h2 {
+  margin: 20px 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.play-output h2:first-child {
+  margin-top: 0;
+}
+
+.play-empty {
+  max-width: 44ch;
+  color: var(--ink-muted);
+}
+
 /* Terminal and editor recordings stay dark in both themes. */
 
 .term {
@@ -428,11 +643,17 @@ button.pg-line[aria-pressed='false'] i {
 
 @media (max-width: 900px) {
   .pg,
+  .play-work,
   .home-split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pg-pane + .pg-pane {
+  .play-pane {
+    height: 420px;
+  }
+
+  .pg-pane + .pg-pane,
+  .play-pane + .play-pane {
     border-top: 1px solid var(--rule);
     border-left: 0;
   }

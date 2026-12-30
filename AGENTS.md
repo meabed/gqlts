@@ -9,6 +9,7 @@ This is the canonical repo guide for coding agents. Keep it compact. Put durable
 - [docs/architecture.md](./docs/architecture.md): package map, generation flow, runtime flow, and release flow.
 - [docs/testing.md](./docs/testing.md): test matrix and change-to-test mapping.
 - [docs/api-flow.md](./docs/api-flow.md): current API-flow status and where integration coverage lives.
+- [skills/gqlts](./skills/gqlts/SKILL.md): the skill that users install in their coding agent. Update it when the request syntax, flags, or error handling change.
 - [website/content](./website/content): documentation site content. Update it when features, flags, examples, or workflows change.
 
 ## Core Rules

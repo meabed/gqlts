@@ -1,0 +1,66 @@
+---
+title: Coding agents
+description: Give a coding agent the skill and the Markdown docs, and let the type checker verify its queries.
+---
+
+import { Callout } from 'nextra/components';
+
+# Coding agents
+
+An agent can write a query for your API and check it without running it. The schema is in the generated folder, requests are objects, and a wrong field is a type error.
+
+## Install the skill
+
+The [skill](https://github.com/meabed/gqlts/blob/master/skills/gqlts/SKILL.md) teaches the request syntax, the commands, and the mistakes to avoid. It uses the open [Agent Skills](https://agentskills.io) format:
+
+```sh npm2yarn
+npx skills add meabed/gqlts
+```
+
+## Let the types check the work
+
+Generate with strict selection and give the agent one command that proves its change:
+
+```json filename="package.json"
+{
+  "scripts": {
+    "generate": "gqlts --schema ./schema.graphql --output ./generated --strict-selection",
+    "typecheck": "tsc --noEmit"
+  }
+}
+```
+
+A field that the schema does not have then fails, at any depth:
+
+```text
+country.ts(8,5): error TS2322: Type 'true' is not assignable to type 'never'.
+```
+
+<Callout>
+  Without `--strict-selection`, an unknown field next to a valid one compiles. It fails only when the query is built or
+  sent.
+</Callout>
+
+## Add a rule to your project
+
+Put this in the instructions file your agent reads, such as `AGENTS.md`:
+
+```md
+## GraphQL
+
+- The typed client is in `./generated`. Never edit it; run `npm run generate` after a schema change.
+- Read `./generated/schema.graphql` before writing a query.
+- Write requests as objects with `client.query({...})`. No GraphQL strings, no hand-written response types.
+- Run `npm run typecheck` after each change. Fix a wrong field name; do not cast.
+```
+
+## Read these docs as Markdown
+
+| File                                                                                                   | Content                               |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| [`/llms.txt`](https://gqlts.vercel.app/llms.txt)                                                       | Index of the pages, one line for each |
+| [`/llms-full.txt`](https://gqlts.vercel.app/llms-full.txt)                                             | Every page in one file                |
+| Any page with `.md` added, such as [`/quick-start.md`](https://gqlts.vercel.app/quick-start.md)        | That page                             |
+| [`/.well-known/agent-skills/index.json`](https://gqlts.vercel.app/.well-known/agent-skills/index.json) | The skill, for automatic discovery    |
+
+Each page also links its Markdown version in the HTML head. **Copy page**, at the top of a page, copies the same text by hand.

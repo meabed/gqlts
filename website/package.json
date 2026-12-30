@@ -18,17 +18,20 @@
   ],
   "repository": "github:meabed/gqlts",
   "scripts": {
-    "build": "bun run --cwd .. buildall && bun run gen && NODE_OPTIONS=--no-experimental-webstorage next build && pagefind --site .next/server/app --output-path out/_pagefind",
+    "build": "bun run --cwd .. buildall && bun run gen && NODE_OPTIONS=--no-experimental-webstorage next build && pagefind --site .next/server/app --output-path out/_pagefind && node scripts/write-agent-files.mjs",
     "dev": "NODE_OPTIONS=--no-experimental-webstorage next dev",
     "export": "bun run build",
-    "gen": "node ../cli/dist/cli.js --schema ./lib/countries.graphql --output ./generated --esm --strict-selection",
+    "gen": "node ../cli/dist/cli.js --schema ./lib/countries.graphql --output ./generated --esm --strict-selection && node scripts/copy-playground-assets.mjs",
     "lint": "oxlint . --react-plugin --jsx-a11y-plugin --nextjs-plugin",
     "tsgo": "tsgo -p tsconfig.json --noEmit",
     "typecheck": "tsgo -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@gqlts/cli": "workspace:*",
     "@gqlts/runtime": "workspace:*",
+    "fflate": "0.8.4",
     "graphql": "17.2.0",
+    "monaco-editor": "0.58.0",
     "next": "16.5.3",
     "nextra": "4.6.1",
     "nextra-theme-docs": "4.6.1",
@@ -36,7 +39,6 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@gqlts/cli": "workspace:*",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

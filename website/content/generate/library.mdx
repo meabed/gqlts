@@ -1,5 +1,6 @@
 ---
 title: Programmatic generation
+description: Call the generator from a script, or render the files in memory.
 ---
 
 # Programmatic generation
@@ -54,6 +55,22 @@ generate(config: {
   strictSelection?: boolean;
   verbose?: boolean;
 }): Promise<void>;
+```
+
+## Generate in memory
+
+`renderFiles` returns the files instead of writing them. It takes a `GraphQLSchema` and needs no file system, so it also runs in a browser. The [playground](/playground) is built on it.
+
+```ts
+import { renderFiles } from '@gqlts/cli/render';
+import { buildSchema } from 'graphql';
+
+const files = renderFiles(buildSchema('type Query { hello: String }'), {
+  onlyEsModules: true,
+  strictSelection: true,
+});
+
+files['index.d.ts'];
 ```
 
 ## When to prefer the CLI
