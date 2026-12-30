@@ -34,7 +34,6 @@ export function schemaTask(config: Config): Task {
     return {
       title: 'loading schema',
       task: async (ctx) => {
-        // const options = config.options && config.options.schemaBuild
         const document = await loadSchema(schema, {
           loaders: [new GraphQLFileLoader()],
         });

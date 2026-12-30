@@ -10,7 +10,6 @@ export interface Config {
   output?: string;
   methodPrefix?: string;
   methodSuffix?: string;
-  // options?: Options
   headers?: Record<string, string>;
   scalarTypes?: { [k: string]: string };
   'standalone-name'?: string;
@@ -21,9 +20,3 @@ export interface Config {
   // make a selected field that the schema does not have a type error
   strictSelection?: boolean;
 }
-
-// export interface Options {
-//     schemaValidation?: GraphQLSchemaValidationOptions
-//     schemaPrint?: SchemaPrintOptions
-//     schemaBuild?: BuildSchemaOptions & ParseOptions
-// }

@@ -50,12 +50,5 @@ export function objectType(
     typeObj.__typename = { type: 'String' };
   }
 
-  // const scalar = Object.keys(type.getFields())
-  //   .map(f => type.getFields()[f])
-  //   .filter(f => isScalarType(getNamedType(f.type)) || isEnumType(getNamedType(f.type)))
-  //   .map(f => f.name)
-
-  // if (scalar.length > 0) typeObj.scalar = scalar
-
   return typeObj;
 }

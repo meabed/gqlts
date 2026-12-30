@@ -33,7 +33,6 @@ const program = yargs(process.argv.slice(2))
     type: 'string',
     description: 'path to GraphQL schema definition file',
   })
-  // .array('header', )
   .option('header', {
     alias: 'H',
     type: 'array',
@@ -100,21 +99,6 @@ const program = yargs(process.argv.slice(2))
   .help('help')
   .help('h')
   .parseSync();
-
-// .option('-o, --output <./myClient>', 'output directory')
-// .option('-e, --endpoint <http://example.com/graphql>', 'GraphQL endpoint')
-// .option('-g, --get', 'use GET for introspection query')
-// .option(
-//     '-s, --schema <./mySchema.graphql>',
-//     'path to GraphQL schema definition file',
-// )
-// .option(
-//     '-f, --fetcher <./schemaFetcher.js>',
-//     'path to introspection query fetcher file',
-// )
-// .option('-H', '--header')
-// .option('-v, --verbose', 'verbose output')
-// .parse(process.argv)
 
 const config: Config = {
   endpoint: program.endpoint,

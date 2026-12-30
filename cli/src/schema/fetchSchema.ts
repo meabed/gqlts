@@ -1,11 +1,7 @@
-import { ExecutionResult, buildClientSchema, getIntrospectionQuery } from 'graphql';
+import { buildClientSchema, getIntrospectionQuery } from 'graphql';
 import { GraphQLSchemaValidationOptions } from 'graphql/type/schema';
 import fetch from 'isomorphic-unfetch';
 import qs from 'qs';
-
-export interface SchemaFetcher {
-  (query: string, fetchImpl: typeof fetch, qsImpl: typeof qs): Promise<ExecutionResult>;
-}
 
 export async function fetchSchema({
   endpoint,
@@ -22,7 +18,7 @@ export async function fetchSchema({
     usePost ? endpoint : `${endpoint}?${qs.stringify({ query: getIntrospectionQuery() })}`,
     usePost
       ? {
-          method: usePost ? 'POST' : 'GET',
+          method: 'POST',
           body: JSON.stringify({ query: getIntrospectionQuery() }),
           headers: { ...headers, 'Content-Type': 'application/json' },
         }
@@ -45,18 +41,5 @@ export async function fetchSchema({
     throw new Error('introspection request did not receive a valid response');
   }
 
-  // console.log(result.data)
-  // console.log(JSON.stringify(result.data, null, 4))
-
   return buildClientSchema(result.data, options);
-}
-
-export async function customFetchSchema(fetcher: SchemaFetcher, options?: GraphQLSchemaValidationOptions) {
-  const result = await fetcher(getIntrospectionQuery(), fetch, qs);
-
-  if (!result.data) {
-    throw new Error('introspection request did not receive a valid response');
-  }
-
-  return buildClientSchema(result.data as any, options);
 }
