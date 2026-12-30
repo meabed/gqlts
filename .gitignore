@@ -6,6 +6,7 @@ yarn-debug.log*
 yarn-error.log*
 .DS_Store
 play*
+!website/**/play*
 dist/*
 esm
 node_modules
