@@ -1,5 +1,5 @@
 import { type LinkedType } from '../types.js';
-import { getFieldFromPath } from './getFieldFromPath.js';
+import { findField } from './findField.js';
 
 export interface Args {
   [arg: string]: any | undefined;
@@ -11,21 +11,6 @@ export interface Fields {
 
 export type Request = boolean | number | Fields | [Args, Fields?];
 
-export interface Variables {
-  [name: string]: {
-    value: any;
-    typing: [LinkedType, string];
-  };
-}
-
-export interface Context {
-  root: LinkedType;
-  varCounter: number;
-  variables: Variables;
-  fragmentCounter: number;
-  fragments: string[];
-}
-
 export interface GraphqlOperation {
   query: string;
   variables: Record<string, unknown>;
@@ -35,199 +20,164 @@ export interface ParseRequestOptions {
   skipTypingCheck?: boolean;
 }
 
+interface Context {
+  options?: ParseRequestOptions;
+  /** Printed variable definitions, `$v1:ID!`. */
+  variableDefinitions: string[];
+  variables: Record<string, unknown>;
+  fragmentCounter: number;
+  fragments: string[];
+}
+
+/** Where a request sits: `type` owns the requested `field`; the root selection has no field. */
+interface Position {
+  type: LinkedType;
+  field?: string;
+  path: string;
+}
+
 const selectionMetaFields = new Set(['__alias', '__name', '__scalar']);
 
-function parseAliasRequest(
-  aliasName: string,
-  aliasRequest: Request,
-  ctx: Context,
-  path: string[],
-  opt?: ParseRequestOptions,
-): string {
-  if (!aliasRequest || typeof aliasRequest !== 'object' || Array.isArray(aliasRequest)) {
-    throw new Error(`Alias \`${aliasName}\` should select exactly one field`);
-  }
-
-  const aliasFields = aliasRequest as Fields;
-  const selectedFieldNames = Object.keys(aliasFields).filter((fieldName) => Boolean(aliasFields[fieldName]));
-
-  if (selectedFieldNames.length !== 1) {
-    throw new Error(`Alias \`${aliasName}\` should select exactly one field`);
-  }
-
-  const fieldName = selectedFieldNames[0];
-  const parsed = parseRequest(aliasFields[fieldName], ctx, [...path, fieldName], opt);
-
-  return `${aliasName}:${fieldName}${parsed}`;
+function getChildPosition(type: LinkedType, field: string, path: string): Position {
+  return { type, field, path: path ? `${path}.${field}` : field };
 }
 
-function parseAliases(aliases: Request | undefined, ctx: Context, path: string[], opt?: ParseRequestOptions): string[] {
-  if (!aliases) {
-    return [];
-  }
-
-  if (typeof aliases !== 'object' || Array.isArray(aliases)) {
-    throw new Error('`__alias` should be an object');
-  }
-
-  return Object.keys(aliases)
-    .filter((aliasName) => Boolean((aliases as Fields)[aliasName]))
-    .map((aliasName) => parseAliasRequest(aliasName, (aliases as Fields)[aliasName], ctx, path, opt));
-}
-
-function parseRequest(request: Request | undefined, ctx: Context, path: string[], opt?: ParseRequestOptions): string {
+function printRequest(request: Request | undefined, position: Position, ctx: Context): string {
   if (Array.isArray(request)) {
     const [args, fields] = request;
-    const argNames = Object.keys(args);
-
-    if (argNames.length === 0) {
-      return parseRequest(fields, ctx, path, opt);
-    }
-
-    const field = getFieldFromPath(ctx.root, path);
-
-    return `(${argNames.map((argName) => {
-      ctx.varCounter++;
-      const varName = `v${ctx.varCounter}`;
-
-      const typing = field.args && field.args[argName];
-
-      if (!typing && !opt?.skipTypingCheck) {
-        throw new Error(`No typing defined for argument \`${argName}\` in path \`${path.join('.')}\``);
-      }
-
-      let varType = typing;
-      const value = args?.[argName];
-
-      let inferredTypeFromValue: string | undefined;
-      // Check if the value is not undefined and if the type is not defined
-      if (opt?.skipTypingCheck && !typing) {
-        const valueType = typeof value;
-        switch (valueType) {
-          case 'string':
-            inferredTypeFromValue = 'String';
-            break;
-          case 'number':
-            inferredTypeFromValue = 'Int';
-            break;
-          case 'boolean':
-            inferredTypeFromValue = 'Boolean';
-            break;
-          case 'object':
-            if (value === null) {
-              inferredTypeFromValue = 'Null';
-            } else if (Array.isArray(value)) {
-              inferredTypeFromValue = '[String]'; // Assuming array of strings for simplicity
-            } else {
-              inferredTypeFromValue = 'Object';
-            }
-            break;
-        }
-        if (!inferredTypeFromValue) {
-          throw new Error(`No typing defined for argument \`${argName}\` in path \`${path.join('.')}\``);
-        }
-        varType = varType || [{ name: inferredTypeFromValue!, scalar: [], fields: {} }, inferredTypeFromValue];
-        console.warn(
-          `Infer type for argument \`${argName}\` in path \`${path.join('.')}\` as \`${inferredTypeFromValue}\` - consider adding typing and updating the schema`,
-        );
-      }
-
-      ctx.variables[varName] = {
-        value: value,
-        typing: varType!,
-      };
-
-      return `${argName}:$${varName}`;
-    })})${parseRequest(fields, ctx, path, opt)}`;
-  } else if (typeof request === 'object' && request !== null) {
-    const fields = request;
-    const fieldNames = Object.keys(fields).filter((k) => Boolean(fields[k]));
-
-    if (fieldNames.length === 0) {
-      throw new Error('Field selection should not be empty');
-    }
-
-    const type = path.length > 0 ? getFieldFromPath(ctx.root, path).type : ctx.root;
-    const scalarFields = type.scalar;
-
-    let scalarFieldsFragment: string | undefined;
-
-    if (fieldNames.includes('__scalar')) {
-      const falsyFieldNames = new Set(Object.keys(fields).filter((k) => !Boolean(fields[k])));
-      if (scalarFields?.length) {
-        ctx.fragmentCounter++;
-        scalarFieldsFragment = `f${ctx.fragmentCounter}`;
-
-        ctx.fragments.push(
-          `fragment ${scalarFieldsFragment} on ${type.name}{${scalarFields
-            .filter((f) => !falsyFieldNames.has(f))
-            .join(',')}}`,
-        );
-      }
-    }
-
-    const fieldsSelection = fieldNames
-      .filter((f) => !selectionMetaFields.has(f))
-      .map((f) => {
-        const parsed = parseRequest(fields[f], ctx, [...path, f], opt);
-
-        if (f.startsWith('on_')) {
-          ctx.fragmentCounter++;
-          const implementationFragment = `f${ctx.fragmentCounter}`;
-
-          const typeMatch = f.match(/^on_(.+)/);
-
-          if (!typeMatch || !typeMatch[1]) throw new Error(`Invalid fragment type in field: ${f}`);
-
-          ctx.fragments.push(`fragment ${implementationFragment} on ${typeMatch[1]}${parsed}`);
-
-          return `...${implementationFragment}`;
-        } else {
-          return `${f}${parsed}`;
-        }
-      })
-      .concat(parseAliases(fields.__alias, ctx, path, opt))
-      .concat(scalarFieldsFragment ? [`...${scalarFieldsFragment}`] : [])
-      .join(',');
-
-    return `{${fieldsSelection}}`;
-  } else {
-    return '';
+    return `${printArgs(args, position, ctx)}${printRequest(fields, position, ctx)}`;
   }
+
+  if (typeof request === 'object' && request !== null) {
+    return printSelection(request, position, ctx);
+  }
+
+  return '';
+}
+
+function printArgs(args: Args, { type, field, path }: Position, ctx: Context): string {
+  const argNames = Object.keys(args);
+  if (argNames.length === 0) return '';
+  if (!field) throw new Error('path is empty');
+
+  const argTypes = findField(type, field).args;
+  const printedArgs = argNames.map((argName) => {
+    const typing = argTypes?.[argName]?.[1] ?? inferTyping(args[argName], argName, path, ctx.options);
+    const variableName = `v${ctx.variableDefinitions.length + 1}`;
+
+    ctx.variableDefinitions.push(`$${variableName}:${typing}`);
+    ctx.variables[variableName] = args[argName];
+
+    return `${argName}:$${variableName}`;
+  });
+
+  return `(${printedArgs.join(',')})`;
+}
+
+/** Guesses the type of an argument that the schema does not declare; only allowed with `skipTypingCheck`. */
+function inferTyping(value: unknown, argName: string, path: string, options?: ParseRequestOptions): string {
+  const typing = options?.skipTypingCheck ? getTypingOfValue(value) : undefined;
+  if (!typing) throw new Error(`No typing defined for argument \`${argName}\` in path \`${path}\``);
+
+  console.warn(
+    `Infer type for argument \`${argName}\` in path \`${path}\` as \`${typing}\` - consider adding typing and updating the schema`,
+  );
+  return typing;
+}
+
+function getTypingOfValue(value: unknown): string | undefined {
+  if (value === null) return 'Null';
+  // Assumes a list of strings, for simplicity.
+  if (Array.isArray(value)) return '[String]';
+
+  switch (typeof value) {
+    case 'string':
+      return 'String';
+    case 'number':
+      return 'Int';
+    case 'boolean':
+      return 'Boolean';
+    case 'object':
+      return 'Object';
+    default:
+      return undefined;
+  }
+}
+
+function printSelection(fields: Fields, position: Position, ctx: Context): string {
+  const fieldNames = Object.keys(fields).filter((name) => fields[name]);
+  if (fieldNames.length === 0) throw new Error('Field selection should not be empty');
+
+  const type = position.field ? findField(position.type, position.field).type : position.type;
+  // Numbered before the nested fragments, printed after the fields.
+  const scalarFragment = fields.__scalar ? addScalarFragment(fields, type, ctx) : undefined;
+
+  const selection = fieldNames
+    .filter((name) => !selectionMetaFields.has(name))
+    .map((name) => {
+      const printed = printRequest(fields[name], getChildPosition(type, name, position.path), ctx);
+      return name.startsWith('on_') ? addMemberFragment(name, printed, ctx) : `${name}${printed}`;
+    });
+
+  selection.push(...printAliases(fields.__alias, type, position.path, ctx));
+  if (scalarFragment) selection.push(scalarFragment);
+
+  return `{${selection.join(',')}}`;
+}
+
+/** Adds the fragment for `__scalar`: every scalar field except the ones set to a falsy value. */
+function addScalarFragment(fields: Fields, type: LinkedType, ctx: Context): string | undefined {
+  if (!type.scalar?.length) return undefined;
+
+  const selected = type.scalar.filter((name) => !(name in fields) || fields[name]);
+  const fragmentName = `f${++ctx.fragmentCounter}`;
+  ctx.fragments.push(`fragment ${fragmentName} on ${type.name}{${selected.join(',')}}`);
+
+  return `...${fragmentName}`;
+}
+
+function addMemberFragment(name: string, printedSelection: string, ctx: Context): string {
+  const typeName = name.slice('on_'.length);
+  if (!typeName) throw new Error(`Invalid fragment type in field: ${name}`);
+
+  const fragmentName = `f${++ctx.fragmentCounter}`;
+  ctx.fragments.push(`fragment ${fragmentName} on ${typeName}${printedSelection}`);
+
+  return `...${fragmentName}`;
+}
+
+function printAliases(aliases: Request | undefined, type: LinkedType, path: string, ctx: Context): string[] {
+  if (!aliases) return [];
+  if (typeof aliases !== 'object' || Array.isArray(aliases)) throw new Error('`__alias` should be an object');
+
+  return Object.entries(aliases)
+    .filter(([, aliasRequest]) => aliasRequest)
+    .map(([aliasName, aliasRequest]) => printAlias(aliasName, aliasRequest, type, path, ctx));
+}
+
+function printAlias(aliasName: string, aliasRequest: Request, type: LinkedType, path: string, ctx: Context): string {
+  const selected =
+    typeof aliasRequest === 'object' && !Array.isArray(aliasRequest)
+      ? Object.entries(aliasRequest).filter(([, request]) => request)
+      : [];
+  if (selected.length !== 1) throw new Error(`Alias \`${aliasName}\` should select exactly one field`);
+
+  const [[fieldName, request]] = selected;
+  return `${aliasName}:${fieldName}${printRequest(request, getChildPosition(type, fieldName, path), ctx)}`;
 }
 
 export function generateGraphqlOperation(
   operation: 'query' | 'mutation' | 'subscription',
   root: LinkedType,
   fields: Fields,
-  opt?: ParseRequestOptions,
+  options?: ParseRequestOptions,
 ): GraphqlOperation {
-  const ctx: Context = {
-    root,
-    varCounter: 0,
-    variables: {},
-    fragmentCounter: 0,
-    fragments: [],
-  };
-  const result = parseRequest(fields, ctx, [], opt);
-
-  const varNames = Object.keys(ctx.variables);
-
-  const varsString =
-    varNames.length > 0
-      ? `(${varNames.map((v) => {
-          const variableType = ctx.variables[v].typing[1];
-          return `$${v}:${variableType}`;
-        })})`
-      : '';
-
-  const operationName = fields.__name || '';
+  const ctx: Context = { options, variableDefinitions: [], variables: {}, fragmentCounter: 0, fragments: [] };
+  const selection = printRequest(fields, { type: root, path: '' }, ctx);
+  const variables = ctx.variableDefinitions.length > 0 ? `(${ctx.variableDefinitions.join(',')})` : '';
 
   return {
-    query: [`${operation} ${operationName}${varsString}${result}`, ...ctx.fragments].join(','),
-    variables: Object.keys(ctx.variables).reduce<Record<string, unknown>>((r, v) => {
-      r[v] = ctx.variables[v].value;
-      return r;
-    }, {}),
+    query: [`${operation} ${fields.__name || ''}${variables}${selection}`, ...ctx.fragments].join(','),
+    variables: ctx.variables,
   };
 }

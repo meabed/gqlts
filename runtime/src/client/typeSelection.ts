@@ -1,124 +1,98 @@
-// Type Selection System
-// DST is the request type, SRC is the response type
+// SRC is the response type, DST is the request that selects from it.
+// These types run for every query in an app, so each step resolves only the branch and the keys it needs.
 
 type Scalar = string | number | Date | boolean | null | undefined;
-type Anify<T> = { [P in keyof T]?: any };
-type FieldsToRemove = '__alias' | '__isUnion' | '__scalar' | '__name';
+type MetaFields = '__alias' | '__isUnion' | '__scalar' | '__name';
 type Nil = undefined | null;
 
-/**
- * FieldsSelection is a recursive type that creates a response type based on request type and fields
- */
-export type FieldsSelection<SRC, DST> = {
-  tuple: DST extends Nil ? never : DST extends readonly [any, infer PAYLOAD] ? FieldsSelection<SRC, PAYLOAD> : never;
-  scalar: SRC;
-  union: Handle__isUnion<SRC>;
-  object: HandleObject<SRC, DST>;
-  array: SRC extends Nil ? never : SRC extends (infer T)[] ? Array<FieldsSelection<T, DST>> : never;
-  __scalar: Handle__scalar<SRC, DST>;
-  never: never;
-}[DST extends Nil
-  ? 'never'
+/** The response type of a request: the selected fields of `SRC`, recursively. */
+export type FieldsSelection<SRC, DST> = DST extends Nil
+  ? never
   : SRC extends Nil
-    ? 'never'
-    : DST extends readonly [any, any]
-      ? 'tuple'
+    ? never
+    : DST extends readonly [any, infer FIELDS]
+      ? FieldsSelection<SRC, FIELDS>
       : DST extends false | 0
-        ? 'never'
+        ? never
         : SRC extends Scalar
-          ? 'scalar'
-          : SRC extends any[]
-            ? 'array'
+          ? SRC
+          : SRC extends (infer ITEM)[]
+            ? FieldsSelection<ITEM, DST>[]
             : SRC extends { __isUnion?: any }
-              ? 'union'
+              ? Omit<SRC, MetaFields>
               : DST extends { __scalar?: any }
-                ? '__scalar'
+                ? ScalarSelection<SRC, DST>
                 : DST extends {}
-                  ? 'object'
-                  : 'never'];
+                  ? ObjectSelection<SRC, DST>
+                  : never;
 
-/**
- * HandleObject processes object types in the selection
- */
-type HandleObject<SRC, DST> = SRC extends Nil
-  ? never
-  : Pick<
-      {
-        // Using keyof SRC to maintain optional properties
-        [Key in keyof SRC]: Key extends keyof DST
-          ? FieldsSelection<NonNullable<SRC[Key]>, NonNullable<DST[Key]>>
-          : SRC[Key];
-      },
-      Extract<Exclude<keyof DST, FieldsToRemove>, keyof SRC>
-    > &
-      HandleAliases<SRC, DST>;
+type ObjectSelection<SRC, DST> = DST extends { __alias?: infer ALIASES }
+  ? PickedFields<SRC, DST> & AliasedFields<SRC, ALIASES>
+  : PickedFields<SRC, DST>;
 
-type HandleAliases<SRC, DST> = DST extends { __alias?: infer ALIASES }
-  ? ALIASES extends Record<keyof any, any>
-    ? {
-        [Alias in keyof ALIASES]: HandleAlias<SRC, ALIASES[Alias]>;
-      }
-    : {}
-  : {};
+/** Maps over `Pick` so that optional fields stay optional. */
+type PickedFields<SRC, DST> = {
+  [Key in keyof Pick<SRC, Exclude<keyof DST, MetaFields> & keyof SRC>]: Key extends keyof DST
+    ? FieldsSelection<NonNullable<SRC[Key]>, NonNullable<DST[Key]>>
+    : never;
+};
 
-type HandleAlias<SRC, ALIAS> = {
-  [Key in Extract<keyof ALIAS, keyof SRC>]: FieldsSelection<NonNullable<SRC[Key]>, NonNullable<ALIAS[Key]>>;
-}[Extract<keyof ALIAS, keyof SRC>];
+type AliasedFields<SRC, ALIASES> =
+  ALIASES extends Record<keyof any, any> ? { [Alias in keyof ALIASES]: AliasedField<SRC, ALIASES[Alias]> } : {};
 
-/**
- * Handle__scalar adds all scalar properties excluding non-scalar props
- */
-type Handle__scalar<SRC, DST> = SRC extends Nil
-  ? never
-  : Pick<
-      // Continue processing fields that are in DST, directly pass SRC type if not in DST
-      {
-        [Key in keyof SRC]: Key extends keyof DST ? FieldsSelection<SRC[Key], DST[Key]> : SRC[Key];
-      },
-      // Remove fields that are not scalars or are not in DST
-      {
-        [Key in keyof SRC]: SRC[Key] extends Nil
-          ? never
-          : Key extends FieldsToRemove
-            ? never
-            : SRC[Key] extends Scalar
-              ? Key
-              : Key extends keyof DST
-                ? Key
-                : never;
-      }[keyof SRC]
-    >;
+type AliasedField<SRC, ALIAS> = {
+  [Key in keyof ALIAS & keyof SRC]: FieldsSelection<NonNullable<SRC[Key]>, NonNullable<ALIAS[Key]>>;
+}[keyof ALIAS & keyof SRC];
 
-/**
- * Handle__isUnion processes union types in the selection
- */
-type Handle__isUnion<SRC> = SRC extends Nil ? never : Omit<SRC, FieldsToRemove>;
+/** `__scalar` selects every scalar field, next to the fields that are selected by name. */
+type ScalarSelection<SRC, DST> = {
+  [Key in keyof Pick<SRC, ScalarSelectionKeys<SRC, DST>>]: Key extends keyof DST
+    ? FieldsSelection<SRC[Key], DST[Key]>
+    : SRC[Key];
+};
 
-// Strict selection: `StrictSelection<REQ, R>` is `R` with every field that `REQ` does not declare typed as `never`.
-// Generic inference (`R extends QueryRequest`) skips excess-property checks, so unknown fields pass without it.
+type ScalarSelectionKeys<SRC, DST> = {
+  [Key in keyof SRC]: SRC[Key] extends Nil
+    ? never
+    : Key extends MetaFields
+      ? never
+      : SRC[Key] extends Scalar
+        ? Key
+        : Key extends keyof DST
+          ? Key
+          : never;
+}[keyof SRC];
 
 type SelectionLeaf = boolean | number | string | null | undefined;
-type KeysOfUnion<T> = T extends unknown ? keyof T : never;
-type ValueOfUnion<T, K extends PropertyKey> = T extends unknown ? (K extends keyof T ? T[K] : never) : never;
 
 /** The object part of a request type, whether the field takes arguments (`[args, fields]`) or not. */
-type RequestFields<REQ> =
-  | Exclude<REQ, SelectionLeaf | readonly unknown[]>
-  | (Extract<REQ, readonly unknown[]> extends readonly [any, (infer FIELDS)?] ? Exclude<FIELDS, SelectionLeaf> : never);
+type RequestFields<REQ> = REQ extends SelectionLeaf
+  ? never
+  : REQ extends readonly unknown[]
+    ? REQ extends readonly [any, (infer FIELDS)?]
+      ? Exclude<FIELDS, SelectionLeaf>
+      : never
+    : REQ;
 
+/**
+ * Types every field of `R` that `REQ` does not declare as `never`, and everything else as `unknown`; used as `R & ...`.
+ * Generic inference (`R extends QueryRequest`) skips excess-property checks, so unknown fields pass without it.
+ */
 export type StrictSelection<REQ, R> = R extends SelectionLeaf
-  ? R
-  : R extends readonly [infer ARGS, infer FIELDS]
-    ? readonly [ARGS, StrictSelection<RequestFields<REQ>, FIELDS>]
+  ? unknown
+  : R extends readonly [any, infer FIELDS]
+    ? readonly [unknown, StrictSelection<RequestFields<REQ>, FIELDS>]
     : R extends readonly unknown[]
-      ? R
+      ? unknown
       : // Fields chosen at run time (`Record<string, 1>`) have no known keys to check.
         string extends keyof R
-        ? R
-        : {
-            [K in keyof R]: K extends KeysOfUnion<RequestFields<REQ>>
-              ? StrictSelection<ValueOfUnion<RequestFields<REQ>, K>, R[K]>
-              : K extends '__name' | '__alias'
-                ? R[K]
-                : never;
-          };
+        ? unknown
+        : StrictFields<RequestFields<REQ>, R>;
+
+type StrictFields<FIELDS, R> = {
+  [K in keyof R]: K extends keyof FIELDS
+    ? StrictSelection<FIELDS[K], R[K]>
+    : K extends '__name' | '__alias'
+      ? unknown
+      : never;
+};

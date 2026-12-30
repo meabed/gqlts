@@ -33,76 +33,41 @@ export interface ExtractedFiles<T> {
   files: Map<any, string[]>;
 }
 
-export function extractFiles<T>(value: T, path = '', isExtractableFileMethod = isExtractableFile): ExtractedFiles<T> {
-  // Map of extracted files and their object paths within the input value.
+export function extractFiles<T>(value: T, path = '', isFile = isExtractableFile): ExtractedFiles<T> {
   const files = new Map<any, string[]>();
+  // A value that is referenced several times gets one clone.
+  const clones = new Map<object, any>();
+  // The containers around the current value, so a circular reference ends the recursion.
+  const ancestors = new Set<object>();
 
-  // Map of arrays and objects recursive within the input value and their clones,
-  // for reusing clones of values that are referenced multiple times within the
-  // input value.
-  const clones = new Map();
-
-  /**
-   * Recursively clones the value, extracting files.
-   * @kind function
-   * @name extractFiles~recurse
-   * @param {*} value Value to extract files from.
-   * @param {ObjectPath} path Prefix for object paths for extracted files.
-   * @param {Set} recursive Recursive arrays and objects for avoiding infinite recursion of circular references within the input value.
-   * @returns {*} Clone of the value with files replaced with `null`.
-   * @ignore
-   */
-  function recurse(value, path, recursive) {
-    let clone = value;
-
-    if (isExtractableFileMethod(value)) {
-      clone = null;
-
-      const filePaths = files.get(value);
-
-      filePaths ? filePaths.push(path) : files.set(value, [path]);
-    } else {
-      const isList = Array.isArray(value) || (typeof FileList !== 'undefined' && value instanceof FileList);
-      const isObject = value && value.constructor === Object;
-
-      if (isList || isObject) {
-        const hasClone = clones.has(value);
-
-        if (hasClone) clone = clones.get(value);
-        else {
-          clone = isList ? [] : {};
-
-          clones.set(value, clone);
-        }
-
-        if (!recursive.has(value)) {
-          const pathPrefix = path ? `${path}.` : '';
-          const recursiveDeeper = new Set(recursive).add(value);
-
-          if (isList) {
-            let index = 0;
-
-            // @ts-ignore
-            for (const item of value) {
-              const itemClone = recurse(item, pathPrefix + index++, recursiveDeeper);
-
-              if (!hasClone) clone.push(itemClone);
-            }
-          } else
-            for (const key in value) {
-              const propertyClone = recurse(value[key], pathPrefix + key, recursiveDeeper);
-
-              if (!hasClone) clone[key] = propertyClone;
-            }
-        }
-      }
+  function clone(value: any, path: string): any {
+    if (isFile(value)) {
+      const paths = files.get(value);
+      if (paths) paths.push(path);
+      else files.set(value, [path]);
+      return null;
     }
 
-    return clone;
+    if (value === null || typeof value !== 'object') return value;
+
+    const isList = Array.isArray(value) || (typeof FileList !== 'undefined' && value instanceof FileList);
+    if (!isList && value.constructor !== Object) return value;
+
+    const existing = clones.get(value);
+    const result = existing ?? (isList ? [] : {});
+    if (!existing) clones.set(value, result);
+    if (ancestors.has(value)) return result;
+
+    // A value seen before is walked again: its files also need the paths of this reference.
+    ancestors.add(value);
+    const prefix = path ? `${path}.` : '';
+    for (const key of Object.keys(value)) {
+      result[key] = clone(value[key], prefix + key);
+    }
+    ancestors.delete(value);
+
+    return result;
   }
 
-  return {
-    clone: recurse(value, path, new Set()),
-    files,
-  };
+  return { clone: clone(value, path), files };
 }
