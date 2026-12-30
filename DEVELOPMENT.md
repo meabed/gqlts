@@ -134,7 +134,7 @@ Release rules:
 - `fix`, `perf`, `refactor`, and `revert` create patch releases.
 - breaking commits or `BREAKING CHANGE` notes create major releases.
 - `docs`, `test`, `ci`, `build`, `style`, and `chore` do not create releases.
-- `NPM_TOKEN` is required for npm publish; the built-in `GITHUB_TOKEN` handles tags and GitHub releases.
+- npm publishing uses [trusted publishing](https://docs.npmjs.com/trusted-publishers): each package trusts `release.yml` of this repository, so no npm token is stored. The built-in `GITHUB_TOKEN` handles tags and GitHub releases.
 
 ## Troubleshooting
 

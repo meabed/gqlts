@@ -13,16 +13,6 @@ import {
 
 const expectedVersion = process.argv[2] ? validateVersion(process.argv[2]) : null;
 const dryRun = isTruthy(process.env.RELEASE_DRY_RUN) || process.argv.includes('--dry-run');
-const npmToken = process.env.NODE_AUTH_TOKEN || process.env.NPM_TOKEN;
-
-if (!dryRun && !npmToken) {
-  throw new Error('NPM_TOKEN or NODE_AUTH_TOKEN is required to publish packages.');
-}
-
-if (npmToken) {
-  process.env.NODE_AUTH_TOKEN = npmToken;
-  process.env.NPM_TOKEN = npmToken;
-}
 
 const packageInfos = getPackageInfos();
 const version = getFixedPackageVersion(packageInfos);

@@ -284,7 +284,7 @@ Branch behavior:
 - `alpha` publishes prereleases to npm `alpha`.
 - `master` and `main` publish stable `x.y.z` releases to npm `latest`.
 - release CI is driven by branch merges and semantic-release tags, not committed version files.
-- `NPM_TOKEN` is required for npm publish. The built-in `GITHUB_TOKEN` is used for tags and GitHub releases.
+- npm publishing uses [trusted publishing](https://docs.npmjs.com/trusted-publishers): each package trusts `release.yml` of this repository, so no npm token is stored. The built-in `GITHUB_TOKEN` is used for tags and GitHub releases.
 
 Contributor rules:
 

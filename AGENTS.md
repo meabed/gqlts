@@ -58,7 +58,7 @@ This is the canonical repo guide for coding agents. Keep it compact. Put durable
 - Branch release behavior is defined in [.releaserc.json](./.releaserc.json). `develop` and `beta` publish beta prereleases, `alpha` publishes alpha prereleases, and `master` / `main` publish stable releases.
 - Commits with the scope `website` never publish the packages, whatever their type. The rule must stay last in `.releaserc.json`, because a later matching rule wins over `false`.
 - Do not edit package versions manually in feature PRs. Let semantic-release run `release:stamp`.
-- `NPM_TOKEN` is required for npm publish. The built-in GitHub token handles tags and GitHub releases.
+- npm publishing uses [trusted publishing](https://docs.npmjs.com/trusted-publishers): each package trusts `release.yml` of this repository, so no npm token is stored. The built-in GitHub token handles tags and GitHub releases.
 
 ## Before Finishing
 
