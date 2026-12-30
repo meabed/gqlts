@@ -3,6 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { prettify } from '../../testHelpers/prettify';
 import { toClientSchema } from '../../testHelpers/render';
 import { RenderContext } from '../common/RenderContext';
 import { renderClientDefinition } from './renderClientDefinition';
@@ -22,7 +23,7 @@ test('renders portable generated client public types', async () => {
   const ctx = new RenderContext(schema);
   renderClientDefinition(schema, ctx);
 
-  const code = await ctx.toCode('typescript', true);
+  const code = await prettify(ctx.toCode());
 
   expect(code).toContain('ClientRequestConfig as RuntimeClientRequestConfig');
   expect(code).toContain('extends RuntimeClientRequestConfig<D>');
@@ -42,7 +43,7 @@ test('checks selected fields only when strictSelection is on', async () => {
   const render = async (strictSelection?: boolean) => {
     const ctx = new RenderContext(schema, { strictSelection });
     renderClientDefinition(schema, ctx);
-    return ctx.toCode('typescript', true);
+    return prettify(ctx.toCode());
   };
 
   expect(await render(true)).toContain('request: R & StrictSelection<QueryRequest, R> & { __name?: string }');
@@ -90,7 +91,7 @@ test('exported inferred clients are portable when runtime is nested under the ge
       }),
     );
     writeFileSync(join(sdkDir, 'index.js'), 'exports.createClient = function createClient() { return {}; };\n');
-    writeFileSync(join(sdkDir, 'index.d.ts'), await ctx.toCode('typescript', true));
+    writeFileSync(join(sdkDir, 'index.d.ts'), await prettify(ctx.toCode()));
     writeFileSync(
       join(sdkDir, 'schema.d.ts'),
       `

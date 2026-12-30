@@ -1,4 +1,4 @@
-import { prettify } from '../../helpers/prettify';
+import { prettify } from '../../testHelpers/prettify';
 import { schemaRenderTest } from '../../testHelpers/render';
 import { renderSchema } from './renderSchema';
 

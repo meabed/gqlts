@@ -8,8 +8,8 @@ import {
 } from 'graphql';
 
 import { readFileFromPath } from '../helpers/files';
-import { FormatterParser } from '../helpers/prettify';
 import { RenderContext } from '../render/common/RenderContext';
+import { type FormatterParser, prettify } from './prettify';
 
 export interface TypeRenderer {
   (type: GraphQLNamedType, ctx: RenderContext): void;
@@ -38,7 +38,7 @@ export async function schemaRenderTest(schemaGql: string, renderer: SchemaRender
 
   renderer(schema, ctx);
 
-  return ctx.toCode(parser, true);
+  return parser ? prettify(ctx.toCode(), parser) : ctx.toCode('');
 }
 
 export async function typeRenderTest(
@@ -61,7 +61,7 @@ export async function typeRenderTest(
     renderer(type, ctx);
   });
 
-  return ctx.toCode(parser, true);
+  return parser ? prettify(ctx.toCode(), parser) : ctx.toCode('');
 }
 
 export async function typeRenderTestCase(

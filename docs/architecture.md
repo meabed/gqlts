@@ -58,10 +58,11 @@ The generator entrypoints are:
 - `cli/src/cli.ts`: command-line flags and config parsing.
 - `cli/src/main.ts`: top-level `generate(config)` orchestration.
 - `cli/src/tasks/schemaTask.ts`: schema loading from `--schema` or `--endpoint`.
-- `cli/src/tasks/clientTasks.ts`: generated file writes.
+- `cli/src/render/renderFiles.ts`: every generated file in memory, also exported as `@gqlts/cli/render`.
+- `cli/src/tasks/clientTasks.ts`: writes those files.
 - `cli/src/render/**`: renderers for response types, request types, type maps, guards, and client entrypoints.
 
-`RenderContext` collects code blocks, tracks generated imports, rewrites relative imports when `config.output` is known, and returns final source text. Renderers should not write files directly.
+`RenderContext` collects the code blocks of one file and joins them. Renderers should not write files directly.
 
 ## Generated Client Shape
 

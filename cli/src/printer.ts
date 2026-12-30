@@ -1,8 +1,6 @@
 import { ASTNode } from 'graphql/language/ast';
 import { visit } from 'graphql/language/visitor';
 
-import { prettify } from './helpers/prettify';
-
 /**
  * Converts an AST into a string, using one set of reasonable
  * formatting rules.
@@ -63,7 +61,7 @@ function printDocASTReducer({ clientVarName = 'client', transformVariableName = 
       if (thenCode) {
         code += `.then(${thenCode})`;
       }
-      return prettify(code, 'typescript');
+      return code;
     },
 
     VariableDefinition: ({ variable, type, defaultValue, directives }) => {
@@ -138,12 +136,4 @@ function wrap(start, maybeString, end = '') {
 
 function indent(maybeString) {
   return maybeString && '  ' + maybeString.replace(/\n/g, '\n  ');
-}
-
-function isMultiline(string) {
-  return string.indexOf('\n') !== -1;
-}
-
-function hasMultilineItems(maybeArray) {
-  return maybeArray && maybeArray.some(isMultiline);
 }
