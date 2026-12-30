@@ -31,7 +31,7 @@
       "dependencies": {
         "@gqlts/runtime": "^3.4.1-beta.0",
         "@graphql-tools/graphql-file-loader": "9.1.4",
-        "@graphql-tools/load": "9.1.5",
+        "@graphql-tools/load": "9.1.6",
         "colors": "1.4.0",
         "esbuild": "^0.28.2",
         "fs-extra": "11.4.1",
@@ -146,7 +146,7 @@
         "@as-integrations/express5": "2.0.0",
         "@gqlts/cli": "workspace:*",
         "@gqlts/runtime": "workspace:*",
-        "@graphql-tools/schema": "11.0.11",
+        "@graphql-tools/schema": "11.0.12",
         "await-sleep": "0.0.1",
         "axios": "1.23.0",
         "body-parser": "2.4.0",
@@ -519,13 +519,13 @@
 
     "@graphql-tools/import": ["@graphql-tools/import@8.0.11", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "resolve-from": "5.0.0", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-BV9N/pS+iXBCu5ynr548GPOelx7HFQQoWDvvEvbun1/1jNZuQu5c5ksf6ep8cjdIDvqSZ6D8I7P29EX16Gsfhw=="],
 
-    "@graphql-tools/load": ["@graphql-tools/load@9.1.5", "", { "dependencies": { "@graphql-tools/schema": "^11.0.11", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-VH0GmQ41CI2GhZMEGHYWPdeAwQOFy3hrUk8wYDFCht1cGJGmVzpPiJCXfXblwfjO2NycgU3eZSOPVk8lpR7p/w=="],
+    "@graphql-tools/load": ["@graphql-tools/load@9.1.6", "", { "dependencies": { "@graphql-tools/schema": "^11.0.12", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-AXLs7YtUUd8xqwHOrmjFlrjxNdxSYIm1Qm1BswD5i4U3DjSMZ+7/Z+rjP3V1od9Em3Ef8pga3xs4v7dcB8CrHA=="],
 
     "@graphql-tools/load-files": ["@graphql-tools/load-files@8.0.11", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0", "unixify": "^1.0.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-wxBNN1wVfvo3aqUQDip4KvvxMtd4S84jIi/p2xg0df0jDZ459+vsCS70h5BzxD3NLGp6TclNiN3Kx2Hy96CUxA=="],
 
-    "@graphql-tools/merge": ["@graphql-tools/merge@10.0.11", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-kJgLsZ1V+DqInl7FR6zi7gtOYfOyNwCFASuBKitfBXygLLpEicDSg2UzHojpsA5AC17I/jDiy07GCQptpjWLcg=="],
+    "@graphql-tools/merge": ["@graphql-tools/merge@10.0.12", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-YRA38xLT4cALQxV53V+INzkZQDSGU+HGJTdZAtUOAjD/ZwiVrlR8t3F05f6a+LXHHHbp8yO338bsWkqGQlwgUg=="],
 
-    "@graphql-tools/schema": ["@graphql-tools/schema@11.0.11", "", { "dependencies": { "@graphql-tools/merge": "^10.0.11", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-UU+FdxyVWBYfvH01l6oQU3UjUhIqCtwbZEPVO1UThXpz/A9rSFpnORcmuLNEmWhS8diHW40uxlX76CALnHk5ug=="],
+    "@graphql-tools/schema": ["@graphql-tools/schema@11.0.12", "", { "dependencies": { "@graphql-tools/merge": "^10.0.12", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-I1B2zAmyI5Ib4x46vAjniixzLCjoYorsOPO1CtG9Xqnf47Gso2pD/seTFN/w3ywbKX19SULjx8e9RXbHGcbkOA=="],
 
     "@graphql-tools/utils": ["@graphql-tools/utils@13.2.4", "", { "dependencies": { "@graphql-typed-document-node/core": "^3.2.0", "@whatwg-node/promise-helpers": "^2.0.2", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-O+9hvoRLZ3r+0TPxzFrjPzo2Qi8DD3i8czEJ6fkSod85rSC9y4n9tz3wkADo+KQRB2mhJdVeOOyU9s+lsat9cg=="],
 
