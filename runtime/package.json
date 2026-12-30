@@ -82,7 +82,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "rm -rf dist esm *.tsbuildinfo && tsgo -p tsconfig.json && tsgo -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > esm/package.json && node scripts/check-esm.mjs",
+    "build": "rm -rf dist esm *.tsbuildinfo && tsgo -p tsconfig.json && tsgo -p tsconfig.esm.json && echo '{\"type\":\"module\"}' > esm/package.json && node scripts/check-build.mjs",
     "test": "bun run typecheck:test && bun test src",
     "tsgo": "tsgo -p tsconfig.json --noEmit && tsgo -p src/client/__tests__/tsconfig.json",
     "typecheck": "tsgo -p tsconfig.json --noEmit",
@@ -113,7 +113,6 @@
     "@types/ws": "8.18.2",
     "common-tags": "1.8.2",
     "dotenv": "18.0.10",
-    "tslib": "2.9.1",
     "utility-types": "3.11.0"
   },
   "peerDependencies": {
