@@ -91,6 +91,7 @@ The repo develops on graphql 17, while `@gqlts/cli` and `@gqlts/runtime` accept 
 - If `tsgo` reports `TS2883` for an exported inferred generated client, inspect `cli/src/render/client/renderClientDefinition.ts`. Generated SDK declarations should expose local public aliases/interfaces instead of making consumers name nested dependency paths.
 - If `describe`, `it`, `fs`, `path`, `process`, or `__dirname` are missing during typecheck, import test helpers from `bun:test`, install `@types/bun` and `@types/node` in that package, and add `"types": ["bun", "node"]` to its `tsconfig.json`.
 - If Next.js warns about multiple lockfiles, verify there is no stray package-manager lockfile under a demo app. The repo should keep `bun.lock` at the root only.
+- Vercel runs `npm run export` in `website`; keep that script.
 - `website/generated` is the client for the home page demo; the website build regenerates it from `website/lib/countries.graphql`.
 - `website/public/editor.mp4`, its poster and `banner.jpg` are recorded, not drawn. Run `npm install && npm run record` in `website/recordings` when the generated types change; the recording fails when an expected completion or type error is missing. It needs `ffmpeg`.
 - `patches/nextra-theme-docs@4.6.1.patch` makes `children` optional in the layout schema, because the theme removes it before validating and Zod 4.6 rejects that.
