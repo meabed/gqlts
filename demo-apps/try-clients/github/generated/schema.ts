@@ -247,8 +247,8 @@ export interface AssignedEvent {
     createdAt: Scalars['DateTime']
     id: Scalars['ID']
     /**
-     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      * Identifies the user who was assigned.
+     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      */
     user?: User
     __typename: 'AssignedEvent'
@@ -2461,8 +2461,8 @@ export interface EnterpriseBillingInfo {
     /** The number of data packs used by all organizations owned by the enterprise. */
     assetPacks: Scalars['Int']
     /**
-     * @deprecated `availableSeats` will be replaced with `totalAvailableLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalAvailableLicenses instead. Removal on 2020-01-01 UTC.
      * The number of available seats across all owned organizations based on the unique number of billable users.
+     * @deprecated `availableSeats` will be replaced with `totalAvailableLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalAvailableLicenses instead. Removal on 2020-01-01 UTC.
      */
     availableSeats: Scalars['Int']
     /** The bandwidth quota in GB for all organizations owned by the enterprise. */
@@ -2472,8 +2472,8 @@ export interface EnterpriseBillingInfo {
     /** The bandwidth usage as a percentage of the bandwidth quota. */
     bandwidthUsagePercentage: Scalars['Int']
     /**
-     * @deprecated `seats` will be replaced with `totalLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalLicenses instead. Removal on 2020-01-01 UTC.
      * The total seats across all organizations owned by the enterprise.
+     * @deprecated `seats` will be replaced with `totalLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalLicenses instead. Removal on 2020-01-01 UTC.
      */
     seats: Scalars['Int']
     /** The storage quota in GB for all organizations owned by the enterprise. */
@@ -2699,8 +2699,8 @@ export interface EnterpriseOwnerInfo {
     /** A list of pending collaborator invitations across the repositories in the enterprise. */
     pendingCollaboratorInvitations: RepositoryInvitationConnection
     /**
-     * @deprecated Repository invitations can now be associated with an email, not only an invitee. Use the `pendingCollaboratorInvitations` field instead. Removal on 2020-10-01 UTC.
      * A list of pending collaborators across the repositories in the enterprise.
+     * @deprecated Repository invitations can now be associated with an email, not only an invitee. Use the `pendingCollaboratorInvitations` field instead. Removal on 2020-10-01 UTC.
      */
     pendingCollaborators: EnterprisePendingCollaboratorConnection
     /** A list of pending member invitations for organizations in the enterprise. */
@@ -3635,8 +3635,8 @@ export interface Issue {
     /** Identifies the state of the issue. */
     state: IssueState
     /**
-     * @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC.
      * A list of events, comments, commits, etc. associated with the issue.
+     * @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC.
      */
     timeline: IssueTimelineConnection
     /** A list of events, comments, commits, etc. associated with the issue. */
@@ -6364,13 +6364,13 @@ export interface Organization {
     /** The HTTP URL listing organization's projects */
     projectsUrl: Scalars['URI']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages: RegistryPackageConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery: RegistryPackageConnection
     /** A list of repositories that the user owns. */
@@ -7462,8 +7462,8 @@ export interface PullRequest {
     /** A list of reviewer suggestions based on commit history and past review comments. */
     suggestedReviewers: (SuggestedReviewer | undefined)[]
     /**
-     * @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC.
      * A list of events, comments, commits, etc. associated with the pull request.
+     * @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC.
      */
     timeline: PullRequestTimelineConnection
     /** A list of events, comments, commits, etc. associated with the pull request. */
@@ -8106,8 +8106,8 @@ export interface Query {
     /** Software Vulnerabilities documented by GitHub Security Advisories */
     securityVulnerabilities: SecurityVulnerabilityConnection
     /**
-     * @deprecated `Query.sponsorsListing` will be removed. Use `Sponsorable.sponsorsListing` instead. Removal on 2020-04-01 UTC.
      * Look up a single Sponsors Listing
+     * @deprecated `Query.sponsorsListing` will be removed. Use `Sponsorable.sponsorsListing` instead. Removal on 2020-04-01 UTC.
      */
     sponsorsListing?: SponsorsListing
     /** Look up a topic by name. */
@@ -8338,94 +8338,94 @@ export interface RegenerateEnterpriseIdentityProviderRecoveryCodesPayload {
 /** A registry package contains the content for an uploaded package. */
 export interface RegistryPackage {
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * The package type color
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     color: Scalars['String']
     id: Scalars['ID']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find the latest version for the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     latestVersion?: RegistryPackageVersion
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Identifies the title of the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     name: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Identifies the title of the package, with the owner prefixed.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     nameWithOwner: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * Find the package file identified by the guid.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     packageFileByGuid?: RegistryPackageFile
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * Find the package file identified by the sha256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     packageFileBySha256?: RegistryPackageFile
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Identifies the type of the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     packageType: RegistryPackageType
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * List the prerelease versions for this package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     preReleaseVersions?: RegistryPackageVersionConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * The type of the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackageType?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * repository that the release is associated with
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     repository?: Repository
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Statistics about package activity.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     statistics?: RegistryPackageStatistics
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * list of tags for this package
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     tags: RegistryPackageTagConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * List the topics for this package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     topics?: TopicConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find package version by version string.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     version?: RegistryPackageVersion
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find package version by version string.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versionByPlatform?: RegistryPackageVersion
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find package version by manifest SHA256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versionBySha256?: RegistryPackageVersion
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * list of versions for this package
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versions: RegistryPackageVersionConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * List package versions with a specific metadatum.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versionsByMetadatum?: RegistryPackageVersionConnection
     __typename: 'RegistryPackage'
@@ -8449,19 +8449,19 @@ export interface RegistryPackageConnection {
 /** A package dependency contains the information needed to satisfy a dependency. */
 export interface RegistryPackageDependency {
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      * Identifies the type of dependency.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      */
     dependencyType: RegistryPackageDependencyType
     id: Scalars['ID']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      * Identifies the name of the dependency.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      */
     name: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      * Identifies the version of the dependency.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      */
     version: Scalars['String']
     __typename: 'RegistryPackageDependency'
@@ -8509,51 +8509,51 @@ export interface RegistryPackageEdge {
 /** A file in a specific registry package version. */
 export interface RegistryPackageFile {
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * A unique identifier for this file.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     guid?: Scalars['String']
     id: Scalars['ID']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the md5.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     md5?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * URL to download the asset metadata.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     metadataUrl: Scalars['URI']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Name of the file
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     name: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * The package version this file belongs to.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     packageVersion: RegistryPackageVersion
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the sha1.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     sha1?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the sha256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     sha256?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the size.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     size?: Scalars['Int']
     /** Identifies the date and time when the object was last updated. */
     updatedAt: Scalars['DateTime']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * URL to download the asset.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     url: Scalars['URI']
     __typename: 'RegistryPackageFile'
@@ -8595,28 +8595,28 @@ export type RegistryPackageSearch = (Organization | Repository | User) & { __isU
 /** Represents a object that contains package activity statistics such as downloads. */
 export interface RegistryPackageStatistics {
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this month.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisMonth: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this week.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisWeek: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this year.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisYear: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded today.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsToday: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded since it was created.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsTotalCount: Scalars['Int']
     __typename: 'RegistryPackageStatistics'
@@ -8627,13 +8627,13 @@ export interface RegistryPackageStatistics {
 export interface RegistryPackageTag {
     id: Scalars['ID']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      * Identifies the tag name of the version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      */
     name: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      * version that the tag is associated with
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      */
     version?: RegistryPackageVersion
     __typename: 'RegistryPackageTag'
@@ -8671,99 +8671,99 @@ export type RegistryPackageType = 'DEBIAN' | 'DOCKER' | 'MAVEN' | 'NPM' | 'NUGET
 /** A package version contains the information about a specific package version. */
 export interface RegistryPackageVersion {
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Whether or not this version has been deleted.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     deleted: Scalars['Boolean']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * list of dependencies for this package
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     dependencies: RegistryPackageDependencyConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * A file associated with this registry package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     fileByName?: RegistryPackageFile
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * List of files associated with this registry package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     files: RegistryPackageFileConnection
     id: Scalars['ID']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * A single line of text to install this package version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     installationCommand?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the package manifest for this package version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     manifest?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the platform this version was built for.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     platform?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Indicates whether this version is a pre-release.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     preRelease: Scalars['Boolean']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * The README of this package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     readme?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * The HTML README of this package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     readmeHtml?: Scalars['HTML']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Registry package associated with this version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackage?: RegistryPackage
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Release associated with this package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     release?: Release
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the sha256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     sha256?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the size.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     size?: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Statistics about package activity.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     statistics?: RegistryPackageVersionStatistics
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the package version summary.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     summary?: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Time at which the most recent file upload for this package version finished
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     updatedAt: Scalars['DateTime']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the version number.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     version: Scalars['String']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Can the current viewer edit this Package version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     viewerCanEdit: Scalars['Boolean']
     __typename: 'RegistryPackageVersion'
@@ -8797,28 +8797,28 @@ export interface RegistryPackageVersionEdge {
 /** Represents a object that contains package version activity statistics such as downloads. */
 export interface RegistryPackageVersionStatistics {
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this month.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisMonth: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this week.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisWeek: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this year.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisYear: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded today.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsToday: Scalars['Int']
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded since it was created.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsTotalCount: Scalars['Int']
     __typename: 'RegistryPackageVersionStatistics'
@@ -10221,13 +10221,13 @@ export interface Repository {
     /** Fetch a list of refs from the repository */
     refs?: RefConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages: RegistryPackageConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery: RegistryPackageConnection
     /** Lookup a single release given various criteria. */
@@ -11218,15 +11218,15 @@ export interface Sponsorship {
     createdAt: Scalars['DateTime']
     id: Scalars['ID']
     /**
-     * @deprecated `Sponsorship.maintainer` will be removed. Use `Sponsorship.sponsorable` instead. Removal on 2020-04-01 UTC.
      * The entity that is being sponsored
+     * @deprecated `Sponsorship.maintainer` will be removed. Use `Sponsorship.sponsorable` instead. Removal on 2020-04-01 UTC.
      */
     maintainer: User
     /** The privacy level for this sponsorship. */
     privacyLevel: SponsorshipPrivacy
     /**
-     * @deprecated `Sponsorship.sponsor` will be removed. Use `Sponsorship.sponsorEntity` instead. Removal on 2020-10-01 UTC.
      * The user that is sponsoring. Returns null if the sponsorship is private or if sponsor is not a user.
+     * @deprecated `Sponsorship.sponsor` will be removed. Use `Sponsorship.sponsorEntity` instead. Removal on 2020-10-01 UTC.
      */
     sponsor?: User
     /** The user or organization that is sponsoring. Returns null if the sponsorship is private. */
@@ -12366,8 +12366,8 @@ export interface UnassignedEvent {
     createdAt: Scalars['DateTime']
     id: Scalars['ID']
     /**
-     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      * Identifies the subject (user) who was unassigned.
+     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      */
     user?: User
     __typename: 'UnassignedEvent'
@@ -13065,13 +13065,13 @@ export interface User {
     /** A list of pull requests associated with this user. */
     pullRequests: PullRequestConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages: RegistryPackageConnection
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery: RegistryPackageConnection
     /** A list of repositories that the user owns. */
@@ -13289,7 +13289,9 @@ export interface AcceptEnterpriseAdministratorInvitationPayloadRequest{
     /** A message confirming the result of accepting an administrator invitation. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AcceptEnterpriseAdministratorInvitationPayloadRequest
     }
@@ -13313,7 +13315,9 @@ export interface AcceptTopicSuggestionPayloadRequest{
     /** The accepted topic. */
     topic?: TopicRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AcceptTopicSuggestionPayloadRequest
     }
@@ -13338,7 +13342,9 @@ export interface ActorRequest{
     on_Organization?: OrganizationRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ActorRequest
     }
@@ -13358,7 +13364,9 @@ export interface ActorLocationRequest{
     /** Region or state code */
     regionCode?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ActorLocationRequest
     }
@@ -13382,7 +13390,9 @@ export interface AddAssigneesToAssignablePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddAssigneesToAssignablePayloadRequest
     }
@@ -13410,7 +13420,9 @@ export interface AddCommentPayloadRequest{
     /** The edge from the subject's timeline connection. */
     timelineEdge?: IssueTimelineItemEdgeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddCommentPayloadRequest
     }
@@ -13434,7 +13446,9 @@ export interface AddLabelsToLabelablePayloadRequest{
     /** The item that was labeled. */
     labelable?: LabelableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddLabelsToLabelablePayloadRequest
     }
@@ -13462,7 +13476,9 @@ export interface AddProjectCardPayloadRequest{
     /** The ProjectColumn */
     projectColumn?: ProjectColumnRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddProjectCardPayloadRequest
     }
@@ -13488,7 +13504,9 @@ export interface AddProjectColumnPayloadRequest{
     /** The project */
     project?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddProjectColumnPayloadRequest
     }
@@ -13524,7 +13542,9 @@ export interface AddPullRequestReviewCommentPayloadRequest{
     /** The edge from the review's comment connection. */
     commentEdge?: PullRequestReviewCommentEdgeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddPullRequestReviewCommentPayloadRequest
     }
@@ -13558,7 +13578,9 @@ export interface AddPullRequestReviewPayloadRequest{
     /** The edge from the pull request's review connection. */
     reviewEdge?: PullRequestReviewEdgeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddPullRequestReviewPayloadRequest
     }
@@ -13592,7 +13614,9 @@ export interface AddPullRequestReviewThreadPayloadRequest{
     /** The newly created thread. */
     thread?: PullRequestReviewThreadRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddPullRequestReviewThreadPayloadRequest
     }
@@ -13618,7 +13642,9 @@ export interface AddReactionPayloadRequest{
     /** The reactable subject. */
     subject?: ReactableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddReactionPayloadRequest
     }
@@ -13640,7 +13666,9 @@ export interface AddStarPayloadRequest{
     /** The starrable. */
     starrable?: StarrableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddStarPayloadRequest
     }
@@ -13663,7 +13691,9 @@ export interface AddedToProjectEventRequest{
     /** Column name referenced by this project event. */
     projectColumnName?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AddedToProjectEventRequest
     }
@@ -13694,7 +13724,9 @@ export interface AppRequest{
     /** The URL to the app's homepage. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AppRequest
     }
@@ -13716,7 +13748,9 @@ export interface ArchiveRepositoryPayloadRequest{
     /** The repository that was marked as archived. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ArchiveRepositoryPayloadRequest
     }
@@ -13738,7 +13772,9 @@ export interface AssignableRequest{
     on_Issue?: IssueRequest
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AssignableRequest
     }
@@ -13757,12 +13793,14 @@ export interface AssignedEventRequest{
     createdAt?: boolean | number
     id?: boolean | number
     /**
-     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      * Identifies the user who was assigned.
+     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AssignedEventRequest
     }
@@ -13877,7 +13915,9 @@ export interface AuditEntryRequest{
     on_TeamRemoveMemberAuditEntry?: TeamRemoveMemberAuditEntryRequest
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AuditEntryRequest
     }
@@ -13926,7 +13966,9 @@ export interface AutomaticBaseChangeFailedEventRequest{
     /** PullRequest referenced by event. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AutomaticBaseChangeFailedEventRequest
     }
@@ -13947,7 +13989,9 @@ export interface AutomaticBaseChangeSucceededEventRequest{
     /** PullRequest referenced by event. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: AutomaticBaseChangeSucceededEventRequest
     }
@@ -13964,7 +14008,9 @@ export interface BaseRefChangedEventRequest{
     databaseId?: boolean | number
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BaseRefChangedEventRequest
     }
@@ -13987,7 +14033,9 @@ export interface BaseRefForcePushedEventRequest{
     /** Identifies the fully qualified ref name for the 'base_ref_force_pushed' event. */
     ref?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BaseRefForcePushedEventRequest
     }
@@ -13999,7 +14047,9 @@ export interface BlameRequest{
     /** The list of ranges from a Git blame. */
     ranges?: BlameRangeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BlameRequest
     }
@@ -14022,7 +14072,9 @@ export interface BlameRangeRequest{
     /** The starting line for the range */
     startingLine?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BlameRangeRequest
     }
@@ -14057,7 +14109,9 @@ export interface BlobRequest{
     /** UTF8 text data or null if the Blob is binary */
     text?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BlobRequest
     }
@@ -14084,7 +14138,9 @@ export interface BotRequest{
     /** The HTTP URL for this bot */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BotRequest
     }
@@ -14167,7 +14223,9 @@ export interface BranchProtectionRuleRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},ReviewDismissalAllowanceConnectionRequest] | ReviewDismissalAllowanceConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BranchProtectionRuleRequest
     }
@@ -14183,7 +14241,9 @@ export interface BranchProtectionRuleConflictRequest{
     /** Identifies the branch ref that has conflicting rules */
     ref?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BranchProtectionRuleConflictRequest
     }
@@ -14201,7 +14261,9 @@ export interface BranchProtectionRuleConflictConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BranchProtectionRuleConflictConnectionRequest
     }
@@ -14215,7 +14277,9 @@ export interface BranchProtectionRuleConflictEdgeRequest{
     /** The item at the end of the edge. */
     node?: BranchProtectionRuleConflictRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BranchProtectionRuleConflictEdgeRequest
     }
@@ -14233,7 +14297,9 @@ export interface BranchProtectionRuleConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BranchProtectionRuleConnectionRequest
     }
@@ -14247,7 +14313,9 @@ export interface BranchProtectionRuleEdgeRequest{
     /** The item at the end of the edge. */
     node?: BranchProtectionRuleRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BranchProtectionRuleEdgeRequest
     }
@@ -14271,7 +14339,9 @@ export interface CancelEnterpriseAdminInvitationPayloadRequest{
     /** A message confirming the result of canceling an administrator invitation. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CancelEnterpriseAdminInvitationPayloadRequest
     }
@@ -14304,7 +14374,9 @@ export interface ChangeUserStatusPayloadRequest{
     /** Your updated status. */
     status?: UserStatusRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ChangeUserStatusPayloadRequest
     }
@@ -14330,7 +14402,9 @@ export interface CheckAnnotationRequest{
     /** The annotation's title */
     title?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckAnnotationRequest
     }
@@ -14348,7 +14422,9 @@ export interface CheckAnnotationConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckAnnotationConnectionRequest
     }
@@ -14378,7 +14454,9 @@ export interface CheckAnnotationEdgeRequest{
     /** The item at the end of the edge. */
     node?: CheckAnnotationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckAnnotationEdgeRequest
     }
@@ -14392,7 +14470,9 @@ export interface CheckAnnotationPositionRequest{
     /** Line number (1 indexed). */
     line?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckAnnotationPositionRequest
     }
@@ -14418,7 +14498,9 @@ export interface CheckAnnotationSpanRequest{
     /** Start position (inclusive). */
     start?: CheckAnnotationPositionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckAnnotationSpanRequest
     }
@@ -14471,7 +14553,9 @@ export interface CheckRunRequest{
     /** The HTTP URL for this check run. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckRunRequest
     }
@@ -14499,7 +14583,9 @@ export interface CheckRunConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckRunConnectionRequest
     }
@@ -14513,7 +14599,9 @@ export interface CheckRunEdgeRequest{
     /** The item at the end of the edge. */
     node?: CheckRunRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckRunEdgeRequest
     }
@@ -14616,7 +14704,9 @@ export interface CheckSuiteRequest{
     /** The HTTP URL for this check suite */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckSuiteRequest
     }
@@ -14642,7 +14732,9 @@ export interface CheckSuiteConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckSuiteConnectionRequest
     }
@@ -14656,7 +14748,9 @@ export interface CheckSuiteEdgeRequest{
     /** The item at the end of the edge. */
     node?: CheckSuiteRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CheckSuiteEdgeRequest
     }
@@ -14686,7 +14780,9 @@ export interface ClearLabelsFromLabelablePayloadRequest{
     /** The item that was unlabeled. */
     labelable?: LabelableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClearLabelsFromLabelablePayloadRequest
     }
@@ -14720,7 +14816,9 @@ export interface CloneProjectPayloadRequest{
     /** The new cloned project. */
     project?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CloneProjectPayloadRequest
     }
@@ -14755,7 +14853,9 @@ export interface CloneTemplateRepositoryPayloadRequest{
     /** The new repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CloneTemplateRepositoryPayloadRequest
     }
@@ -14773,7 +14873,9 @@ export interface ClosableRequest{
     on_Project?: ProjectRequest
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClosableRequest
     }
@@ -14795,7 +14897,9 @@ export interface CloseIssuePayloadRequest{
     /** The issue that was closed. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CloseIssuePayloadRequest
     }
@@ -14817,7 +14921,9 @@ export interface ClosePullRequestPayloadRequest{
     /** The pull request that was closed. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClosePullRequestPayloadRequest
     }
@@ -14840,7 +14946,9 @@ export interface ClosedEventRequest{
     /** The HTTP URL for this closed event. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClosedEventRequest
     }
@@ -14882,7 +14990,9 @@ export interface CodeOfConductRequest{
     /** The HTTP URL for this Code of Conduct */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CodeOfConductRequest
     }
@@ -14938,7 +15048,9 @@ export interface CommentRequest{
     on_TeamDiscussion?: TeamDiscussionRequest
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommentRequest
     }
@@ -14955,7 +15067,9 @@ export interface CommentDeletedEventRequest{
     databaseId?: boolean | number
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommentDeletedEventRequest
     }
@@ -15128,7 +15242,9 @@ export interface CommitRequest{
      */
     zipballUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitRequest
     }
@@ -15230,7 +15346,9 @@ export interface CommitCommentRequest{
     /** Did the viewer author this comment. */
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitCommentRequest
     }
@@ -15248,7 +15366,9 @@ export interface CommitCommentConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitCommentConnectionRequest
     }
@@ -15262,7 +15382,9 @@ export interface CommitCommentEdgeRequest{
     /** The item at the end of the edge. */
     node?: CommitCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitCommentEdgeRequest
     }
@@ -15291,7 +15413,9 @@ export interface CommitCommentThreadRequest{
     /** The repository associated with this node. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitCommentThreadRequest
     }
@@ -15309,7 +15433,9 @@ export interface CommitConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitConnectionRequest
     }
@@ -15345,7 +15471,9 @@ export interface CommitContributionsByRepositoryRequest{
     /** The HTTP URL for the user's commits to the repository in this time range. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitContributionsByRepositoryRequest
     }
@@ -15359,7 +15487,9 @@ export interface CommitEdgeRequest{
     /** The item at the end of the edge. */
     node?: CommitRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitEdgeRequest
     }
@@ -15377,7 +15507,9 @@ export interface CommitHistoryConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CommitHistoryConnectionRequest
     }
@@ -15398,7 +15530,9 @@ export interface ConnectedEventRequest{
     /** Issue or pull request which was connected. */
     subject?: ReferencedSubjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ConnectedEventRequest
     }
@@ -15417,7 +15551,9 @@ export interface ContentAttachmentRequest{
     /** The title of the content attachment. */
     title?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContentAttachmentRequest
     }
@@ -15432,7 +15568,9 @@ export interface ContentReferenceRequest{
     /** The reference of the content reference. */
     reference?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContentReferenceRequest
     }
@@ -15463,7 +15601,9 @@ export interface ContributionRequest{
     on_JoinedGitHubContribution?: JoinedGitHubContributionRequest
     on_RestrictedContribution?: RestrictedContributionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContributionRequest
     }
@@ -15483,7 +15623,9 @@ export interface ContributionCalendarRequest{
     /** A list of the weeks of contributions in this calendar. */
     weeks?: ContributionCalendarWeekRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContributionCalendarRequest
     }
@@ -15501,7 +15643,9 @@ export interface ContributionCalendarDayRequest{
     /** A number representing which day of the week this square represents, e.g., 1 is Monday. */
     weekday?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContributionCalendarDayRequest
     }
@@ -15519,7 +15663,9 @@ export interface ContributionCalendarMonthRequest{
     /** The year the month occurred in. */
     year?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContributionCalendarMonthRequest
     }
@@ -15533,7 +15679,9 @@ export interface ContributionCalendarWeekRequest{
     /** The date of the earliest square in this week. */
     firstDay?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContributionCalendarWeekRequest
     }
@@ -15752,7 +15900,9 @@ export interface ContributionsCollectionRequest{
     /** The user who made the contributions in this collection. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContributionsCollectionRequest
     }
@@ -15780,7 +15930,9 @@ export interface ConvertProjectCardNoteToIssuePayloadRequest{
     /** The updated ProjectCard. */
     projectCard?: ProjectCardRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ConvertProjectCardNoteToIssuePayloadRequest
     }
@@ -15801,7 +15953,9 @@ export interface ConvertToDraftEventRequest{
     /** The HTTP URL for this convert to draft event. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ConvertToDraftEventRequest
     }
@@ -15824,7 +15978,9 @@ export interface ConvertedNoteToIssueEventRequest{
     /** Column name referenced by this project event. */
     projectColumnName?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ConvertedNoteToIssueEventRequest
     }
@@ -15874,7 +16030,9 @@ export interface CreateBranchProtectionRulePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateBranchProtectionRulePayloadRequest
     }
@@ -15916,7 +16074,9 @@ export interface CreateCheckRunPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateCheckRunPayloadRequest
     }
@@ -15940,7 +16100,9 @@ export interface CreateCheckSuitePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateCheckSuitePayloadRequest
     }
@@ -15966,7 +16128,9 @@ export interface CreateContentAttachmentPayloadRequest{
     /** The newly created content attachment. */
     contentAttachment?: ContentAttachmentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateContentAttachmentPayloadRequest
     }
@@ -16007,7 +16171,9 @@ export interface CreateDeploymentPayloadRequest{
     /** The new deployment. */
     deployment?: DeploymentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateDeploymentPayloadRequest
     }
@@ -16049,7 +16215,9 @@ export interface CreateDeploymentStatusPayloadRequest{
     /** The new deployment status. */
     deploymentStatus?: DeploymentStatusRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateDeploymentStatusPayloadRequest
     }
@@ -16081,7 +16249,9 @@ export interface CreateEnterpriseOrganizationPayloadRequest{
     /** The organization that was created. */
     organization?: OrganizationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateEnterpriseOrganizationPayloadRequest
     }
@@ -16109,7 +16279,9 @@ export interface CreateIpAllowListEntryPayloadRequest{
     /** The IP allow list entry that was created. */
     ipAllowListEntry?: IpAllowListEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateIpAllowListEntryPayloadRequest
     }
@@ -16143,7 +16315,9 @@ export interface CreateIssuePayloadRequest{
     /** The new issue. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateIssuePayloadRequest
     }
@@ -16171,7 +16345,9 @@ export interface CreateLabelPayloadRequest{
     /** The new label. */
     label?: LabelRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateLabelPayloadRequest
     }
@@ -16201,7 +16377,9 @@ export interface CreateProjectPayloadRequest{
     /** The new project. */
     project?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateProjectPayloadRequest
     }
@@ -16242,7 +16420,9 @@ export interface CreatePullRequestPayloadRequest{
     /** The new pull request. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatePullRequestPayloadRequest
     }
@@ -16268,7 +16448,9 @@ export interface CreateRefPayloadRequest{
     /** The newly created ref. */
     ref?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateRefPayloadRequest
     }
@@ -16312,7 +16494,9 @@ export interface CreateRepositoryPayloadRequest{
     /** The new repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateRepositoryPayloadRequest
     }
@@ -16336,7 +16520,9 @@ export interface CreateTeamDiscussionCommentPayloadRequest{
     /** The new comment. */
     teamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateTeamDiscussionCommentPayloadRequest
     }
@@ -16368,7 +16554,9 @@ export interface CreateTeamDiscussionPayloadRequest{
     /** The new discussion. */
     teamDiscussion?: TeamDiscussionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreateTeamDiscussionPayloadRequest
     }
@@ -16396,7 +16584,9 @@ export interface CreatedCommitContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedCommitContributionRequest
     }
@@ -16414,7 +16604,9 @@ export interface CreatedCommitContributionConnectionRequest{
     /** Identifies the total count of commits across days and repositories in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedCommitContributionConnectionRequest
     }
@@ -16428,7 +16620,9 @@ export interface CreatedCommitContributionEdgeRequest{
     /** The item at the end of the edge. */
     node?: CreatedCommitContributionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedCommitContributionEdgeRequest
     }
@@ -16454,7 +16648,9 @@ export interface CreatedIssueContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedIssueContributionRequest
     }
@@ -16472,7 +16668,9 @@ export interface CreatedIssueContributionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedIssueContributionConnectionRequest
     }
@@ -16486,7 +16684,9 @@ export interface CreatedIssueContributionEdgeRequest{
     /** The item at the end of the edge. */
     node?: CreatedIssueContributionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedIssueContributionEdgeRequest
     }
@@ -16521,7 +16721,9 @@ export interface CreatedPullRequestContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedPullRequestContributionRequest
     }
@@ -16539,7 +16741,9 @@ export interface CreatedPullRequestContributionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedPullRequestContributionConnectionRequest
     }
@@ -16553,7 +16757,9 @@ export interface CreatedPullRequestContributionEdgeRequest{
     /** The item at the end of the edge. */
     node?: CreatedPullRequestContributionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedPullRequestContributionEdgeRequest
     }
@@ -16592,7 +16798,9 @@ export interface CreatedPullRequestReviewContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedPullRequestReviewContributionRequest
     }
@@ -16610,7 +16818,9 @@ export interface CreatedPullRequestReviewContributionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedPullRequestReviewContributionConnectionRequest
     }
@@ -16624,7 +16834,9 @@ export interface CreatedPullRequestReviewContributionEdgeRequest{
     /** The item at the end of the edge. */
     node?: CreatedPullRequestReviewContributionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedPullRequestReviewContributionEdgeRequest
     }
@@ -16650,7 +16862,9 @@ export interface CreatedRepositoryContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedRepositoryContributionRequest
     }
@@ -16668,7 +16882,9 @@ export interface CreatedRepositoryContributionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedRepositoryContributionConnectionRequest
     }
@@ -16682,7 +16898,9 @@ export interface CreatedRepositoryContributionEdgeRequest{
     /** The item at the end of the edge. */
     node?: CreatedRepositoryContributionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CreatedRepositoryContributionEdgeRequest
     }
@@ -16720,7 +16938,9 @@ export interface CrossReferencedEventRequest{
     /** Checks if the target will be closed when the source is merged. */
     willCloseTarget?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CrossReferencedEventRequest
     }
@@ -16746,7 +16966,9 @@ export interface DeclineTopicSuggestionPayloadRequest{
     /** The declined topic. */
     topic?: TopicRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeclineTopicSuggestionPayloadRequest
     }
@@ -16765,7 +16987,9 @@ export interface DeletableRequest{
     on_TeamDiscussion?: TeamDiscussionRequest
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeletableRequest
     }
@@ -16785,7 +17009,9 @@ export interface DeleteBranchProtectionRulePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteBranchProtectionRulePayloadRequest
     }
@@ -16805,7 +17031,9 @@ export interface DeleteDeploymentPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteDeploymentPayloadRequest
     }
@@ -16827,7 +17055,9 @@ export interface DeleteIpAllowListEntryPayloadRequest{
     /** The IP allow list entry that was deleted. */
     ipAllowListEntry?: IpAllowListEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteIpAllowListEntryPayloadRequest
     }
@@ -16847,7 +17077,9 @@ export interface DeleteIssueCommentPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteIssueCommentPayloadRequest
     }
@@ -16869,7 +17101,9 @@ export interface DeleteIssuePayloadRequest{
     /** The repository the issue belonged to */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteIssuePayloadRequest
     }
@@ -16889,7 +17123,9 @@ export interface DeleteLabelPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteLabelPayloadRequest
     }
@@ -16911,7 +17147,9 @@ export interface DeletePackageVersionPayloadRequest{
     /** Whether or not the operation succeeded. */
     success?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeletePackageVersionPayloadRequest
     }
@@ -16935,7 +17173,9 @@ export interface DeleteProjectCardPayloadRequest{
     /** The deleted card ID. */
     deletedCardId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteProjectCardPayloadRequest
     }
@@ -16959,7 +17199,9 @@ export interface DeleteProjectColumnPayloadRequest{
     /** The project the deleted column was in. */
     project?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteProjectColumnPayloadRequest
     }
@@ -16981,7 +17223,9 @@ export interface DeleteProjectPayloadRequest{
     /** The repository or organization the project was removed from. */
     owner?: ProjectOwnerRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteProjectPayloadRequest
     }
@@ -17003,7 +17247,9 @@ export interface DeletePullRequestReviewCommentPayloadRequest{
     /** The pull request review the deleted comment belonged to. */
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeletePullRequestReviewCommentPayloadRequest
     }
@@ -17025,7 +17271,9 @@ export interface DeletePullRequestReviewPayloadRequest{
     /** The deleted pull request review. */
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeletePullRequestReviewPayloadRequest
     }
@@ -17045,7 +17293,9 @@ export interface DeleteRefPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteRefPayloadRequest
     }
@@ -17065,7 +17315,9 @@ export interface DeleteTeamDiscussionCommentPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteTeamDiscussionCommentPayloadRequest
     }
@@ -17085,7 +17337,9 @@ export interface DeleteTeamDiscussionPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeleteTeamDiscussionPayloadRequest
     }
@@ -17104,7 +17358,9 @@ export interface DemilestonedEventRequest{
     /** Object referenced by event. */
     subject?: MilestoneItemRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DemilestonedEventRequest
     }
@@ -17124,7 +17380,9 @@ export interface DependencyGraphDependencyRequest{
     /** The dependency version requirements */
     requirements?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DependencyGraphDependencyRequest
     }
@@ -17142,7 +17400,9 @@ export interface DependencyGraphDependencyConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DependencyGraphDependencyConnectionRequest
     }
@@ -17156,7 +17416,9 @@ export interface DependencyGraphDependencyEdgeRequest{
     /** The item at the end of the edge. */
     node?: DependencyGraphDependencyRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DependencyGraphDependencyEdgeRequest
     }
@@ -17189,7 +17451,9 @@ export interface DependencyGraphManifestRequest{
     /** The repository containing the manifest */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DependencyGraphManifestRequest
     }
@@ -17207,7 +17471,9 @@ export interface DependencyGraphManifestConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DependencyGraphManifestConnectionRequest
     }
@@ -17221,7 +17487,9 @@ export interface DependencyGraphManifestEdgeRequest{
     /** The item at the end of the edge. */
     node?: DependencyGraphManifestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DependencyGraphManifestEdgeRequest
     }
@@ -17242,7 +17510,9 @@ export interface DeployKeyRequest{
     /** Whether or not the deploy key has been verified. */
     verified?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeployKeyRequest
     }
@@ -17260,7 +17530,9 @@ export interface DeployKeyConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeployKeyConnectionRequest
     }
@@ -17274,7 +17546,9 @@ export interface DeployKeyEdgeRequest{
     /** The item at the end of the edge. */
     node?: DeployKeyRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeployKeyEdgeRequest
     }
@@ -17297,7 +17571,9 @@ export interface DeployedEventRequest{
     /** The ref associated with the 'deployed' event. */
     ref?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeployedEventRequest
     }
@@ -17350,7 +17626,9 @@ export interface DeploymentRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentRequest
     }
@@ -17368,7 +17646,9 @@ export interface DeploymentConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentConnectionRequest
     }
@@ -17382,7 +17662,9 @@ export interface DeploymentEdgeRequest{
     /** The item at the end of the edge. */
     node?: DeploymentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentEdgeRequest
     }
@@ -17401,7 +17683,9 @@ export interface DeploymentEnvironmentChangedEventRequest{
     /** PullRequest referenced by event. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentEnvironmentChangedEventRequest
     }
@@ -17438,7 +17722,9 @@ export interface DeploymentStatusRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentStatusRequest
     }
@@ -17456,7 +17742,9 @@ export interface DeploymentStatusConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentStatusConnectionRequest
     }
@@ -17470,7 +17758,9 @@ export interface DeploymentStatusEdgeRequest{
     /** The item at the end of the edge. */
     node?: DeploymentStatusRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DeploymentStatusEdgeRequest
     }
@@ -17491,7 +17781,9 @@ export interface DisconnectedEventRequest{
     /** Issue or pull request which was disconnected. */
     subject?: ReferencedSubjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DisconnectedEventRequest
     }
@@ -17515,7 +17807,9 @@ export interface DismissPullRequestReviewPayloadRequest{
     /** The dismissed pull request review. */
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: DismissPullRequestReviewPayloadRequest
     }
@@ -17626,7 +17920,9 @@ export interface EnterpriseRequest{
     /** The URL of the enterprise website. */
     websiteUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseRequest
     }
@@ -17644,7 +17940,9 @@ export interface EnterpriseAdministratorConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseAdministratorConnectionRequest
     }
@@ -17660,7 +17958,9 @@ export interface EnterpriseAdministratorEdgeRequest{
     /** The role of the administrator. */
     role?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseAdministratorEdgeRequest
     }
@@ -17683,7 +17983,9 @@ export interface EnterpriseAdministratorInvitationRequest{
     /** The invitee's pending role in the enterprise (owner or billing_manager). */
     role?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseAdministratorInvitationRequest
     }
@@ -17701,7 +18003,9 @@ export interface EnterpriseAdministratorInvitationConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseAdministratorInvitationConnectionRequest
     }
@@ -17715,7 +18019,9 @@ export interface EnterpriseAdministratorInvitationEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseAdministratorInvitationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseAdministratorInvitationEdgeRequest
     }
@@ -17747,7 +18053,9 @@ export interface EnterpriseAuditEntryDataRequest{
     on_RepositoryVisibilityChangeDisableAuditEntry?: RepositoryVisibilityChangeDisableAuditEntryRequest
     on_RepositoryVisibilityChangeEnableAuditEntry?: RepositoryVisibilityChangeEnableAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseAuditEntryDataRequest
     }
@@ -17761,8 +18069,8 @@ export interface EnterpriseBillingInfoRequest{
     /** The number of data packs used by all organizations owned by the enterprise. */
     assetPacks?: boolean | number
     /**
-     * @deprecated `availableSeats` will be replaced with `totalAvailableLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalAvailableLicenses instead. Removal on 2020-01-01 UTC.
      * The number of available seats across all owned organizations based on the unique number of billable users.
+     * @deprecated `availableSeats` will be replaced with `totalAvailableLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalAvailableLicenses instead. Removal on 2020-01-01 UTC.
      */
     availableSeats?: boolean | number
     /** The bandwidth quota in GB for all organizations owned by the enterprise. */
@@ -17772,8 +18080,8 @@ export interface EnterpriseBillingInfoRequest{
     /** The bandwidth usage as a percentage of the bandwidth quota. */
     bandwidthUsagePercentage?: boolean | number
     /**
-     * @deprecated `seats` will be replaced with `totalLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalLicenses instead. Removal on 2020-01-01 UTC.
      * The total seats across all organizations owned by the enterprise.
+     * @deprecated `seats` will be replaced with `totalLicenses` to provide more clarity on the value being returned Use EnterpriseBillingInfo.totalLicenses instead. Removal on 2020-01-01 UTC.
      */
     seats?: boolean | number
     /** The storage quota in GB for all organizations owned by the enterprise. */
@@ -17787,7 +18095,9 @@ export interface EnterpriseBillingInfoRequest{
     /** The total number of licenses allocated. */
     totalLicenses?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseBillingInfoRequest
     }
@@ -17822,7 +18132,9 @@ export interface EnterpriseIdentityProviderRequest{
     /** The URL endpoint for the identity provider's SAML SSO. */
     ssoUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseIdentityProviderRequest
     }
@@ -17858,7 +18170,9 @@ export interface EnterpriseMemberConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseMemberConnectionRequest
     }
@@ -17874,7 +18188,9 @@ export interface EnterpriseMemberEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseMemberRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseMemberEdgeRequest
     }
@@ -17900,7 +18216,9 @@ export interface EnterpriseOrganizationMembershipConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseOrganizationMembershipConnectionRequest
     }
@@ -17916,7 +18234,9 @@ export interface EnterpriseOrganizationMembershipEdgeRequest{
     /** The role of the user in the enterprise membership. */
     role?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseOrganizationMembershipEdgeRequest
     }
@@ -17934,7 +18254,9 @@ export interface EnterpriseOutsideCollaboratorConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseOutsideCollaboratorConnectionRequest
     }
@@ -17962,7 +18284,9 @@ export interface EnterpriseOutsideCollaboratorEdgeRequest{
     /** Ordering options for repositories. */
     orderBy?: (RepositoryOrder | null)},EnterpriseRepositoryInfoConnectionRequest] | EnterpriseRepositoryInfoConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseOutsideCollaboratorEdgeRequest
     }
@@ -18263,8 +18587,8 @@ export interface EnterpriseOwnerInfoRequest{
     /** The search string to look for. */
     query?: (Scalars['String'] | null)},RepositoryInvitationConnectionRequest] | RepositoryInvitationConnectionRequest
     /**
-     * @deprecated Repository invitations can now be associated with an email, not only an invitee. Use the `pendingCollaboratorInvitations` field instead. Removal on 2020-10-01 UTC.
      * A list of pending collaborators across the repositories in the enterprise.
+     * @deprecated Repository invitations can now be associated with an email, not only an invitee. Use the `pendingCollaboratorInvitations` field instead. Removal on 2020-10-01 UTC.
      */
     pendingCollaborators?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -18356,7 +18680,9 @@ export interface EnterpriseOwnerInfoRequest{
     /** The setting value to find organizations for. */
     value: Scalars['Boolean']},OrganizationConnectionRequest]
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseOwnerInfoRequest
     }
@@ -18374,7 +18700,9 @@ export interface EnterprisePendingCollaboratorConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterprisePendingCollaboratorConnectionRequest
     }
@@ -18402,7 +18730,9 @@ export interface EnterprisePendingCollaboratorEdgeRequest{
     /** Ordering options for repositories. */
     orderBy?: (RepositoryOrder | null)},EnterpriseRepositoryInfoConnectionRequest] | EnterpriseRepositoryInfoConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterprisePendingCollaboratorEdgeRequest
     }
@@ -18422,7 +18752,9 @@ export interface EnterprisePendingMemberInvitationConnectionRequest{
     /** Identifies the total count of unique users in the connection. */
     totalUniqueUserCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterprisePendingMemberInvitationConnectionRequest
     }
@@ -18438,7 +18770,9 @@ export interface EnterprisePendingMemberInvitationEdgeRequest{
     /** The item at the end of the edge. */
     node?: OrganizationInvitationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterprisePendingMemberInvitationEdgeRequest
     }
@@ -18455,7 +18789,9 @@ export interface EnterpriseRepositoryInfoRequest{
     /** The repository's name with owner. */
     nameWithOwner?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseRepositoryInfoRequest
     }
@@ -18473,7 +18809,9 @@ export interface EnterpriseRepositoryInfoConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseRepositoryInfoConnectionRequest
     }
@@ -18487,7 +18825,9 @@ export interface EnterpriseRepositoryInfoEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseRepositoryInfoRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseRepositoryInfoEdgeRequest
     }
@@ -18532,7 +18872,9 @@ export interface EnterpriseServerInstallationRequest{
     /** Ordering options for Enterprise Server user accounts uploads returned from the connection. */
     orderBy?: (EnterpriseServerUserAccountsUploadOrder | null)},EnterpriseServerUserAccountsUploadConnectionRequest] | EnterpriseServerUserAccountsUploadConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerInstallationRequest
     }
@@ -18550,7 +18892,9 @@ export interface EnterpriseServerInstallationConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerInstallationConnectionRequest
     }
@@ -18564,7 +18908,9 @@ export interface EnterpriseServerInstallationEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseServerInstallationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerInstallationEdgeRequest
     }
@@ -18611,7 +18957,9 @@ export interface EnterpriseServerUserAccountRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountRequest
     }
@@ -18629,7 +18977,9 @@ export interface EnterpriseServerUserAccountConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountConnectionRequest
     }
@@ -18643,7 +18993,9 @@ export interface EnterpriseServerUserAccountEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseServerUserAccountRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountEdgeRequest
     }
@@ -18664,7 +19016,9 @@ export interface EnterpriseServerUserAccountEmailRequest{
     /** The user account to which the email belongs. */
     userAccount?: EnterpriseServerUserAccountRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountEmailRequest
     }
@@ -18682,7 +19036,9 @@ export interface EnterpriseServerUserAccountEmailConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountEmailConnectionRequest
     }
@@ -18696,7 +19052,9 @@ export interface EnterpriseServerUserAccountEmailEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseServerUserAccountEmailRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountEmailEdgeRequest
     }
@@ -18735,7 +19093,9 @@ export interface EnterpriseServerUserAccountsUploadRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountsUploadRequest
     }
@@ -18753,7 +19113,9 @@ export interface EnterpriseServerUserAccountsUploadConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountsUploadConnectionRequest
     }
@@ -18767,7 +19129,9 @@ export interface EnterpriseServerUserAccountsUploadEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseServerUserAccountsUploadRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseServerUserAccountsUploadEdgeRequest
     }
@@ -18822,7 +19186,9 @@ export interface EnterpriseUserAccountRequest{
     /** The user within the enterprise. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseUserAccountRequest
     }
@@ -18840,7 +19206,9 @@ export interface EnterpriseUserAccountConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseUserAccountConnectionRequest
     }
@@ -18854,7 +19222,9 @@ export interface EnterpriseUserAccountEdgeRequest{
     /** The item at the end of the edge. */
     node?: EnterpriseUserAccountRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: EnterpriseUserAccountEdgeRequest
     }
@@ -18875,7 +19245,9 @@ export interface ExternalIdentityRequest{
     /** User linked to this external identity. Will be NULL if this identity has not been claimed by an organization member. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ExternalIdentityRequest
     }
@@ -18893,7 +19265,9 @@ export interface ExternalIdentityConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ExternalIdentityConnectionRequest
     }
@@ -18907,7 +19281,9 @@ export interface ExternalIdentityEdgeRequest{
     /** The item at the end of the edge. */
     node?: ExternalIdentityRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ExternalIdentityEdgeRequest
     }
@@ -18919,7 +19295,9 @@ export interface ExternalIdentitySamlAttributesRequest{
     /** The NameID of the SAML identity */
     nameId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ExternalIdentitySamlAttributesRequest
     }
@@ -18931,7 +19309,9 @@ export interface ExternalIdentityScimAttributesRequest{
     /** The userName of the SCIM identity */
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ExternalIdentityScimAttributesRequest
     }
@@ -18953,7 +19333,9 @@ export interface FollowUserPayloadRequest{
     /** The user that was followed. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: FollowUserPayloadRequest
     }
@@ -18971,7 +19353,9 @@ export interface FollowerConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: FollowerConnectionRequest
     }
@@ -18989,7 +19373,9 @@ export interface FollowingConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: FollowingConnectionRequest
     }
@@ -19003,7 +19389,9 @@ export interface FundingLinkRequest{
     /** The configured URL for this funding link. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: FundingLinkRequest
     }
@@ -19017,7 +19405,9 @@ export interface GenericHovercardContextRequest{
     /** An octicon to accompany this context */
     octicon?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GenericHovercardContextRequest
     }
@@ -19090,7 +19480,9 @@ export interface GistRequest{
     /** Returns a boolean indicating whether the viewing user has starred this starrable. */
     viewerHasStarred?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistRequest
     }
@@ -19153,7 +19545,9 @@ export interface GistCommentRequest{
     /** Did the viewer author this comment. */
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistCommentRequest
     }
@@ -19171,7 +19565,9 @@ export interface GistCommentConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistCommentConnectionRequest
     }
@@ -19185,7 +19581,9 @@ export interface GistCommentEdgeRequest{
     /** The item at the end of the edge. */
     node?: GistCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistCommentEdgeRequest
     }
@@ -19203,7 +19601,9 @@ export interface GistConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistConnectionRequest
     }
@@ -19217,7 +19617,9 @@ export interface GistEdgeRequest{
     /** The item at the end of the edge. */
     node?: GistRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistEdgeRequest
     }
@@ -19247,7 +19649,9 @@ export interface GistFileRequest{
     /** Optionally truncate the returned file to this length. */
     truncate?: (Scalars['Int'] | null)}] | boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GistFileRequest
     }
@@ -19277,7 +19681,9 @@ export interface GitActorRequest{
     /** The GitHub user corresponding to the email field. Null if no such user exists. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GitActorRequest
     }
@@ -19299,7 +19705,9 @@ export interface GitHubMetadataRequest{
     /** IP addresses for GitHub Pages' A records */
     pagesIpAddresses?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GitHubMetadataRequest
     }
@@ -19324,7 +19732,9 @@ export interface GitObjectRequest{
     on_Tag?: TagRequest
     on_Tree?: TreeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GitObjectRequest
     }
@@ -19354,7 +19764,9 @@ export interface GitSignatureRequest{
     on_SmimeSignature?: SmimeSignatureRequest
     on_UnknownSignature?: UnknownSignatureRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GitSignatureRequest
     }
@@ -19383,7 +19795,9 @@ export interface GpgSignatureRequest{
     /** True if the signature was made with GitHub's signing key. */
     wasSignedByGitHub?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GpgSignatureRequest
     }
@@ -19404,7 +19818,9 @@ export interface HeadRefDeletedEventRequest{
     /** PullRequest referenced by event. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: HeadRefDeletedEventRequest
     }
@@ -19427,7 +19843,9 @@ export interface HeadRefForcePushedEventRequest{
     /** Identifies the fully qualified ref name for the 'head_ref_force_pushed' event. */
     ref?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: HeadRefForcePushedEventRequest
     }
@@ -19444,7 +19862,9 @@ export interface HeadRefRestoredEventRequest{
     /** PullRequest referenced by event. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: HeadRefRestoredEventRequest
     }
@@ -19456,7 +19876,9 @@ export interface HovercardRequest{
     /** Each of the contexts for this hovercard */
     contexts?: HovercardContextRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: HovercardRequest
     }
@@ -19475,7 +19897,9 @@ export interface HovercardContextRequest{
     on_ReviewStatusHovercardContext?: ReviewStatusHovercardContextRequest
     on_ViewerHovercardContext?: ViewerHovercardContextRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: HovercardContextRequest
     }
@@ -19505,7 +19929,9 @@ export interface ImportProjectPayloadRequest{
     /** The new Project! */
     project?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ImportProjectPayloadRequest
     }
@@ -19533,7 +19959,9 @@ export interface InviteEnterpriseAdminPayloadRequest{
     /** The created enterprise administrator invitation. */
     invitation?: EnterpriseAdministratorInvitationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: InviteEnterpriseAdminPayloadRequest
     }
@@ -19556,7 +19984,9 @@ export interface IpAllowListEntryRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IpAllowListEntryRequest
     }
@@ -19574,7 +20004,9 @@ export interface IpAllowListEntryConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IpAllowListEntryConnectionRequest
     }
@@ -19588,7 +20020,9 @@ export interface IpAllowListEntryEdgeRequest{
     /** The item at the end of the edge. */
     node?: IpAllowListEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IpAllowListEntryEdgeRequest
     }
@@ -19742,8 +20176,8 @@ export interface IssueRequest{
     /** Identifies the state of the issue. */
     state?: boolean | number
     /**
-     * @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC.
      * A list of events, comments, commits, etc. associated with the issue.
+     * @deprecated `timeline` will be removed Use Issue.timelineItems instead. Removal on 2020-10-01 UTC.
      */
     timeline?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -19801,7 +20235,9 @@ export interface IssueRequest{
     /** Identifies if the viewer is watching, not watching, or ignoring the subscribable entity. */
     viewerSubscription?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueRequest
     }
@@ -19893,7 +20329,9 @@ export interface IssueCommentRequest{
     /** Did the viewer author this comment. */
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueCommentRequest
     }
@@ -19911,7 +20349,9 @@ export interface IssueCommentConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueCommentConnectionRequest
     }
@@ -19925,7 +20365,9 @@ export interface IssueCommentEdgeRequest{
     /** The item at the end of the edge. */
     node?: IssueCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueCommentEdgeRequest
     }
@@ -19943,7 +20385,9 @@ export interface IssueConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueConnectionRequest
     }
@@ -19967,7 +20411,9 @@ export interface IssueContributionsByRepositoryRequest{
     /** The repository in which the issues were opened. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueContributionsByRepositoryRequest
     }
@@ -19981,7 +20427,9 @@ export interface IssueEdgeRequest{
     /** The item at the end of the edge. */
     node?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueEdgeRequest
     }
@@ -20054,7 +20502,9 @@ export interface IssueTimelineConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueTimelineConnectionRequest
     }
@@ -20104,7 +20554,9 @@ export interface IssueTimelineItemEdgeRequest{
     /** The item at the end of the edge. */
     node?: IssueTimelineItemRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueTimelineItemEdgeRequest
     }
@@ -20173,7 +20625,9 @@ export interface IssueTimelineItemsConnectionRequest{
     /** Identifies the date and time when the timeline was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueTimelineItemsConnectionRequest
     }
@@ -20187,7 +20641,9 @@ export interface IssueTimelineItemsEdgeRequest{
     /** The item at the end of the edge. */
     node?: IssueTimelineItemsRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: IssueTimelineItemsEdgeRequest
     }
@@ -20211,7 +20667,9 @@ export interface JoinedGitHubContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: JoinedGitHubContributionRequest
     }
@@ -20278,7 +20736,9 @@ export interface LabelRequest{
     /** The HTTP URL for this label. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LabelRequest
     }
@@ -20296,7 +20756,9 @@ export interface LabelConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LabelConnectionRequest
     }
@@ -20310,7 +20772,9 @@ export interface LabelEdgeRequest{
     /** The item at the end of the edge. */
     node?: LabelRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LabelEdgeRequest
     }
@@ -20342,7 +20806,9 @@ export interface LabelableRequest{
     on_Issue?: IssueRequest
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LabelableRequest
     }
@@ -20361,7 +20827,9 @@ export interface LabeledEventRequest{
     /** Identifies the `Labelable` associated with the event. */
     labelable?: LabelableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LabeledEventRequest
     }
@@ -20376,7 +20844,9 @@ export interface LanguageRequest{
     /** The name of the current language. */
     name?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LanguageRequest
     }
@@ -20396,7 +20866,9 @@ export interface LanguageConnectionRequest{
     /** The total size in bytes of files written in that language. */
     totalSize?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LanguageConnectionRequest
     }
@@ -20410,7 +20882,9 @@ export interface LanguageEdgeRequest{
     /** The number of bytes of code written in the language. */
     size?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LanguageEdgeRequest
     }
@@ -20457,7 +20931,9 @@ export interface LicenseRequest{
     /** URL to the license on <https://choosealicense.com> */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LicenseRequest
     }
@@ -20473,7 +20949,9 @@ export interface LicenseRuleRequest{
     /** The human-readable rule label */
     label?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LicenseRuleRequest
     }
@@ -20499,7 +20977,9 @@ export interface LinkRepositoryToProjectPayloadRequest{
     /** The linked Repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LinkRepositoryToProjectPayloadRequest
     }
@@ -20525,7 +21005,9 @@ export interface LockLockablePayloadRequest{
     /** The item that was locked. */
     lockedRecord?: LockableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LockLockablePayloadRequest
     }
@@ -20541,7 +21023,9 @@ export interface LockableRequest{
     on_Issue?: IssueRequest
     on_PullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LockableRequest
     }
@@ -20560,7 +21044,9 @@ export interface LockedEventRequest{
     /** Object that was locked. */
     lockable?: LockableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LockedEventRequest
     }
@@ -20589,7 +21075,9 @@ export interface MannequinRequest{
     /** The URL to this resource. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MannequinRequest
     }
@@ -20611,7 +21099,9 @@ export interface MarkPullRequestReadyForReviewPayloadRequest{
     /** The pull request that is ready for review. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MarkPullRequestReadyForReviewPayloadRequest
     }
@@ -20626,7 +21116,9 @@ export interface MarkedAsDuplicateEventRequest{
     createdAt?: boolean | number
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MarkedAsDuplicateEventRequest
     }
@@ -20653,7 +21145,9 @@ export interface MarketplaceCategoryRequest{
     /** The HTTP URL for this Marketplace category. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MarketplaceCategoryRequest
     }
@@ -20795,7 +21289,9 @@ export interface MarketplaceListingRequest{
     /** Does the current viewer role allow them to administer this Marketplace listing. */
     viewerIsListingAdmin?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MarketplaceListingRequest
     }
@@ -20813,7 +21309,9 @@ export interface MarketplaceListingConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MarketplaceListingConnectionRequest
     }
@@ -20827,7 +21325,9 @@ export interface MarketplaceListingEdgeRequest{
     /** The item at the end of the edge. */
     node?: MarketplaceListingRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MarketplaceListingEdgeRequest
     }
@@ -20851,7 +21351,9 @@ export interface MemberStatusableRequest{
     on_Organization?: OrganizationRequest
     on_Team?: TeamRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MemberStatusableRequest
     }
@@ -20902,7 +21404,9 @@ export interface MembersCanDeleteReposClearAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MembersCanDeleteReposClearAuditEntryRequest
     }
@@ -20953,7 +21457,9 @@ export interface MembersCanDeleteReposDisableAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MembersCanDeleteReposDisableAuditEntryRequest
     }
@@ -21004,7 +21510,9 @@ export interface MembersCanDeleteReposEnableAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MembersCanDeleteReposEnableAuditEntryRequest
     }
@@ -21021,7 +21529,9 @@ export interface MentionedEventRequest{
     databaseId?: boolean | number
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MentionedEventRequest
     }
@@ -21049,7 +21559,9 @@ export interface MergeBranchPayloadRequest{
     /** The resulting merge Commit. */
     mergeCommit?: CommitRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MergeBranchPayloadRequest
     }
@@ -21081,7 +21593,9 @@ export interface MergePullRequestPayloadRequest{
     /** The pull request that was merged. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MergePullRequestPayloadRequest
     }
@@ -21108,7 +21622,9 @@ export interface MergedEventRequest{
     /** The HTTP URL for this merged event. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MergedEventRequest
     }
@@ -21185,7 +21701,9 @@ export interface MilestoneRequest{
     /** The HTTP URL for this milestone */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MilestoneRequest
     }
@@ -21203,7 +21721,9 @@ export interface MilestoneConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MilestoneConnectionRequest
     }
@@ -21217,7 +21737,9 @@ export interface MilestoneEdgeRequest{
     /** The item at the end of the edge. */
     node?: MilestoneRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MilestoneEdgeRequest
     }
@@ -21264,7 +21786,9 @@ export interface MilestonedEventRequest{
     /** Object referenced by event. */
     subject?: MilestoneItemRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MilestonedEventRequest
     }
@@ -21284,7 +21808,9 @@ export interface MinimizableRequest{
     on_IssueComment?: IssueCommentRequest
     on_PullRequestReviewComment?: PullRequestReviewCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MinimizableRequest
     }
@@ -21308,7 +21834,9 @@ export interface MinimizeCommentPayloadRequest{
     /** The comment that was minimized. */
     minimizedComment?: MinimizableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MinimizeCommentPayloadRequest
     }
@@ -21334,7 +21862,9 @@ export interface MoveProjectCardPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MoveProjectCardPayloadRequest
     }
@@ -21358,7 +21888,9 @@ export interface MoveProjectColumnPayloadRequest{
     /** The new edge of the moved column. */
     columnEdge?: ProjectColumnEdgeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MoveProjectColumnPayloadRequest
     }
@@ -21383,7 +21915,9 @@ export interface MovedColumnsInProjectEventRequest{
     /** Column name the issue or pull request was moved to. */
     projectColumnName?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MovedColumnsInProjectEventRequest
     }
@@ -21672,7 +22206,9 @@ export interface MutationRequest{
     /** Replaces the repository's topics with the given topics. */
     updateTopics?: [{input: UpdateTopicsInput},UpdateTopicsPayloadRequest]
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: MutationRequest
     }
@@ -21874,7 +22410,9 @@ export interface NodeRequest{
     on_UserContentEdit?: UserContentEditRequest
     on_UserStatus?: UserStatusRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: NodeRequest
     }
@@ -21894,7 +22432,9 @@ export interface OauthApplicationAuditEntryDataRequest{
     on_OrgOauthAppAccessDeniedAuditEntry?: OrgOauthAppAccessDeniedAuditEntryRequest
     on_OrgOauthAppAccessRequestedAuditEntry?: OrgOauthAppAccessRequestedAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OauthApplicationAuditEntryDataRequest
     }
@@ -21953,7 +22493,9 @@ export interface OauthApplicationCreateAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OauthApplicationCreateAuditEntryRequest
     }
@@ -22000,7 +22542,9 @@ export interface OrgAddBillingManagerAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgAddBillingManagerAuditEntryRequest
     }
@@ -22047,7 +22591,9 @@ export interface OrgAddMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgAddMemberAuditEntryRequest
     }
@@ -22100,7 +22646,9 @@ export interface OrgBlockUserAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgBlockUserAuditEntryRequest
     }
@@ -22145,7 +22693,9 @@ export interface OrgConfigDisableCollaboratorsOnlyAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgConfigDisableCollaboratorsOnlyAuditEntryRequest
     }
@@ -22190,7 +22740,9 @@ export interface OrgConfigEnableCollaboratorsOnlyAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgConfigEnableCollaboratorsOnlyAuditEntryRequest
     }
@@ -22237,7 +22789,9 @@ export interface OrgCreateAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgCreateAuditEntryRequest
     }
@@ -22282,7 +22836,9 @@ export interface OrgDisableOauthAppRestrictionsAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgDisableOauthAppRestrictionsAuditEntryRequest
     }
@@ -22335,7 +22891,9 @@ export interface OrgDisableSamlAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgDisableSamlAuditEntryRequest
     }
@@ -22380,7 +22938,9 @@ export interface OrgDisableTwoFactorRequirementAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgDisableTwoFactorRequirementAuditEntryRequest
     }
@@ -22425,7 +22985,9 @@ export interface OrgEnableOauthAppRestrictionsAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgEnableOauthAppRestrictionsAuditEntryRequest
     }
@@ -22478,7 +23040,9 @@ export interface OrgEnableSamlAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgEnableSamlAuditEntryRequest
     }
@@ -22523,7 +23087,9 @@ export interface OrgEnableTwoFactorRequirementAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgEnableTwoFactorRequirementAuditEntryRequest
     }
@@ -22572,7 +23138,9 @@ export interface OrgInviteMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgInviteMemberAuditEntryRequest
     }
@@ -22623,7 +23191,9 @@ export interface OrgInviteToBusinessAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgInviteToBusinessAuditEntryRequest
     }
@@ -22674,7 +23244,9 @@ export interface OrgOauthAppAccessApprovedAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgOauthAppAccessApprovedAuditEntryRequest
     }
@@ -22725,7 +23297,9 @@ export interface OrgOauthAppAccessDeniedAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgOauthAppAccessDeniedAuditEntryRequest
     }
@@ -22776,7 +23350,9 @@ export interface OrgOauthAppAccessRequestedAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgOauthAppAccessRequestedAuditEntryRequest
     }
@@ -22823,7 +23399,9 @@ export interface OrgRemoveBillingManagerAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRemoveBillingManagerAuditEntryRequest
     }
@@ -22872,7 +23450,9 @@ export interface OrgRemoveMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRemoveMemberAuditEntryRequest
     }
@@ -22921,7 +23501,9 @@ export interface OrgRemoveOutsideCollaboratorAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRemoveOutsideCollaboratorAuditEntryRequest
     }
@@ -22980,7 +23562,9 @@ export interface OrgRestoreMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRestoreMemberAuditEntryRequest
     }
@@ -23010,7 +23594,9 @@ export interface OrgRestoreMemberMembershipOrganizationAuditEntryDataRequest{
     /** The HTTP URL for the organization */
     organizationUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRestoreMemberMembershipOrganizationAuditEntryDataRequest
     }
@@ -23028,7 +23614,9 @@ export interface OrgRestoreMemberMembershipRepositoryAuditEntryDataRequest{
     /** The HTTP URL for the repository */
     repositoryUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRestoreMemberMembershipRepositoryAuditEntryDataRequest
     }
@@ -23046,7 +23634,9 @@ export interface OrgRestoreMemberMembershipTeamAuditEntryDataRequest{
     /** The HTTP URL for this team */
     teamUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgRestoreMemberMembershipTeamAuditEntryDataRequest
     }
@@ -23099,7 +23689,9 @@ export interface OrgUnblockUserAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgUnblockUserAuditEntryRequest
     }
@@ -23148,7 +23740,9 @@ export interface OrgUpdateDefaultRepositoryPermissionAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgUpdateDefaultRepositoryPermissionAuditEntryRequest
     }
@@ -23197,7 +23791,9 @@ export interface OrgUpdateMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgUpdateMemberAuditEntryRequest
     }
@@ -23246,7 +23842,9 @@ export interface OrgUpdateMemberRepositoryCreationPermissionAuditEntryRequest{
     /** The permission for visibility level of repositories for this organization. */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgUpdateMemberRepositoryCreationPermissionAuditEntryRequest
     }
@@ -23293,7 +23891,9 @@ export interface OrgUpdateMemberRepositoryInvitationPermissionAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrgUpdateMemberRepositoryInvitationPermissionAuditEntryRequest
     }
@@ -23467,8 +24067,8 @@ export interface OrganizationRequest{
     /** The HTTP URL listing organization's projects */
     projectsUrl?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -23492,8 +24092,8 @@ export interface OrganizationRequest{
     /** Find registry packages in a repository. */
     repositoryId?: (Scalars['ID'] | null)},RegistryPackageConnectionRequest] | RegistryPackageConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -23638,7 +24238,9 @@ export interface OrganizationRequest{
     /** The organization's public profile URL. */
     websiteUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationRequest
     }
@@ -23728,7 +24330,9 @@ export interface OrganizationAuditEntryConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationAuditEntryConnectionRequest
     }
@@ -23805,7 +24409,9 @@ export interface OrganizationAuditEntryDataRequest{
     on_TeamRemoveMemberAuditEntry?: TeamRemoveMemberAuditEntryRequest
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationAuditEntryDataRequest
     }
@@ -23819,7 +24425,9 @@ export interface OrganizationAuditEntryEdgeRequest{
     /** The item at the end of the edge. */
     node?: OrganizationAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationAuditEntryEdgeRequest
     }
@@ -23837,7 +24445,9 @@ export interface OrganizationConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationConnectionRequest
     }
@@ -23851,7 +24461,9 @@ export interface OrganizationEdgeRequest{
     /** The item at the end of the edge. */
     node?: OrganizationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationEdgeRequest
     }
@@ -23884,7 +24496,9 @@ export interface OrganizationIdentityProviderRequest{
     /** The URL endpoint for the Identity Provider's SAML SSO. */
     ssoUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationIdentityProviderRequest
     }
@@ -23909,7 +24523,9 @@ export interface OrganizationInvitationRequest{
     /** The user's pending role in the organization (e.g. member, owner). */
     role?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationInvitationRequest
     }
@@ -23927,7 +24543,9 @@ export interface OrganizationInvitationConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationInvitationConnectionRequest
     }
@@ -23941,7 +24559,9 @@ export interface OrganizationInvitationEdgeRequest{
     /** The item at the end of the edge. */
     node?: OrganizationInvitationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationInvitationEdgeRequest
     }
@@ -23959,7 +24579,9 @@ export interface OrganizationMemberConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationMemberConnectionRequest
     }
@@ -23977,7 +24599,9 @@ export interface OrganizationMemberEdgeRequest{
     /** The role this user has in the organization. */
     role?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationMemberEdgeRequest
     }
@@ -24015,7 +24639,9 @@ export interface OrganizationTeamsHovercardContextRequest{
     /** The total number of teams the user is on in the organization */
     totalTeamCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationTeamsHovercardContextRequest
     }
@@ -24041,7 +24667,9 @@ export interface OrganizationsHovercardContextRequest{
     /** The total number of organizations this user is in */
     totalOrganizationCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: OrganizationsHovercardContextRequest
     }
@@ -24078,7 +24706,9 @@ export interface PackageRequest{
     /** Ordering of the returned packages. */
     orderBy?: (PackageVersionOrder | null)},PackageVersionConnectionRequest] | PackageVersionConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageRequest
     }
@@ -24096,7 +24726,9 @@ export interface PackageConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageConnectionRequest
     }
@@ -24110,7 +24742,9 @@ export interface PackageEdgeRequest{
     /** The item at the end of the edge. */
     node?: PackageRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageEdgeRequest
     }
@@ -24137,7 +24771,9 @@ export interface PackageFileRequest{
     /** URL to download the asset. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageFileRequest
     }
@@ -24155,7 +24791,9 @@ export interface PackageFileConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageFileConnectionRequest
     }
@@ -24169,7 +24807,9 @@ export interface PackageFileEdgeRequest{
     /** The item at the end of the edge. */
     node?: PackageFileRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageFileEdgeRequest
     }
@@ -24215,7 +24855,9 @@ export interface PackageOwnerRequest{
     on_Repository?: RepositoryRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageOwnerRequest
     }
@@ -24227,7 +24869,9 @@ export interface PackageStatisticsRequest{
     /** Number of times the package was downloaded since it was created. */
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageStatisticsRequest
     }
@@ -24242,7 +24886,9 @@ export interface PackageTagRequest{
     /** Version that the tag is associated with. */
     version?: PackageVersionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageTagRequest
     }
@@ -24281,7 +24927,9 @@ export interface PackageVersionRequest{
     /** The version string. */
     version?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageVersionRequest
     }
@@ -24299,7 +24947,9 @@ export interface PackageVersionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageVersionConnectionRequest
     }
@@ -24313,7 +24963,9 @@ export interface PackageVersionEdgeRequest{
     /** The item at the end of the edge. */
     node?: PackageVersionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageVersionEdgeRequest
     }
@@ -24333,7 +24985,9 @@ export interface PackageVersionStatisticsRequest{
     /** Number of times the package was downloaded since it was created. */
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PackageVersionStatisticsRequest
     }
@@ -24351,7 +25005,9 @@ export interface PageInfoRequest{
     /** When paginating backwards, the cursor to continue. */
     startCursor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PageInfoRequest
     }
@@ -24390,7 +25046,9 @@ export interface PermissionSourceRequest{
     /** The source of this permission. */
     source?: PermissionGranterRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PermissionSourceRequest
     }
@@ -24412,7 +25070,9 @@ export interface PinIssuePayloadRequest{
     /** The issue that was pinned */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinIssuePayloadRequest
     }
@@ -24447,7 +25107,9 @@ export interface PinnableItemConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinnableItemConnectionRequest
     }
@@ -24461,7 +25123,9 @@ export interface PinnableItemEdgeRequest{
     /** The item at the end of the edge. */
     node?: PinnableItemRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinnableItemEdgeRequest
     }
@@ -24478,7 +25142,9 @@ export interface PinnedEventRequest{
     /** Identifies the issue associated with the event. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinnedEventRequest
     }
@@ -24497,7 +25163,9 @@ export interface PinnedIssueRequest{
     /** The repository that this issue was pinned to. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinnedIssueRequest
     }
@@ -24515,7 +25183,9 @@ export interface PinnedIssueConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinnedIssueConnectionRequest
     }
@@ -24529,7 +25199,9 @@ export interface PinnedIssueEdgeRequest{
     /** The item at the end of the edge. */
     node?: PinnedIssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PinnedIssueEdgeRequest
     }
@@ -24588,7 +25260,9 @@ export interface PrivateRepositoryForkingDisableAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PrivateRepositoryForkingDisableAuditEntryRequest
     }
@@ -24647,7 +25321,9 @@ export interface PrivateRepositoryForkingEnableAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PrivateRepositoryForkingEnableAuditEntryRequest
     }
@@ -24676,7 +25352,9 @@ export interface ProfileItemShowcaseRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},PinnableItemConnectionRequest] | PinnableItemConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProfileItemShowcaseRequest
     }
@@ -24736,7 +25414,9 @@ export interface ProfileOwnerRequest{
     on_Organization?: OrganizationRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProfileOwnerRequest
     }
@@ -24799,7 +25479,9 @@ export interface ProjectRequest{
     /** Check if the current viewer can update this object. */
     viewerCanUpdate?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectRequest
     }
@@ -24839,7 +25521,9 @@ export interface ProjectCardRequest{
     /** The HTTP URL for this card */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectCardRequest
     }
@@ -24857,7 +25541,9 @@ export interface ProjectCardConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectCardConnectionRequest
     }
@@ -24871,7 +25557,9 @@ export interface ProjectCardEdgeRequest{
     /** The item at the end of the edge. */
     node?: ProjectCardRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectCardEdgeRequest
     }
@@ -24938,7 +25626,9 @@ export interface ProjectColumnRequest{
     /** The HTTP URL for this project column */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectColumnRequest
     }
@@ -24956,7 +25646,9 @@ export interface ProjectColumnConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectColumnConnectionRequest
     }
@@ -24970,7 +25662,9 @@ export interface ProjectColumnEdgeRequest{
     /** The item at the end of the edge. */
     node?: ProjectColumnRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectColumnEdgeRequest
     }
@@ -24998,7 +25692,9 @@ export interface ProjectConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectConnectionRequest
     }
@@ -25012,7 +25708,9 @@ export interface ProjectEdgeRequest{
     /** The item at the end of the edge. */
     node?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectEdgeRequest
     }
@@ -25060,7 +25758,9 @@ export interface ProjectOwnerRequest{
     on_Repository?: RepositoryRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ProjectOwnerRequest
     }
@@ -25090,7 +25790,9 @@ export interface PublicKeyRequest{
      */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PublicKeyRequest
     }
@@ -25108,7 +25810,9 @@ export interface PublicKeyConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PublicKeyConnectionRequest
     }
@@ -25122,7 +25826,9 @@ export interface PublicKeyEdgeRequest{
     /** The item at the end of the edge. */
     node?: PublicKeyRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PublicKeyEdgeRequest
     }
@@ -25368,8 +26074,8 @@ export interface PullRequestRequest{
     /** A list of reviewer suggestions based on commit history and past review comments. */
     suggestedReviewers?: SuggestedReviewerRequest
     /**
-     * @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC.
      * A list of events, comments, commits, etc. associated with the pull request.
+     * @deprecated `timeline` will be removed Use PullRequest.timelineItems instead. Removal on 2020-10-01 UTC.
      */
     timeline?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -25429,7 +26135,9 @@ export interface PullRequestRequest{
     /** Identifies if the viewer is watching, not watching, or ignoring the subscribable entity. */
     viewerSubscription?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestRequest
     }
@@ -25445,7 +26153,9 @@ export interface PullRequestChangedFileRequest{
     /** The path of the file. */
     path?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestChangedFileRequest
     }
@@ -25463,7 +26173,9 @@ export interface PullRequestChangedFileConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestChangedFileConnectionRequest
     }
@@ -25477,7 +26189,9 @@ export interface PullRequestChangedFileEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestChangedFileRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestChangedFileEdgeRequest
     }
@@ -25496,7 +26210,9 @@ export interface PullRequestCommitRequest{
     /** The HTTP URL for this pull request commit */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestCommitRequest
     }
@@ -25527,7 +26243,9 @@ export interface PullRequestCommitCommentThreadRequest{
     /** The repository associated with this node. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestCommitCommentThreadRequest
     }
@@ -25545,7 +26263,9 @@ export interface PullRequestCommitConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestCommitConnectionRequest
     }
@@ -25559,7 +26279,9 @@ export interface PullRequestCommitEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestCommitRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestCommitEdgeRequest
     }
@@ -25577,7 +26299,9 @@ export interface PullRequestConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestConnectionRequest
     }
@@ -25601,7 +26325,9 @@ export interface PullRequestContributionsByRepositoryRequest{
     /** The repository in which the pull requests were opened. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestContributionsByRepositoryRequest
     }
@@ -25615,7 +26341,9 @@ export interface PullRequestEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestEdgeRequest
     }
@@ -25730,7 +26458,9 @@ export interface PullRequestReviewRequest{
     /** Did the viewer author this comment. */
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewRequest
     }
@@ -25839,7 +26569,9 @@ export interface PullRequestReviewCommentRequest{
     /** Did the viewer author this comment. */
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewCommentRequest
     }
@@ -25857,7 +26589,9 @@ export interface PullRequestReviewCommentConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewCommentConnectionRequest
     }
@@ -25871,7 +26605,9 @@ export interface PullRequestReviewCommentEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestReviewCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewCommentEdgeRequest
     }
@@ -25889,7 +26625,9 @@ export interface PullRequestReviewConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewConnectionRequest
     }
@@ -25913,7 +26651,9 @@ export interface PullRequestReviewContributionsByRepositoryRequest{
     /** The repository in which the pull request reviews were made. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewContributionsByRepositoryRequest
     }
@@ -25927,7 +26667,9 @@ export interface PullRequestReviewEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestReviewRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewEdgeRequest
     }
@@ -25974,7 +26716,9 @@ export interface PullRequestReviewThreadRequest{
     /** Whether or not the viewer can unresolve this thread */
     viewerCanUnresolve?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewThreadRequest
     }
@@ -25992,7 +26736,9 @@ export interface PullRequestReviewThreadConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewThreadConnectionRequest
     }
@@ -26006,7 +26752,9 @@ export interface PullRequestReviewThreadEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestReviewThreadRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestReviewThreadEdgeRequest
     }
@@ -26022,7 +26770,9 @@ export interface PullRequestRevisionMarkerRequest{
     /** The pull request to which the marker belongs. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestRevisionMarkerRequest
     }
@@ -26040,7 +26790,9 @@ export interface PullRequestTimelineConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestTimelineConnectionRequest
     }
@@ -26103,7 +26855,9 @@ export interface PullRequestTimelineItemEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestTimelineItemRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestTimelineItemEdgeRequest
     }
@@ -26192,7 +26946,9 @@ export interface PullRequestTimelineItemsConnectionRequest{
     /** Identifies the date and time when the timeline was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestTimelineItemsConnectionRequest
     }
@@ -26206,7 +26962,9 @@ export interface PullRequestTimelineItemsEdgeRequest{
     /** The item at the end of the edge. */
     node?: PullRequestTimelineItemsRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PullRequestTimelineItemsEdgeRequest
     }
@@ -26227,7 +26985,9 @@ export interface PushRequest{
     /** The repository that was pushed to */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PushRequest
     }
@@ -26242,7 +27002,9 @@ export interface PushAllowanceRequest{
     branchProtectionRule?: BranchProtectionRuleRequest
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PushAllowanceRequest
     }
@@ -26281,7 +27043,9 @@ export interface PushAllowanceConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PushAllowanceConnectionRequest
     }
@@ -26295,7 +27059,9 @@ export interface PushAllowanceEdgeRequest{
     /** The item at the end of the edge. */
     node?: PushAllowanceRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PushAllowanceEdgeRequest
     }
@@ -26475,8 +27241,8 @@ export interface QueryRequest{
     /** A list of severities to filter vulnerabilities by. */
     severities?: (SecurityAdvisorySeverity[] | null)},SecurityVulnerabilityConnectionRequest] | SecurityVulnerabilityConnectionRequest
     /**
-     * @deprecated `Query.sponsorsListing` will be removed. Use `Sponsorable.sponsorsListing` instead. Removal on 2020-04-01 UTC.
      * Look up a single Sponsors Listing
+     * @deprecated `Query.sponsorsListing` will be removed. Use `Sponsorable.sponsorsListing` instead. Removal on 2020-04-01 UTC.
      */
     sponsorsListing?: [{
     /** Select the Sponsors listing which matches this slug */
@@ -26492,7 +27258,9 @@ export interface QueryRequest{
     /** The currently authenticated user. */
     viewer?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: QueryRequest
     }
@@ -26512,7 +27280,9 @@ export interface RateLimitRequest{
     /** The time at which the current rate limit window resets in UTC epoch seconds. */
     resetAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RateLimitRequest
     }
@@ -26551,7 +27321,9 @@ export interface ReactableRequest{
     on_TeamDiscussion?: TeamDiscussionRequest
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactableRequest
     }
@@ -26569,7 +27341,9 @@ export interface ReactingUserConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactingUserConnectionRequest
     }
@@ -26584,7 +27358,9 @@ export interface ReactingUserEdgeRequest{
     /** The moment when the user made the reaction. */
     reactedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactingUserEdgeRequest
     }
@@ -26605,7 +27381,9 @@ export interface ReactionRequest{
     /** Identifies the user who created this reaction. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactionRequest
     }
@@ -26625,7 +27403,9 @@ export interface ReactionConnectionRequest{
     /** Whether or not the authenticated user has left a reaction on the subject. */
     viewerHasReacted?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactionConnectionRequest
     }
@@ -26639,7 +27419,9 @@ export interface ReactionEdgeRequest{
     /** The item at the end of the edge. */
     node?: ReactionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactionEdgeRequest
     }
@@ -26667,7 +27449,9 @@ export interface ReactionGroupRequest{
     /** Whether or not the authenticated user has left a reaction on the subject. */
     viewerHasReacted?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReactionGroupRequest
     }
@@ -26696,7 +27480,9 @@ export interface ReadyForReviewEventRequest{
     /** The HTTP URL for this ready for review event. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReadyForReviewEventRequest
     }
@@ -26741,7 +27527,9 @@ export interface RefRequest{
      */
     target?: GitObjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RefRequest
     }
@@ -26759,7 +27547,9 @@ export interface RefConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RefConnectionRequest
     }
@@ -26773,7 +27563,9 @@ export interface RefEdgeRequest{
     /** The item at the end of the edge. */
     node?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RefEdgeRequest
     }
@@ -26818,7 +27610,9 @@ export interface ReferencedEventRequest{
     /** Object referenced by event. */
     subject?: ReferencedSubjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReferencedEventRequest
     }
@@ -26860,7 +27654,9 @@ export interface RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadRequest
     /** The identity provider for the enterprise. */
     identityProvider?: EnterpriseIdentityProviderRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadRequest
     }
@@ -26870,48 +27666,48 @@ export interface RegenerateEnterpriseIdentityProviderRecoveryCodesPayloadRequest
 /** A registry package contains the content for an uploaded package. */
 export interface RegistryPackageRequest{
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * The package type color
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     color?: boolean | number
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find the latest version for the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     latestVersion?: RegistryPackageVersionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Identifies the title of the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     name?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Identifies the title of the package, with the owner prefixed.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     nameWithOwner?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * Find the package file identified by the guid.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     packageFileByGuid?: [{
     /** The unique identifier of the package_file */
     guid: Scalars['String']},RegistryPackageFileRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * Find the package file identified by the sha256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     packageFileBySha256?: [{
     /** The SHA256 of the package_file */
     sha256: Scalars['String']},RegistryPackageFileRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Identifies the type of the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     packageType?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * List the prerelease versions for this package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     preReleaseVersions?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -26923,23 +27719,23 @@ export interface RegistryPackageRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},RegistryPackageVersionConnectionRequest] | RegistryPackageVersionConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * The type of the package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackageType?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * repository that the release is associated with
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     repository?: RepositoryRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Statistics about package activity.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     statistics?: RegistryPackageStatisticsRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * list of tags for this package
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     tags?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -26951,8 +27747,8 @@ export interface RegistryPackageRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},RegistryPackageTagConnectionRequest] | RegistryPackageTagConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      * List the topics for this package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object. Removal on 2020-04-01 UTC.
      */
     topics?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -26964,15 +27760,15 @@ export interface RegistryPackageRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},TopicConnectionRequest] | TopicConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find package version by version string.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     version?: [{
     /** The package version. */
     version: Scalars['String']},RegistryPackageVersionRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find package version by version string.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versionByPlatform?: [{
     /** Find a registry package for a specific platform. */
@@ -26980,15 +27776,15 @@ export interface RegistryPackageRequest{
     /** The package version. */
     version: Scalars['String']},RegistryPackageVersionRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * Find package version by manifest SHA256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versionBySha256?: [{
     /** The package SHA256 digest. */
     sha256: Scalars['String']},RegistryPackageVersionRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * list of versions for this package
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versions?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -27000,8 +27796,8 @@ export interface RegistryPackageRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},RegistryPackageVersionConnectionRequest] | RegistryPackageVersionConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      * List package versions with a specific metadatum.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `Package` object instead. Removal on 2020-04-01 UTC.
      */
     versionsByMetadatum?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -27015,7 +27811,9 @@ export interface RegistryPackageRequest{
     /** Filter on a specific metadatum. */
     metadatum: RegistryPackageMetadatum},RegistryPackageVersionConnectionRequest]
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageRequest
     }
@@ -27033,7 +27831,9 @@ export interface RegistryPackageConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageConnectionRequest
     }
@@ -27043,23 +27843,25 @@ export interface RegistryPackageConnectionRequest{
 /** A package dependency contains the information needed to satisfy a dependency. */
 export interface RegistryPackageDependencyRequest{
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      * Identifies the type of dependency.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      */
     dependencyType?: boolean | number
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      * Identifies the name of the dependency.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      */
     name?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      * Identifies the version of the dependency.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageDependency` object instead. Removal on 2020-04-01 UTC.
      */
     version?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageDependencyRequest
     }
@@ -27077,7 +27879,9 @@ export interface RegistryPackageDependencyConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageDependencyConnectionRequest
     }
@@ -27091,7 +27895,9 @@ export interface RegistryPackageDependencyEdgeRequest{
     /** The item at the end of the edge. */
     node?: RegistryPackageDependencyRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageDependencyEdgeRequest
     }
@@ -27105,7 +27911,9 @@ export interface RegistryPackageEdgeRequest{
     /** The item at the end of the edge. */
     node?: RegistryPackageRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageEdgeRequest
     }
@@ -27115,55 +27923,57 @@ export interface RegistryPackageEdgeRequest{
 /** A file in a specific registry package version. */
 export interface RegistryPackageFileRequest{
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * A unique identifier for this file.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     guid?: boolean | number
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the md5.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     md5?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * URL to download the asset metadata.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     metadataUrl?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Name of the file
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     name?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * The package version this file belongs to.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     packageVersion?: RegistryPackageVersionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the sha1.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     sha1?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the sha256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     sha256?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * Identifies the size.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     size?: boolean | number
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      * URL to download the asset.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageFile` object instead. Removal on 2020-04-01 UTC.
      */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageFileRequest
     }
@@ -27181,7 +27991,9 @@ export interface RegistryPackageFileConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageFileConnectionRequest
     }
@@ -27195,7 +28007,9 @@ export interface RegistryPackageFileEdgeRequest{
     /** The item at the end of the edge. */
     node?: RegistryPackageFileRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageFileEdgeRequest
     }
@@ -27216,8 +28030,8 @@ value: Scalars['String']}
 export interface RegistryPackageOwnerRequest{
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -27244,7 +28058,9 @@ export interface RegistryPackageOwnerRequest{
     on_Repository?: RepositoryRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageOwnerRequest
     }
@@ -27255,8 +28071,8 @@ export interface RegistryPackageOwnerRequest{
 export interface RegistryPackageSearchRequest{
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -27275,7 +28091,9 @@ export interface RegistryPackageSearchRequest{
     on_Repository?: RepositoryRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageSearchRequest
     }
@@ -27285,32 +28103,34 @@ export interface RegistryPackageSearchRequest{
 /** Represents a object that contains package activity statistics such as downloads. */
 export interface RegistryPackageStatisticsRequest{
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this month.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisMonth?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this week.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisWeek?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this year.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisYear?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded today.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsToday?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded since it was created.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageStatisticsRequest
     }
@@ -27321,17 +28141,19 @@ export interface RegistryPackageStatisticsRequest{
 export interface RegistryPackageTagRequest{
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      * Identifies the tag name of the version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      */
     name?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      * version that the tag is associated with
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageTag` object instead. Removal on 2020-04-01 UTC.
      */
     version?: RegistryPackageVersionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageTagRequest
     }
@@ -27349,7 +28171,9 @@ export interface RegistryPackageTagConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageTagConnectionRequest
     }
@@ -27363,7 +28187,9 @@ export interface RegistryPackageTagEdgeRequest{
     /** The item at the end of the edge. */
     node?: RegistryPackageTagRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageTagEdgeRequest
     }
@@ -27373,13 +28199,13 @@ export interface RegistryPackageTagEdgeRequest{
 /** A package version contains the information about a specific package version. */
 export interface RegistryPackageVersionRequest{
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Whether or not this version has been deleted.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     deleted?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * list of dependencies for this package
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     dependencies?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -27393,15 +28219,15 @@ export interface RegistryPackageVersionRequest{
     /** Find dependencies by type. */
     type?: (RegistryPackageDependencyType | null)},RegistryPackageDependencyConnectionRequest] | RegistryPackageDependencyConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * A file associated with this registry package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     fileByName?: [{
     /** A specific file to find. */
     filename: Scalars['String']},RegistryPackageFileRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * List of files associated with this registry package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     files?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -27414,82 +28240,84 @@ export interface RegistryPackageVersionRequest{
     last?: (Scalars['Int'] | null)},RegistryPackageFileConnectionRequest] | RegistryPackageFileConnectionRequest
     id?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * A single line of text to install this package version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     installationCommand?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the package manifest for this package version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     manifest?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the platform this version was built for.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     platform?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Indicates whether this version is a pre-release.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     preRelease?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * The README of this package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     readme?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * The HTML README of this package version
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     readmeHtml?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Registry package associated with this version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackage?: RegistryPackageRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Release associated with this package.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     release?: ReleaseRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the sha256.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     sha256?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the size.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     size?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Statistics about package activity.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     statistics?: RegistryPackageVersionStatisticsRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the package version summary.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     summary?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Time at which the most recent file upload for this package version finished
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     updatedAt?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Identifies the version number.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     version?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      * Can the current viewer edit this Package version.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersion` object instead. Removal on 2020-04-01 UTC.
      */
     viewerCanEdit?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageVersionRequest
     }
@@ -27507,7 +28335,9 @@ export interface RegistryPackageVersionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageVersionConnectionRequest
     }
@@ -27521,7 +28351,9 @@ export interface RegistryPackageVersionEdgeRequest{
     /** The item at the end of the edge. */
     node?: RegistryPackageVersionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageVersionEdgeRequest
     }
@@ -27531,32 +28363,34 @@ export interface RegistryPackageVersionEdgeRequest{
 /** Represents a object that contains package version activity statistics such as downloads. */
 export interface RegistryPackageVersionStatisticsRequest{
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this month.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisMonth?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this week.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisWeek?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded this year.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsThisYear?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded today.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsToday?: boolean | number
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      * Number of times the package was downloaded since it was created.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageVersionStatistics` object instead. Removal on 2020-04-01 UTC.
      */
     downloadsTotalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RegistryPackageVersionStatisticsRequest
     }
@@ -27609,7 +28443,9 @@ export interface ReleaseRequest{
     /** The HTTP URL for this issue */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReleaseRequest
     }
@@ -27640,7 +28476,9 @@ export interface ReleaseAssetRequest{
     /** Identifies the URL of the release asset. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReleaseAssetRequest
     }
@@ -27658,7 +28496,9 @@ export interface ReleaseAssetConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReleaseAssetConnectionRequest
     }
@@ -27672,7 +28512,9 @@ export interface ReleaseAssetEdgeRequest{
     /** The item at the end of the edge. */
     node?: ReleaseAssetRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReleaseAssetEdgeRequest
     }
@@ -27690,7 +28532,9 @@ export interface ReleaseConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReleaseConnectionRequest
     }
@@ -27704,7 +28548,9 @@ export interface ReleaseEdgeRequest{
     /** The item at the end of the edge. */
     node?: ReleaseRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReleaseEdgeRequest
     }
@@ -27736,7 +28582,9 @@ export interface RemoveAssigneesFromAssignablePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveAssigneesFromAssignablePayloadRequest
     }
@@ -27766,7 +28614,9 @@ export interface RemoveEnterpriseAdminPayloadRequest{
     /** The viewer performing the mutation. */
     viewer?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveEnterpriseAdminPayloadRequest
     }
@@ -27788,7 +28638,9 @@ export interface RemoveEnterpriseIdentityProviderPayloadRequest{
     /** The identity provider that was removed from the enterprise. */
     identityProvider?: EnterpriseIdentityProviderRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveEnterpriseIdentityProviderPayloadRequest
     }
@@ -27816,7 +28668,9 @@ export interface RemoveEnterpriseOrganizationPayloadRequest{
     /** The viewer performing the mutation. */
     viewer?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveEnterpriseOrganizationPayloadRequest
     }
@@ -27840,7 +28694,9 @@ export interface RemoveLabelsFromLabelablePayloadRequest{
     /** The Labelable the labels were removed from. */
     labelable?: LabelableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveLabelsFromLabelablePayloadRequest
     }
@@ -27864,7 +28720,9 @@ export interface RemoveOutsideCollaboratorPayloadRequest{
     /** The user that was removed as an outside collaborator. */
     removedUser?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveOutsideCollaboratorPayloadRequest
     }
@@ -27890,7 +28748,9 @@ export interface RemoveReactionPayloadRequest{
     /** The reactable subject. */
     subject?: ReactableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveReactionPayloadRequest
     }
@@ -27912,7 +28772,9 @@ export interface RemoveStarPayloadRequest{
     /** The starrable. */
     starrable?: StarrableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemoveStarPayloadRequest
     }
@@ -27933,7 +28795,9 @@ export interface RemovedFromProjectEventRequest{
     /** Column name referenced by this project event. */
     projectColumnName?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RemovedFromProjectEventRequest
     }
@@ -27954,7 +28818,9 @@ export interface RenamedTitleEventRequest{
     /** Subject that was renamed. */
     subject?: RenamedTitleSubjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RenamedTitleEventRequest
     }
@@ -27996,7 +28862,9 @@ export interface ReopenIssuePayloadRequest{
     /** The issue that was opened. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReopenIssuePayloadRequest
     }
@@ -28018,7 +28886,9 @@ export interface ReopenPullRequestPayloadRequest{
     /** The pull request that was reopened. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReopenPullRequestPayloadRequest
     }
@@ -28035,7 +28905,9 @@ export interface ReopenedEventRequest{
     createdAt?: boolean | number
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReopenedEventRequest
     }
@@ -28090,7 +28962,9 @@ export interface RepoAccessAuditEntryRequest{
     /** The visibility of the repository */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoAccessAuditEntryRequest
     }
@@ -28145,7 +29019,9 @@ export interface RepoAddMemberAuditEntryRequest{
     /** The visibility of the repository */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoAddMemberAuditEntryRequest
     }
@@ -28202,7 +29078,9 @@ export interface RepoAddTopicAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoAddTopicAuditEntryRequest
     }
@@ -28257,7 +29135,9 @@ export interface RepoArchivedAuditEntryRequest{
     /** The visibility of the repository */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoArchivedAuditEntryRequest
     }
@@ -28314,7 +29194,9 @@ export interface RepoChangeMergeSettingAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoChangeMergeSettingAuditEntryRequest
     }
@@ -28367,7 +29249,9 @@ export interface RepoConfigDisableAnonymousGitAccessAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigDisableAnonymousGitAccessAuditEntryRequest
     }
@@ -28420,7 +29304,9 @@ export interface RepoConfigDisableCollaboratorsOnlyAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigDisableCollaboratorsOnlyAuditEntryRequest
     }
@@ -28473,7 +29359,9 @@ export interface RepoConfigDisableContributorsOnlyAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigDisableContributorsOnlyAuditEntryRequest
     }
@@ -28526,7 +29414,9 @@ export interface RepoConfigDisableSockpuppetDisallowedAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigDisableSockpuppetDisallowedAuditEntryRequest
     }
@@ -28579,7 +29469,9 @@ export interface RepoConfigEnableAnonymousGitAccessAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigEnableAnonymousGitAccessAuditEntryRequest
     }
@@ -28632,7 +29524,9 @@ export interface RepoConfigEnableCollaboratorsOnlyAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigEnableCollaboratorsOnlyAuditEntryRequest
     }
@@ -28685,7 +29579,9 @@ export interface RepoConfigEnableContributorsOnlyAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigEnableContributorsOnlyAuditEntryRequest
     }
@@ -28738,7 +29634,9 @@ export interface RepoConfigEnableSockpuppetDisallowedAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigEnableSockpuppetDisallowedAuditEntryRequest
     }
@@ -28791,7 +29689,9 @@ export interface RepoConfigLockAnonymousGitAccessAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigLockAnonymousGitAccessAuditEntryRequest
     }
@@ -28844,7 +29744,9 @@ export interface RepoConfigUnlockAnonymousGitAccessAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoConfigUnlockAnonymousGitAccessAuditEntryRequest
     }
@@ -28903,7 +29805,9 @@ export interface RepoCreateAuditEntryRequest{
     /** The visibility of the repository */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoCreateAuditEntryRequest
     }
@@ -28958,7 +29862,9 @@ export interface RepoDestroyAuditEntryRequest{
     /** The visibility of the repository */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoDestroyAuditEntryRequest
     }
@@ -29013,7 +29919,9 @@ export interface RepoRemoveMemberAuditEntryRequest{
     /** The visibility of the repository */
     visibility?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoRemoveMemberAuditEntryRequest
     }
@@ -29070,7 +29978,9 @@ export interface RepoRemoveTopicAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepoRemoveTopicAuditEntryRequest
     }
@@ -29452,8 +30362,8 @@ export interface RepositoryRequest{
     /** A ref name prefix like `refs/heads/`, `refs/tags/`, etc. */
     refPrefix: Scalars['String']},RefConnectionRequest]
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -29477,8 +30387,8 @@ export interface RepositoryRequest{
     /** Find registry packages in a repository. */
     repositoryId?: (Scalars['ID'] | null)},RegistryPackageConnectionRequest] | RegistryPackageConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -29599,7 +30509,9 @@ export interface RepositoryRequest{
     /** Returns the last _n_ elements from the list. */
     last?: (Scalars['Int'] | null)},UserConnectionRequest] | UserConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryRequest
     }
@@ -29641,7 +30553,9 @@ export interface RepositoryAuditEntryDataRequest{
     on_TeamAddRepositoryAuditEntry?: TeamAddRepositoryAuditEntryRequest
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryAuditEntryDataRequest
     }
@@ -29659,7 +30573,9 @@ export interface RepositoryCollaboratorConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryCollaboratorConnectionRequest
     }
@@ -29682,7 +30598,9 @@ export interface RepositoryCollaboratorEdgeRequest{
     /** A list of sources for the user's access to the repository. */
     permissionSources?: PermissionSourceRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryCollaboratorEdgeRequest
     }
@@ -29702,7 +30620,9 @@ export interface RepositoryConnectionRequest{
     /** The total size in kilobytes of all repositories in the connection. */
     totalDiskUsage?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryConnectionRequest
     }
@@ -29716,7 +30636,9 @@ export interface RepositoryEdgeRequest{
     /** The item at the end of the edge. */
     node?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryEdgeRequest
     }
@@ -29783,7 +30705,9 @@ export interface RepositoryInfoRequest{
     usesCustomOpenGraphImage?: boolean | number
     on_Repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryInfoRequest
     }
@@ -29810,7 +30734,9 @@ export interface RepositoryInvitationRequest{
     /** The Repository the user is invited to. */
     repository?: RepositoryInfoRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryInvitationRequest
     }
@@ -29828,7 +30754,9 @@ export interface RepositoryInvitationConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryInvitationConnectionRequest
     }
@@ -29842,7 +30770,9 @@ export interface RepositoryInvitationEdgeRequest{
     /** The item at the end of the edge. */
     node?: RepositoryInvitationRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryInvitationEdgeRequest
     }
@@ -29871,7 +30801,9 @@ export interface RepositoryNodeRequest{
     on_PullRequestReviewComment?: PullRequestReviewCommentRequest
     on_RepositoryVulnerabilityAlert?: RepositoryVulnerabilityAlertRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryNodeRequest
     }
@@ -29936,7 +30868,9 @@ export interface RepositoryOwnerRequest{
     on_Organization?: OrganizationRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryOwnerRequest
     }
@@ -29953,7 +30887,9 @@ export interface RepositoryTopicRequest{
     /** The HTTP URL for this repository-topic. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryTopicRequest
     }
@@ -29971,7 +30907,9 @@ export interface RepositoryTopicConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryTopicConnectionRequest
     }
@@ -29985,7 +30923,9 @@ export interface RepositoryTopicEdgeRequest{
     /** The item at the end of the edge. */
     node?: RepositoryTopicRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryTopicEdgeRequest
     }
@@ -30036,7 +30976,9 @@ export interface RepositoryVisibilityChangeDisableAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryVisibilityChangeDisableAuditEntryRequest
     }
@@ -30087,7 +31029,9 @@ export interface RepositoryVisibilityChangeEnableAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryVisibilityChangeEnableAuditEntryRequest
     }
@@ -30118,7 +31062,9 @@ export interface RepositoryVulnerabilityAlertRequest{
     /** The vulnerable requirements */
     vulnerableRequirements?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryVulnerabilityAlertRequest
     }
@@ -30136,7 +31082,9 @@ export interface RepositoryVulnerabilityAlertConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryVulnerabilityAlertConnectionRequest
     }
@@ -30150,7 +31098,9 @@ export interface RepositoryVulnerabilityAlertEdgeRequest{
     /** The item at the end of the edge. */
     node?: RepositoryVulnerabilityAlertRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryVulnerabilityAlertEdgeRequest
     }
@@ -30182,7 +31132,9 @@ export interface RequestReviewsPayloadRequest{
     /** The edge from the pull request to the requested reviewers. */
     requestedReviewersEdge?: UserEdgeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RequestReviewsPayloadRequest
     }
@@ -30227,7 +31179,9 @@ export interface RerequestCheckSuitePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RerequestCheckSuitePayloadRequest
     }
@@ -30249,7 +31203,9 @@ export interface ResolveReviewThreadPayloadRequest{
     /** The thread to resolve. */
     thread?: PullRequestReviewThreadRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ResolveReviewThreadPayloadRequest
     }
@@ -30273,7 +31229,9 @@ export interface RestrictedContributionRequest{
     /** The user who made this contribution. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RestrictedContributionRequest
     }
@@ -30288,7 +31246,9 @@ export interface ReviewDismissalAllowanceRequest{
     branchProtectionRule?: BranchProtectionRuleRequest
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewDismissalAllowanceRequest
     }
@@ -30326,7 +31286,9 @@ export interface ReviewDismissalAllowanceConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewDismissalAllowanceConnectionRequest
     }
@@ -30340,7 +31302,9 @@ export interface ReviewDismissalAllowanceEdgeRequest{
     /** The item at the end of the edge. */
     node?: ReviewDismissalAllowanceRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewDismissalAllowanceEdgeRequest
     }
@@ -30373,7 +31337,9 @@ export interface ReviewDismissedEventRequest{
     /** The HTTP URL for this review dismissed event. */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewDismissedEventRequest
     }
@@ -30390,7 +31356,9 @@ export interface ReviewRequestRequest{
     /** The reviewer that is requested. */
     requestedReviewer?: RequestedReviewerRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewRequestRequest
     }
@@ -30408,7 +31376,9 @@ export interface ReviewRequestConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewRequestConnectionRequest
     }
@@ -30422,7 +31392,9 @@ export interface ReviewRequestEdgeRequest{
     /** The item at the end of the edge. */
     node?: ReviewRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewRequestEdgeRequest
     }
@@ -30441,7 +31413,9 @@ export interface ReviewRequestRemovedEventRequest{
     /** Identifies the reviewer whose review request was removed. */
     requestedReviewer?: RequestedReviewerRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewRequestRemovedEventRequest
     }
@@ -30460,7 +31434,9 @@ export interface ReviewRequestedEventRequest{
     /** Identifies the reviewer whose review was requested. */
     requestedReviewer?: RequestedReviewerRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewRequestedEventRequest
     }
@@ -30479,7 +31455,9 @@ export interface ReviewStatusHovercardContextRequest{
     /** The current status of the pull request with respect to code review. */
     reviewDecision?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ReviewStatusHovercardContextRequest
     }
@@ -30500,7 +31478,9 @@ export interface SavedReplyRequest{
     /** The user that saved this reply. */
     user?: ActorRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SavedReplyRequest
     }
@@ -30518,7 +31498,9 @@ export interface SavedReplyConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SavedReplyConnectionRequest
     }
@@ -30532,7 +31514,9 @@ export interface SavedReplyEdgeRequest{
     /** The item at the end of the edge. */
     node?: SavedReplyRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SavedReplyEdgeRequest
     }
@@ -30602,7 +31586,9 @@ export interface SearchResultItemConnectionRequest{
     /** The number of wiki pages that matched the search query. */
     wikiCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SearchResultItemConnectionRequest
     }
@@ -30618,7 +31604,9 @@ export interface SearchResultItemEdgeRequest{
     /** Text matches on the result found. */
     textMatches?: TextMatchRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SearchResultItemEdgeRequest
     }
@@ -30671,7 +31659,9 @@ export interface SecurityAdvisoryRequest{
     /** When the advisory was withdrawn, if it has been withdrawn */
     withdrawnAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryRequest
     }
@@ -30689,7 +31679,9 @@ export interface SecurityAdvisoryConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryConnectionRequest
     }
@@ -30703,7 +31695,9 @@ export interface SecurityAdvisoryEdgeRequest{
     /** The item at the end of the edge. */
     node?: SecurityAdvisoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryEdgeRequest
     }
@@ -30717,7 +31711,9 @@ export interface SecurityAdvisoryIdentifierRequest{
     /** The identifier */
     value?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryIdentifierRequest
     }
@@ -30747,7 +31743,9 @@ export interface SecurityAdvisoryPackageRequest{
     /** The package name */
     name?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryPackageRequest
     }
@@ -30759,7 +31757,9 @@ export interface SecurityAdvisoryPackageVersionRequest{
     /** The package name or version */
     identifier?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryPackageVersionRequest
     }
@@ -30771,7 +31771,9 @@ export interface SecurityAdvisoryReferenceRequest{
     /** A publicly accessible reference */
     url?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityAdvisoryReferenceRequest
     }
@@ -30801,7 +31803,9 @@ export interface SecurityVulnerabilityRequest{
      */
     vulnerableVersionRange?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityVulnerabilityRequest
     }
@@ -30819,7 +31823,9 @@ export interface SecurityVulnerabilityConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityVulnerabilityConnectionRequest
     }
@@ -30833,7 +31839,9 @@ export interface SecurityVulnerabilityEdgeRequest{
     /** The item at the end of the edge. */
     node?: SecurityVulnerabilityRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SecurityVulnerabilityEdgeRequest
     }
@@ -30873,7 +31881,9 @@ export interface SetEnterpriseIdentityProviderPayloadRequest{
     /** The identity provider for the enterprise. */
     identityProvider?: EnterpriseIdentityProviderRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SetEnterpriseIdentityProviderPayloadRequest
     }
@@ -30900,7 +31910,9 @@ export interface SmimeSignatureRequest{
     /** True if the signature was made with GitHub's signing key. */
     wasSignedByGitHub?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SmimeSignatureRequest
     }
@@ -30965,7 +31977,9 @@ export interface SponsorableRequest{
     on_Organization?: OrganizationRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorableRequest
     }
@@ -31000,7 +32014,9 @@ export interface SponsorsListingRequest{
     /** Ordering options for Sponsors tiers returned from the connection. */
     orderBy?: (SponsorsTierOrder | null)},SponsorsTierConnectionRequest] | SponsorsTierConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorsListingRequest
     }
@@ -31029,7 +32045,9 @@ export interface SponsorsTierRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorsTierRequest
     }
@@ -31056,7 +32074,9 @@ export interface SponsorsTierAdminInfoRequest{
      */
     orderBy?: (SponsorshipOrder | null)},SponsorshipConnectionRequest] | SponsorshipConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorsTierAdminInfoRequest
     }
@@ -31074,7 +32094,9 @@ export interface SponsorsTierConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorsTierConnectionRequest
     }
@@ -31088,7 +32110,9 @@ export interface SponsorsTierEdgeRequest{
     /** The item at the end of the edge. */
     node?: SponsorsTierRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorsTierEdgeRequest
     }
@@ -31109,15 +32133,15 @@ export interface SponsorshipRequest{
     createdAt?: boolean | number
     id?: boolean | number
     /**
-     * @deprecated `Sponsorship.maintainer` will be removed. Use `Sponsorship.sponsorable` instead. Removal on 2020-04-01 UTC.
      * The entity that is being sponsored
+     * @deprecated `Sponsorship.maintainer` will be removed. Use `Sponsorship.sponsorable` instead. Removal on 2020-04-01 UTC.
      */
     maintainer?: UserRequest
     /** The privacy level for this sponsorship. */
     privacyLevel?: boolean | number
     /**
-     * @deprecated `Sponsorship.sponsor` will be removed. Use `Sponsorship.sponsorEntity` instead. Removal on 2020-10-01 UTC.
      * The user that is sponsoring. Returns null if the sponsorship is private or if sponsor is not a user.
+     * @deprecated `Sponsorship.sponsor` will be removed. Use `Sponsorship.sponsorEntity` instead. Removal on 2020-10-01 UTC.
      */
     sponsor?: UserRequest
     /** The user or organization that is sponsoring. Returns null if the sponsorship is private. */
@@ -31127,7 +32151,9 @@ export interface SponsorshipRequest{
     /** The associated sponsorship tier */
     tier?: SponsorsTierRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorshipRequest
     }
@@ -31145,7 +32171,9 @@ export interface SponsorshipConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorshipConnectionRequest
     }
@@ -31159,7 +32187,9 @@ export interface SponsorshipEdgeRequest{
     /** The item at the end of the edge. */
     node?: SponsorshipRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SponsorshipEdgeRequest
     }
@@ -31193,7 +32223,9 @@ export interface StargazerConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StargazerConnectionRequest
     }
@@ -31208,7 +32240,9 @@ export interface StargazerEdgeRequest{
     /** Identifies when the item was starred. */
     starredAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StargazerEdgeRequest
     }
@@ -31236,7 +32270,9 @@ export interface StarrableRequest{
     on_Repository?: RepositoryRequest
     on_Topic?: TopicRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StarrableRequest
     }
@@ -31256,7 +32292,9 @@ export interface StarredRepositoryConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StarredRepositoryConnectionRequest
     }
@@ -31271,7 +32309,9 @@ export interface StarredRepositoryEdgeRequest{
     /** Identifies when the item was starred. */
     starredAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StarredRepositoryEdgeRequest
     }
@@ -31292,7 +32332,9 @@ export interface StatusRequest{
     /** The combined commit status. */
     state?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StatusRequest
     }
@@ -31317,7 +32359,9 @@ export interface StatusCheckRollupRequest{
     /** The combined status for the commit. */
     state?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StatusCheckRollupRequest
     }
@@ -31345,7 +32389,9 @@ export interface StatusCheckRollupContextConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StatusCheckRollupContextConnectionRequest
     }
@@ -31359,7 +32405,9 @@ export interface StatusCheckRollupContextEdgeRequest{
     /** The item at the end of the edge. */
     node?: StatusCheckRollupContextRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StatusCheckRollupContextEdgeRequest
     }
@@ -31388,7 +32436,9 @@ export interface StatusContextRequest{
     /** The URL for this status context. */
     targetUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StatusContextRequest
     }
@@ -31416,7 +32466,9 @@ export interface SubmitPullRequestReviewPayloadRequest{
     /** The submitted pull request review. */
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubmitPullRequestReviewPayloadRequest
     }
@@ -31436,7 +32488,9 @@ export interface SubmoduleRequest{
     /** The commit revision of the subproject repository being tracked by the submodule */
     subprojectCommitOid?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubmoduleRequest
     }
@@ -31454,7 +32508,9 @@ export interface SubmoduleConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubmoduleConnectionRequest
     }
@@ -31468,7 +32524,9 @@ export interface SubmoduleEdgeRequest{
     /** The item at the end of the edge. */
     node?: SubmoduleRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubmoduleEdgeRequest
     }
@@ -31489,7 +32547,9 @@ export interface SubscribableRequest{
     on_Team?: TeamRequest
     on_TeamDiscussion?: TeamDiscussionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubscribableRequest
     }
@@ -31506,7 +32566,9 @@ export interface SubscribedEventRequest{
     /** Object referenced by event. */
     subscribable?: SubscribableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubscribedEventRequest
     }
@@ -31522,7 +32584,9 @@ export interface SuggestedReviewerRequest{
     /** Identifies the user suggested to review the pull request. */
     reviewer?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SuggestedReviewerRequest
     }
@@ -31551,7 +32615,9 @@ export interface TagRequest{
     /** The Git object the tag points to. */
     target?: GitObjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TagRequest
     }
@@ -31724,7 +32790,9 @@ export interface TeamRequest{
     /** Identifies if the viewer is watching, not watching, or ignoring the subscribable entity. */
     viewerSubscription?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamRequest
     }
@@ -31779,7 +32847,9 @@ export interface TeamAddMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamAddMemberAuditEntryRequest
     }
@@ -31842,7 +32912,9 @@ export interface TeamAddRepositoryAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamAddRepositoryAuditEntryRequest
     }
@@ -31866,7 +32938,9 @@ export interface TeamAuditEntryDataRequest{
     on_TeamRemoveMemberAuditEntry?: TeamRemoveMemberAuditEntryRequest
     on_TeamRemoveRepositoryAuditEntry?: TeamRemoveRepositoryAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamAuditEntryDataRequest
     }
@@ -31937,7 +33011,9 @@ export interface TeamChangeParentTeamAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamChangeParentTeamAuditEntryRequest
     }
@@ -31955,7 +33031,9 @@ export interface TeamConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamConnectionRequest
     }
@@ -32068,7 +33146,9 @@ export interface TeamDiscussionRequest{
     /** Identifies if the viewer is watching, not watching, or ignoring the subscribable entity. */
     viewerSubscription?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamDiscussionRequest
     }
@@ -32151,7 +33231,9 @@ export interface TeamDiscussionCommentRequest{
     /** Did the viewer author this comment. */
     viewerDidAuthor?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamDiscussionCommentRequest
     }
@@ -32169,7 +33251,9 @@ export interface TeamDiscussionCommentConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamDiscussionCommentConnectionRequest
     }
@@ -32183,7 +33267,9 @@ export interface TeamDiscussionCommentEdgeRequest{
     /** The item at the end of the edge. */
     node?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamDiscussionCommentEdgeRequest
     }
@@ -32209,7 +33295,9 @@ export interface TeamDiscussionConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamDiscussionConnectionRequest
     }
@@ -32223,7 +33311,9 @@ export interface TeamDiscussionEdgeRequest{
     /** The item at the end of the edge. */
     node?: TeamDiscussionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamDiscussionEdgeRequest
     }
@@ -32245,7 +33335,9 @@ export interface TeamEdgeRequest{
     /** The item at the end of the edge. */
     node?: TeamRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamEdgeRequest
     }
@@ -32263,7 +33355,9 @@ export interface TeamMemberConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamMemberConnectionRequest
     }
@@ -32282,7 +33376,9 @@ export interface TeamMemberEdgeRequest{
     /** The role the member has on the team. */
     role?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamMemberEdgeRequest
     }
@@ -32353,7 +33449,9 @@ export interface TeamRemoveMemberAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamRemoveMemberAuditEntryRequest
     }
@@ -32416,7 +33514,9 @@ export interface TeamRemoveRepositoryAuditEntryRequest{
     /** The HTTP URL for the user. */
     userUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamRemoveRepositoryAuditEntryRequest
     }
@@ -32434,7 +33534,9 @@ export interface TeamRepositoryConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamRepositoryConnectionRequest
     }
@@ -32455,7 +33557,9 @@ export interface TeamRepositoryEdgeRequest{
      */
     permission?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TeamRepositoryEdgeRequest
     }
@@ -32479,7 +33583,9 @@ export interface TextMatchRequest{
     /** The property matched on. */
     property?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TextMatchRequest
     }
@@ -32495,7 +33601,9 @@ export interface TextMatchHighlightRequest{
     /** The text matched. */
     text?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TextMatchHighlightRequest
     }
@@ -32529,7 +33637,9 @@ export interface TopicRequest{
     /** Returns a boolean indicating whether the viewing user has starred this starrable. */
     viewerHasStarred?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TopicRequest
     }
@@ -32545,7 +33655,9 @@ export interface TopicAuditEntryDataRequest{
     on_RepoAddTopicAuditEntry?: RepoAddTopicAuditEntryRequest
     on_RepoRemoveTopicAuditEntry?: RepoRemoveTopicAuditEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TopicAuditEntryDataRequest
     }
@@ -32563,7 +33675,9 @@ export interface TopicConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TopicConnectionRequest
     }
@@ -32577,7 +33691,9 @@ export interface TopicEdgeRequest{
     /** The item at the end of the edge. */
     node?: TopicRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TopicEdgeRequest
     }
@@ -32601,7 +33717,9 @@ export interface TransferIssuePayloadRequest{
     /** The issue that was transferred */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TransferIssuePayloadRequest
     }
@@ -32620,7 +33738,9 @@ export interface TransferredEventRequest{
     /** Identifies the issue associated with the event. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TransferredEventRequest
     }
@@ -32643,7 +33763,9 @@ export interface TreeRequest{
     /** The Repository the Git object belongs to */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TreeRequest
     }
@@ -32667,7 +33789,9 @@ export interface TreeEntryRequest{
     /** Entry file type. */
     type?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: TreeEntryRequest
     }
@@ -32689,7 +33813,9 @@ export interface UnarchiveRepositoryPayloadRequest{
     /** The repository that was unarchived. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnarchiveRepositoryPayloadRequest
     }
@@ -32708,12 +33834,14 @@ export interface UnassignedEventRequest{
     createdAt?: boolean | number
     id?: boolean | number
     /**
-     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      * Identifies the subject (user) who was unassigned.
+     * @deprecated Assignees can now be mannequins. Use the `assignee` field instead. Removal on 2020-01-01 UTC.
      */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnassignedEventRequest
     }
@@ -32735,7 +33863,9 @@ export interface UnfollowUserPayloadRequest{
     /** The user that was unfollowed. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnfollowUserPayloadRequest
     }
@@ -32771,7 +33901,9 @@ export interface UniformResourceLocatableRequest{
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     on_User?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UniformResourceLocatableRequest
     }
@@ -32798,7 +33930,9 @@ export interface UnknownSignatureRequest{
     /** True if the signature was made with GitHub's signing key. */
     wasSignedByGitHub?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnknownSignatureRequest
     }
@@ -32817,7 +33951,9 @@ export interface UnlabeledEventRequest{
     /** Identifies the `Labelable` associated with the event. */
     labelable?: LabelableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnlabeledEventRequest
     }
@@ -32843,7 +33979,9 @@ export interface UnlinkRepositoryFromProjectPayloadRequest{
     /** The linked Repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnlinkRepositoryFromProjectPayloadRequest
     }
@@ -32867,7 +34005,9 @@ export interface UnlockLockablePayloadRequest{
     /** The item that was unlocked. */
     unlockedRecord?: LockableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnlockLockablePayloadRequest
     }
@@ -32884,7 +34024,9 @@ export interface UnlockedEventRequest{
     /** Object that was unlocked. */
     lockable?: LockableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnlockedEventRequest
     }
@@ -32908,7 +34050,9 @@ export interface UnmarkIssueAsDuplicatePayloadRequest{
     /** The issue or pull request that was marked as a duplicate. */
     duplicate?: IssueOrPullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnmarkIssueAsDuplicatePayloadRequest
     }
@@ -32923,7 +34067,9 @@ export interface UnmarkedAsDuplicateEventRequest{
     createdAt?: boolean | number
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnmarkedAsDuplicateEventRequest
     }
@@ -32945,7 +34091,9 @@ export interface UnminimizeCommentPayloadRequest{
     /** The comment that was unminimized. */
     unminimizedComment?: MinimizableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnminimizeCommentPayloadRequest
     }
@@ -32967,7 +34115,9 @@ export interface UnpinIssuePayloadRequest{
     /** The issue that was unpinned */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnpinIssuePayloadRequest
     }
@@ -32984,7 +34134,9 @@ export interface UnpinnedEventRequest{
     /** Identifies the issue associated with the event. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnpinnedEventRequest
     }
@@ -33006,7 +34158,9 @@ export interface UnresolveReviewThreadPayloadRequest{
     /** The thread to resolve. */
     thread?: PullRequestReviewThreadRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnresolveReviewThreadPayloadRequest
     }
@@ -33023,7 +34177,9 @@ export interface UnsubscribedEventRequest{
     /** Object referenced by event. */
     subscribable?: SubscribableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UnsubscribedEventRequest
     }
@@ -33045,7 +34201,9 @@ export interface UpdatableRequest{
     on_TeamDiscussion?: TeamDiscussionRequest
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdatableRequest
     }
@@ -33066,7 +34224,9 @@ export interface UpdatableCommentRequest{
     on_TeamDiscussion?: TeamDiscussionRequest
     on_TeamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdatableCommentRequest
     }
@@ -33116,7 +34276,9 @@ export interface UpdateBranchProtectionRulePayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateBranchProtectionRulePayloadRequest
     }
@@ -33158,7 +34320,9 @@ export interface UpdateCheckRunPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateCheckRunPayloadRequest
     }
@@ -33182,7 +34346,9 @@ export interface UpdateCheckSuitePreferencesPayloadRequest{
     /** The updated repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateCheckSuitePreferencesPayloadRequest
     }
@@ -33208,7 +34374,9 @@ export interface UpdateEnterpriseActionExecutionCapabilitySettingPayloadRequest{
     /** A message confirming the result of updating the action execution capability setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseActionExecutionCapabilitySettingPayloadRequest
     }
@@ -33234,7 +34402,9 @@ export interface UpdateEnterpriseAdministratorRolePayloadRequest{
     /** A message confirming the result of changing the administrator's role. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseAdministratorRolePayloadRequest
     }
@@ -33260,7 +34430,9 @@ export interface UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadRequ
     /** A message confirming the result of updating the allow private repository forking setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseAllowPrivateRepositoryForkingSettingPayloadRequest
     }
@@ -33286,7 +34458,9 @@ export interface UpdateEnterpriseDefaultRepositoryPermissionSettingPayloadReques
     /** A message confirming the result of updating the default repository permission setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseDefaultRepositoryPermissionSettingPayloadRequest
     }
@@ -33312,7 +34486,9 @@ export interface UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayl
     /** A message confirming the result of updating the members can change repository visibility setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanChangeRepositoryVisibilitySettingPayloadRequest
     }
@@ -33349,7 +34525,9 @@ export interface UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadReque
     /** A message confirming the result of updating the members can create repositories setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanCreateRepositoriesSettingPayloadRequest
     }
@@ -33375,7 +34553,9 @@ export interface UpdateEnterpriseMembersCanDeleteIssuesSettingPayloadRequest{
     /** A message confirming the result of updating the members can delete issues setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanDeleteIssuesSettingPayloadRequest
     }
@@ -33401,7 +34581,9 @@ export interface UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadReque
     /** A message confirming the result of updating the members can delete repositories setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanDeleteRepositoriesSettingPayloadRequest
     }
@@ -33427,7 +34609,9 @@ export interface UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadRequ
     /** A message confirming the result of updating the members can invite collaborators setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanInviteCollaboratorsSettingPayloadRequest
     }
@@ -33453,7 +34637,9 @@ export interface UpdateEnterpriseMembersCanMakePurchasesSettingPayloadRequest{
     /** A message confirming the result of updating the members can make purchases setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanMakePurchasesSettingPayloadRequest
     }
@@ -33479,7 +34665,9 @@ export interface UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayload
     /** A message confirming the result of updating the members can update protected branches setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanUpdateProtectedBranchesSettingPayloadRequest
     }
@@ -33505,7 +34693,9 @@ export interface UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadR
     /** A message confirming the result of updating the members can view dependency insights setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseMembersCanViewDependencyInsightsSettingPayloadRequest
     }
@@ -33531,7 +34721,9 @@ export interface UpdateEnterpriseOrganizationProjectsSettingPayloadRequest{
     /** A message confirming the result of updating the organization projects setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseOrganizationProjectsSettingPayloadRequest
     }
@@ -33561,7 +34753,9 @@ export interface UpdateEnterpriseProfilePayloadRequest{
     /** The updated enterprise. */
     enterprise?: EnterpriseRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseProfilePayloadRequest
     }
@@ -33587,7 +34781,9 @@ export interface UpdateEnterpriseRepositoryProjectsSettingPayloadRequest{
     /** A message confirming the result of updating the repository projects setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseRepositoryProjectsSettingPayloadRequest
     }
@@ -33613,7 +34809,9 @@ export interface UpdateEnterpriseTeamDiscussionsSettingPayloadRequest{
     /** A message confirming the result of updating the team discussions setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseTeamDiscussionsSettingPayloadRequest
     }
@@ -33639,7 +34837,9 @@ export interface UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadRe
     /** A message confirming the result of updating the two factor authentication required setting. */
     message?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateEnterpriseTwoFactorAuthenticationRequiredSettingPayloadRequest
     }
@@ -33663,7 +34863,9 @@ export interface UpdateIpAllowListEnabledSettingPayloadRequest{
     /** The IP allow list owner on which the setting was updated. */
     owner?: IpAllowListOwnerRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateIpAllowListEnabledSettingPayloadRequest
     }
@@ -33691,7 +34893,9 @@ export interface UpdateIpAllowListEntryPayloadRequest{
     /** The IP allow list entry that was updated. */
     ipAllowListEntry?: IpAllowListEntryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateIpAllowListEntryPayloadRequest
     }
@@ -33715,7 +34919,9 @@ export interface UpdateIssueCommentPayloadRequest{
     /** The updated comment. */
     issueComment?: IssueCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateIssueCommentPayloadRequest
     }
@@ -33753,7 +34959,9 @@ export interface UpdateIssuePayloadRequest{
     /** The issue. */
     issue?: IssueRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateIssuePayloadRequest
     }
@@ -33781,7 +34989,9 @@ export interface UpdateLabelPayloadRequest{
     /** The updated label. */
     label?: LabelRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateLabelPayloadRequest
     }
@@ -33807,7 +35017,9 @@ export interface UpdateProjectCardPayloadRequest{
     /** The updated ProjectCard. */
     projectCard?: ProjectCardRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateProjectCardPayloadRequest
     }
@@ -33831,7 +35043,9 @@ export interface UpdateProjectColumnPayloadRequest{
     /** The updated project column. */
     projectColumn?: ProjectColumnRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateProjectColumnPayloadRequest
     }
@@ -33861,7 +35075,9 @@ export interface UpdateProjectPayloadRequest{
     /** The updated project. */
     project?: ProjectRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateProjectPayloadRequest
     }
@@ -33906,7 +35122,9 @@ export interface UpdatePullRequestPayloadRequest{
     /** The updated pull request. */
     pullRequest?: PullRequestRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdatePullRequestPayloadRequest
     }
@@ -33930,7 +35148,9 @@ export interface UpdatePullRequestReviewCommentPayloadRequest{
     /** The updated comment. */
     pullRequestReviewComment?: PullRequestReviewCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdatePullRequestReviewCommentPayloadRequest
     }
@@ -33954,7 +35174,9 @@ export interface UpdatePullRequestReviewPayloadRequest{
     /** The updated pull request review. */
     pullRequestReview?: PullRequestReviewRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdatePullRequestReviewPayloadRequest
     }
@@ -33980,7 +35202,9 @@ export interface UpdateRefPayloadRequest{
     /** The updated Ref. */
     ref?: RefRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateRefPayloadRequest
     }
@@ -34002,7 +35226,9 @@ export interface UpdateRefsPayloadRequest{
     /** A unique identifier for the client performing the mutation. */
     clientMutationId?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateRefsPayloadRequest
     }
@@ -34041,7 +35267,9 @@ export interface UpdateRepositoryPayloadRequest{
     /** The updated repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateRepositoryPayloadRequest
     }
@@ -34065,7 +35293,9 @@ export interface UpdateSubscriptionPayloadRequest{
     /** The input subscribable entity. */
     subscribable?: SubscribableRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateSubscriptionPayloadRequest
     }
@@ -34091,7 +35321,9 @@ export interface UpdateTeamDiscussionCommentPayloadRequest{
     /** The updated comment. */
     teamDiscussionComment?: TeamDiscussionCommentRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateTeamDiscussionCommentPayloadRequest
     }
@@ -34124,7 +35356,9 @@ export interface UpdateTeamDiscussionPayloadRequest{
     /** The updated discussion. */
     teamDiscussion?: TeamDiscussionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateTeamDiscussionPayloadRequest
     }
@@ -34156,7 +35390,9 @@ export interface UpdateTeamReviewAssignmentPayloadRequest{
     /** The team that was modified */
     team?: TeamRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateTeamReviewAssignmentPayloadRequest
     }
@@ -34182,7 +35418,9 @@ export interface UpdateTopicsPayloadRequest{
     /** The updated repository. */
     repository?: RepositoryRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UpdateTopicsPayloadRequest
     }
@@ -34455,8 +35693,8 @@ export interface UserRequest{
     /** A list of states to filter the pull requests by. */
     states?: (PullRequestState[] | null)},PullRequestConnectionRequest] | PullRequestConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages under the owner.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageOwner` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackages?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -34480,8 +35718,8 @@ export interface UserRequest{
     /** Find registry packages in a repository. */
     repositoryId?: (Scalars['ID'] | null)},RegistryPackageConnectionRequest] | RegistryPackageConnectionRequest
     /**
-     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      * A list of registry packages for a particular search query.
+     * @deprecated Renaming GitHub Packages fields and objects. Use the `PackageSearch` object instead. Removal on 2020-04-01 UTC.
      */
     registryPackagesForQuery?: [{
     /** Returns the elements in the list that come after the specified cursor. */
@@ -34676,7 +35914,9 @@ export interface UserRequest{
     /** A URL pointing to the user's public website/blog. */
     websiteUrl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserRequest
     }
@@ -34695,7 +35935,9 @@ export interface UserBlockedEventRequest{
     /** The user who was blocked. */
     subject?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserBlockedEventRequest
     }
@@ -34713,7 +35955,9 @@ export interface UserConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserConnectionRequest
     }
@@ -34738,7 +35982,9 @@ export interface UserContentEditRequest{
     /** Identifies the date and time when the object was last updated. */
     updatedAt?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserContentEditRequest
     }
@@ -34756,7 +36002,9 @@ export interface UserContentEditConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserContentEditConnectionRequest
     }
@@ -34770,7 +36018,9 @@ export interface UserContentEditEdgeRequest{
     /** The item at the end of the edge. */
     node?: UserContentEditRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserContentEditEdgeRequest
     }
@@ -34784,7 +36034,9 @@ export interface UserEdgeRequest{
     /** The item at the end of the edge. */
     node?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserEdgeRequest
     }
@@ -34814,7 +36066,9 @@ export interface UserStatusRequest{
     /** The user who has this status. */
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserStatusRequest
     }
@@ -34832,7 +36086,9 @@ export interface UserStatusConnectionRequest{
     /** Identifies the total count of items in the connection. */
     totalCount?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserStatusConnectionRequest
     }
@@ -34846,7 +36102,9 @@ export interface UserStatusEdgeRequest{
     /** The item at the end of the edge. */
     node?: UserStatusRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserStatusEdgeRequest
     }
@@ -34870,7 +36128,9 @@ export interface ViewerHovercardContextRequest{
     /** Identifies the user who is related to this context. */
     viewer?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ViewerHovercardContextRequest
     }

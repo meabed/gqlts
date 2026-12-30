@@ -68,7 +68,9 @@ export interface ContinentRequest{
     countries?: CountryRequest
     name?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ContinentRequest
     }
@@ -93,7 +95,9 @@ export interface CountryRequest{
     states?: StateRequest
     subdivisions?: SubdivisionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: CountryRequest
     }
@@ -108,7 +112,9 @@ export interface LanguageRequest{
     native?: boolean | number
     rtl?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: LanguageRequest
     }
@@ -124,7 +130,9 @@ export interface QueryRequest{
     language?: [{code: Scalars['ID']},LanguageRequest]
     languages?: [{filter?: (LanguageFilterInput | null)},LanguageRequest] | LanguageRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: QueryRequest
     }
@@ -135,7 +143,9 @@ export interface StateRequest{
     country?: CountryRequest
     name?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: StateRequest
     }
@@ -148,7 +158,9 @@ export interface SubdivisionRequest{
     emoji?: boolean | number
     name?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubdivisionRequest
     }

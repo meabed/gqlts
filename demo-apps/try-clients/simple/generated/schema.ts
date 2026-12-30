@@ -20,7 +20,9 @@ export interface User {
 export interface QueryRequest{
     users?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: QueryRequest
     }
@@ -32,7 +34,9 @@ export interface UserRequest{
     id?: boolean | number
     name?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserRequest
     }

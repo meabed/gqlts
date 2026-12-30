@@ -35,20 +35,30 @@ export type BaseFetcher = {
 export type SubscriptionClient = Pick<WSClient, 'subscribe'>;
 
 export type ClientOptions = Omit<ClientRequestConfig, 'body' | 'headers'> & {
+  /** The GraphQL endpoint. Not needed with `fetcherMethod`. */
   url?: string;
+  /** In milliseconds; 100000 by default. */
   timeout?: number;
+  /** Sends the operations of one short window in a single request. The server has to support batching. */
   batch?: BatchOptions | boolean;
+  /** Sends the operations yourself, with `fetch` for example, and returns the parsed response. */
   fetcherMethod?: BaseFetcher['fetcherMethod'];
+  /** The Axios instance to use, for example one with interceptors. */
   fetcherInstance?: BaseFetcher['fetcherInstance'];
+  /** Sent with every request. A function is called for each one, so it can return a fresh token. */
   headers?: Headers;
   /** Reject with a `ClientError` when the response has errors, instead of resolving with them in `errors`. */
   throwOnErrors?: boolean;
+  /** Subscriptions only. The other options are passed to `graphql-ws`. */
   subscription?: {
+    /** The WebSocket endpoint; `url` with `ws` for `http` by default. */
     url?: string;
+    /** Sent as `headers` in the connection parameters. */
     headers?: Headers;
     /** Replaces the built-in `graphql-ws` client, for example with one from `graphql-sse`. */
     client?: SubscriptionClient;
   } & Partial<WSClientOptions>;
+  /** A WebSocket class, for runtimes without a global one. */
   webSocketImpl?: unknown;
   generateGraphqlOperationOptions?: ParseRequestOptions;
 };

@@ -129,7 +129,9 @@ export interface QueryRequest{
     unionThatImplementsInterface?: [{typename?: (Scalars['String'] | null)},GenericErrorRequest] | GenericErrorRequest
     InterfaceNotImplemented?: InterfaceNotImplementedRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: QueryRequest
     }
@@ -139,7 +141,9 @@ export interface RecursiveTypeRequest{
     value?: boolean | number
     recurse?: RecursiveTypeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RecursiveTypeRequest
     }
@@ -149,7 +153,9 @@ export interface RepositoryRequest{
     createdAt?: boolean | number
     forks?: ForkConnectionRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: RepositoryRequest
     }
@@ -158,7 +164,9 @@ export interface RepositoryRequest{
 export interface ForkConnectionRequest{
     edges?: ForkEdgeRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ForkConnectionRequest
     }
@@ -168,7 +176,9 @@ export interface ForkEdgeRequest{
     cursor?: boolean | number
     node?: ForkRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ForkEdgeRequest
     }
@@ -178,7 +188,9 @@ export interface ForkRequest{
     name?: boolean | number
     number?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ForkRequest
     }
@@ -189,7 +201,9 @@ export interface UserRequest{
     name?: boolean | number
     common?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: UserRequest
     }
@@ -198,7 +212,9 @@ export interface UserRequest{
 export interface SubscriptionRequest{
     user?: UserRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: SubscriptionRequest
     }
@@ -214,7 +230,9 @@ export interface GuestRequest{
     anonymous?: boolean | number
     common?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: GuestRequest
     }
@@ -225,7 +243,9 @@ export interface HouseRequest{
     x?: boolean | number
     y?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: HouseRequest
     }
@@ -236,7 +256,9 @@ export interface BankRequest{
     x?: boolean | number
     y?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: BankRequest
     }
@@ -248,7 +270,9 @@ export interface PointRequest{
     on_House?: HouseRequest
     on_Bank?: BankRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: PointRequest
     }
@@ -259,7 +283,9 @@ export interface ClientErrorRequest{
     on_ClientErrorNameAlreadyTaken?: ClientErrorNameAlreadyTakenRequest
     on_ClientErrorNameInvalid?: ClientErrorNameInvalidRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClientErrorRequest
     }
@@ -269,7 +295,9 @@ export interface ClientErrorNameAlreadyTakenRequest{
     message?: boolean | number
     ownProp1?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClientErrorNameAlreadyTakenRequest
     }
@@ -279,7 +307,9 @@ export interface ClientErrorNameInvalidRequest{
     message?: boolean | number
     ownProp2?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClientErrorNameInvalidRequest
     }
@@ -288,7 +318,9 @@ export interface ClientErrorNameInvalidRequest{
 export interface ClientErrorWithoutInterfaceRequest{
     ownProp3?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: ClientErrorWithoutInterfaceRequest
     }
@@ -309,7 +341,9 @@ export interface InterfaceNotImplementedRequest{
     permalink?: boolean | number
     entry_id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: InterfaceNotImplementedRequest
     }

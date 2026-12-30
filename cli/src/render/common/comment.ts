@@ -1,21 +1,17 @@
 import { GraphQLArgument, GraphQLEnumValue, GraphQLField, GraphQLInputField, GraphQLNamedType } from 'graphql';
 
-export function comment(comment: { text?: string | null; deprecated?: string | null }) {
-  const lines: string[] = [];
+/** Renders a JSDoc block, which editors show on hover and in completions. */
+export function comment({ text, deprecated }: { text?: string | null; deprecated?: string | null }) {
+  const lines = text ? text.split('\n') : [];
+  // A JSDoc tag runs until the next tag, so the description has to come first.
+  if (deprecated) lines.push(`@deprecated ${deprecated.replace(/\s/g, ' ')}`);
+  if (lines.length === 0) return '';
 
-  if (comment.deprecated) {
-    lines.push(`@deprecated ${comment.deprecated.replace(/\s/g, ' ')}`);
-  }
-
-  if (comment.text) {
-    lines.push(...comment.text.split('\n'));
-  }
-
-  return lines.length > 0
-    ? lines.length === 1
-      ? `\n/** ${lines[0]} */\n`
-      : `\n/**\n${lines.map((l) => ` * ${l}`).join('\n')}\n */\n`
-    : '';
+  // `*/` in a schema description would end the comment.
+  const [first, ...rest] = lines.map((line) => line.replace(/\*\//g, '*\\/'));
+  return rest.length === 0
+    ? `\n/** ${first} */\n`
+    : `\n/**\n${[first, ...rest].map((line) => ` * ${line}`).join('\n')}\n */\n`;
 }
 
 export function typeComment(type: GraphQLNamedType) {
@@ -33,6 +29,7 @@ export function fieldComment(field: GraphQLEnumValue | GraphQLField<any, any, an
 
 export function argumentComment(arg: GraphQLArgument | GraphQLInputField) {
   return comment({
+    deprecated: arg.deprecationReason,
     text: arg.description,
   });
 }

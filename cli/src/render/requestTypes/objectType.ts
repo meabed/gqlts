@@ -60,8 +60,10 @@ export function objectType(type: GraphQLObjectType | GraphQLInterfaceType, ctx: 
   }
 
   fieldStrings.push('__typename?: boolean | number');
-  fieldStrings.push('__scalar?: boolean | number');
-  fieldStrings.push(`__alias?: {\n  [alias: string]: ${requestTypeName(type)}\n}`);
+  fieldStrings.push('/** Selects every scalar field of this type. */\n__scalar?: boolean | number');
+  fieldStrings.push(
+    `/** Selects fields under other names: \`{ newName: { field: true } }\`. */\n__alias?: {\n  [alias: string]: ${requestTypeName(type)}\n}`,
+  );
 
   // add indentation
   fieldStrings = fieldStrings.map((x) =>

@@ -6,11 +6,8 @@ import { RenderContext } from '../common/RenderContext';
 import { requestTypeName } from './requestTypeName';
 
 export function unionType(type: GraphQLUnionType, ctx: RenderContext) {
-  let types = type.getTypes();
-  if (ctx.config?.sortProperties) {
-    // todo fix in new graphql version
-    // types = types.sort();
-  }
+  const types = [...type.getTypes()];
+  if (ctx.config?.sortProperties) types.sort((a, b) => a.name.localeCompare(b.name));
   const fieldStrings = types.map((t) => `on_${t.name}?:${requestTypeName(t)}`);
 
   const commonInterfaces = uniq(flatten(types.map((x) => x.getInterfaces())));

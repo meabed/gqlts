@@ -25,8 +25,8 @@ test('single line', () => {
 test('single line deprecated', () => {
   expect(comment({ text: 'single line', deprecated: 'deprecation reason' })).toBe(stripAndWrap`
     /**
-     * @deprecated deprecation reason
      * single line
+     * @deprecated deprecation reason
      */
   `);
 });
@@ -43,9 +43,15 @@ test('multiline', () => {
 test('multiline deprecated', () => {
   expect(comment({ text: 'multiline\ntext', deprecated: 'deprecation reason' })).toBe(stripAndWrap`
     /**
-     * @deprecated deprecation reason
      * multiline
      * text
+     * @deprecated deprecation reason
      */
   `);
+});
+
+test('a description cannot end the comment', () => {
+  expect(comment({ text: 'cron: */5 * * * *', deprecated: 'use */ instead' })).toBe(
+    '\n/**\n * cron: *\\/5 * * * *\n * @deprecated use *\\/ instead\n */\n',
+  );
 });

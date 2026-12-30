@@ -680,7 +680,9 @@ export interface messageRequest{
     timestamp?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: messageRequest
     }
@@ -692,7 +694,9 @@ export interface message_aggregateRequest{
     aggregate?: message_aggregate_fieldsRequest
     nodes?: messageRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_aggregateRequest
     }
@@ -713,7 +717,9 @@ export interface message_aggregate_fieldsRequest{
     var_samp?: message_var_samp_fieldsRequest
     variance?: message_variance_fieldsRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_aggregate_fieldsRequest
     }
@@ -724,7 +730,9 @@ export interface message_aggregate_fieldsRequest{
 export interface message_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_avg_fieldsRequest
     }
@@ -750,7 +758,9 @@ export interface message_max_fieldsRequest{
     timestamp?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_max_fieldsRequest
     }
@@ -764,7 +774,9 @@ export interface message_min_fieldsRequest{
     timestamp?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_min_fieldsRequest
     }
@@ -778,7 +790,9 @@ export interface message_mutation_responseRequest{
     /** data from the rows affected by the mutation */
     returning?: messageRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_mutation_responseRequest
     }
@@ -805,7 +819,9 @@ export interface message_set_input {id?: (Scalars['Int'] | null),text?: (Scalars
 export interface message_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_stddev_fieldsRequest
     }
@@ -816,7 +832,9 @@ export interface message_stddev_fieldsRequest{
 export interface message_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_stddev_pop_fieldsRequest
     }
@@ -827,7 +845,9 @@ export interface message_stddev_pop_fieldsRequest{
 export interface message_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_stddev_samp_fieldsRequest
     }
@@ -850,7 +870,9 @@ export interface message_stream_cursor_value_input {id?: (Scalars['Int'] | null)
 export interface message_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_sum_fieldsRequest
     }
@@ -869,7 +891,9 @@ where: message_bool_exp}
 export interface message_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_var_pop_fieldsRequest
     }
@@ -880,7 +904,9 @@ export interface message_var_pop_fieldsRequest{
 export interface message_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_var_samp_fieldsRequest
     }
@@ -891,7 +917,9 @@ export interface message_var_samp_fieldsRequest{
 export interface message_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: message_variance_fieldsRequest
     }
@@ -1021,7 +1049,9 @@ export interface mutation_rootRequest{
     /** updates to execute, in order */
     updates: user_typing_updates[]},user_typing_mutation_responseRequest]
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: mutation_rootRequest
     }
@@ -1129,7 +1159,9 @@ export interface query_rootRequest{
     /** filter the rows returned */
     where?: (user_typing_bool_exp | null)},user_typing_aggregateRequest] | user_typing_aggregateRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: query_rootRequest
     }
@@ -1269,7 +1301,9 @@ export interface subscription_rootRequest{
     /** filter the rows returned */
     where?: (user_typing_bool_exp | null)},user_typingRequest]
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: subscription_rootRequest
     }
@@ -1287,7 +1321,9 @@ export interface userRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: userRequest
     }
@@ -1299,7 +1335,9 @@ export interface user_aggregateRequest{
     aggregate?: user_aggregate_fieldsRequest
     nodes?: userRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_aggregateRequest
     }
@@ -1320,7 +1358,9 @@ export interface user_aggregate_fieldsRequest{
     var_samp?: user_var_samp_fieldsRequest
     variance?: user_variance_fieldsRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_aggregate_fieldsRequest
     }
@@ -1331,7 +1371,9 @@ export interface user_aggregate_fieldsRequest{
 export interface user_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_avg_fieldsRequest
     }
@@ -1357,7 +1399,9 @@ export interface user_max_fieldsRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_max_fieldsRequest
     }
@@ -1371,7 +1415,9 @@ export interface user_min_fieldsRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_min_fieldsRequest
     }
@@ -1385,7 +1431,9 @@ export interface user_mutation_responseRequest{
     /** data from the rows affected by the mutation */
     returning?: userRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_mutation_responseRequest
     }
@@ -1403,7 +1451,9 @@ export interface user_onlineRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_onlineRequest
     }
@@ -1415,7 +1465,9 @@ export interface user_online_aggregateRequest{
     aggregate?: user_online_aggregate_fieldsRequest
     nodes?: user_onlineRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_aggregateRequest
     }
@@ -1436,7 +1488,9 @@ export interface user_online_aggregate_fieldsRequest{
     var_samp?: user_online_var_samp_fieldsRequest
     variance?: user_online_variance_fieldsRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_aggregate_fieldsRequest
     }
@@ -1447,7 +1501,9 @@ export interface user_online_aggregate_fieldsRequest{
 export interface user_online_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_avg_fieldsRequest
     }
@@ -1473,7 +1529,9 @@ export interface user_online_max_fieldsRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_max_fieldsRequest
     }
@@ -1487,7 +1545,9 @@ export interface user_online_min_fieldsRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_min_fieldsRequest
     }
@@ -1501,7 +1561,9 @@ export interface user_online_mutation_responseRequest{
     /** data from the rows affected by the mutation */
     returning?: user_onlineRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_mutation_responseRequest
     }
@@ -1520,7 +1582,9 @@ export interface user_online_set_input {id?: (Scalars['Int'] | null),last_seen?:
 export interface user_online_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_stddev_fieldsRequest
     }
@@ -1531,7 +1595,9 @@ export interface user_online_stddev_fieldsRequest{
 export interface user_online_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_stddev_pop_fieldsRequest
     }
@@ -1542,7 +1608,9 @@ export interface user_online_stddev_pop_fieldsRequest{
 export interface user_online_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_stddev_samp_fieldsRequest
     }
@@ -1565,7 +1633,9 @@ export interface user_online_stream_cursor_value_input {id?: (Scalars['Int'] | n
 export interface user_online_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_sum_fieldsRequest
     }
@@ -1584,7 +1654,9 @@ where: user_online_bool_exp}
 export interface user_online_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_var_pop_fieldsRequest
     }
@@ -1595,7 +1667,9 @@ export interface user_online_var_pop_fieldsRequest{
 export interface user_online_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_var_samp_fieldsRequest
     }
@@ -1606,7 +1680,9 @@ export interface user_online_var_samp_fieldsRequest{
 export interface user_online_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_online_variance_fieldsRequest
     }
@@ -1629,7 +1705,9 @@ export interface user_set_input {id?: (Scalars['Int'] | null),last_seen?: (Scala
 export interface user_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_stddev_fieldsRequest
     }
@@ -1640,7 +1718,9 @@ export interface user_stddev_fieldsRequest{
 export interface user_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_stddev_pop_fieldsRequest
     }
@@ -1651,7 +1731,9 @@ export interface user_stddev_pop_fieldsRequest{
 export interface user_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_stddev_samp_fieldsRequest
     }
@@ -1674,7 +1756,9 @@ export interface user_stream_cursor_value_input {id?: (Scalars['Int'] | null),la
 export interface user_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_sum_fieldsRequest
     }
@@ -1688,7 +1772,9 @@ export interface user_typingRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typingRequest
     }
@@ -1700,7 +1786,9 @@ export interface user_typing_aggregateRequest{
     aggregate?: user_typing_aggregate_fieldsRequest
     nodes?: user_typingRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_aggregateRequest
     }
@@ -1721,7 +1809,9 @@ export interface user_typing_aggregate_fieldsRequest{
     var_samp?: user_typing_var_samp_fieldsRequest
     variance?: user_typing_variance_fieldsRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_aggregate_fieldsRequest
     }
@@ -1732,7 +1822,9 @@ export interface user_typing_aggregate_fieldsRequest{
 export interface user_typing_avg_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_avg_fieldsRequest
     }
@@ -1758,7 +1850,9 @@ export interface user_typing_max_fieldsRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_max_fieldsRequest
     }
@@ -1772,7 +1866,9 @@ export interface user_typing_min_fieldsRequest{
     last_typed?: boolean | number
     username?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_min_fieldsRequest
     }
@@ -1786,7 +1882,9 @@ export interface user_typing_mutation_responseRequest{
     /** data from the rows affected by the mutation */
     returning?: user_typingRequest
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_mutation_responseRequest
     }
@@ -1805,7 +1903,9 @@ export interface user_typing_set_input {id?: (Scalars['Int'] | null),last_seen?:
 export interface user_typing_stddev_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_stddev_fieldsRequest
     }
@@ -1816,7 +1916,9 @@ export interface user_typing_stddev_fieldsRequest{
 export interface user_typing_stddev_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_stddev_pop_fieldsRequest
     }
@@ -1827,7 +1929,9 @@ export interface user_typing_stddev_pop_fieldsRequest{
 export interface user_typing_stddev_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_stddev_samp_fieldsRequest
     }
@@ -1850,7 +1954,9 @@ export interface user_typing_stream_cursor_value_input {id?: (Scalars['Int'] | n
 export interface user_typing_sum_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_sum_fieldsRequest
     }
@@ -1869,7 +1975,9 @@ where: user_typing_bool_exp}
 export interface user_typing_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_var_pop_fieldsRequest
     }
@@ -1880,7 +1988,9 @@ export interface user_typing_var_pop_fieldsRequest{
 export interface user_typing_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_var_samp_fieldsRequest
     }
@@ -1891,7 +2001,9 @@ export interface user_typing_var_samp_fieldsRequest{
 export interface user_typing_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_typing_variance_fieldsRequest
     }
@@ -1910,7 +2022,9 @@ where: user_bool_exp}
 export interface user_var_pop_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_var_pop_fieldsRequest
     }
@@ -1921,7 +2035,9 @@ export interface user_var_pop_fieldsRequest{
 export interface user_var_samp_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_var_samp_fieldsRequest
     }
@@ -1932,7 +2048,9 @@ export interface user_var_samp_fieldsRequest{
 export interface user_variance_fieldsRequest{
     id?: boolean | number
     __typename?: boolean | number
+    /** Selects every scalar field of this type. */
     __scalar?: boolean | number
+    /** Selects fields under other names: `{ newName: { field: true } }`. */
     __alias?: {
       [alias: string]: user_variance_fieldsRequest
     }

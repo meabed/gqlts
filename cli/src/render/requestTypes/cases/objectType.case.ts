@@ -2,13 +2,15 @@ export interface InterfaceRequest {
   /** @deprecated No longer supported */
   noArgs?: boolean | number
   /**
-   * @deprecated No longer supported
    * single line description
+   * @deprecated No longer supported
    */
   other?: boolean | number
   on_Object?: ObjectRequest
   __typename?: boolean | number
+  /** Selects every scalar field of this type. */
   __scalar?: boolean | number
+  /** Selects fields under other names: `{ newName: { field: true } }`. */
   __alias?: {
     [alias: string]: InterfaceRequest
   }
@@ -17,8 +19,8 @@ export interface InterfaceRequest {
 /** single line description */
 export interface ObjectRequest {
   /**
-   * @deprecated No longer supported
    * single line description
+   * @deprecated No longer supported
    */
   noArgs?: boolean | number
   other?: boolean | number
@@ -57,7 +59,9 @@ export interface ObjectRequest {
     },
   ]
   __typename?: boolean | number
+  /** Selects every scalar field of this type. */
   __scalar?: boolean | number
+  /** Selects fields under other names: `{ newName: { field: true } }`. */
   __alias?: {
     [alias: string]: ObjectRequest
   }
@@ -66,7 +70,9 @@ export interface ObjectRequest {
 export interface InterfaceFieldRequest {
   field?: InterfaceRequest
   __typename?: boolean | number
+  /** Selects every scalar field of this type. */
   __scalar?: boolean | number
+  /** Selects fields under other names: `{ newName: { field: true } }`. */
   __alias?: {
     [alias: string]: InterfaceFieldRequest
   }

@@ -17,6 +17,7 @@ export interface GraphqlOperation {
 }
 
 export interface ParseRequestOptions {
+  /** Guess the type of an argument that the schema does not declare, instead of throwing. */
   skipTypingCheck?: boolean;
 }
 
@@ -166,6 +167,7 @@ function printAlias(aliasName: string, aliasRequest: Request, type: LinkedType, 
   return `${aliasName}:${fieldName}${printRequest(request, getChildPosition(type, fieldName, path), ctx)}`;
 }
 
+/** Turns a request object into GraphQL text and variables. Every argument becomes a variable. */
 export function generateGraphqlOperation(
   operation: 'query' | 'mutation' | 'subscription',
   root: LinkedType,

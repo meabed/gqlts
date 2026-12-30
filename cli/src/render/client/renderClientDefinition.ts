@@ -32,8 +32,11 @@ export function renderClientDefinition(schema: GraphQLSchema, ctx: RenderContext
     export interface Observable<T> extends RuntimeObservable<T> {}
     export interface WSClient extends RuntimeWSClient {}
     export interface AxiosInstance extends RuntimeAxiosInstance {}
+    /** Creates a client for this schema. */
     export declare const ${prefix}createClient${suffix}:(options?: ClientOptions) => Client
+    /** Selects every scalar field of a type: \`{ user: { ...everything } }\`. The same as \`__scalar: true\`. */
     export declare const everything: { __scalar: boolean }
+    /** The Gqlts version that generated this client. */
     export declare const version: string
   `);
 
@@ -79,6 +82,7 @@ function renderClientType({ queryType, mutationType, subscriptionType, strictSel
 
   if (queryType) {
     interfaceContent += `
+        /** Sends a query and resolves with \`data\` and \`errors\`. \`data\` has the type of the selected fields. */
         query<R extends ${requestTypeName(queryType)}>(
             request: ${requestParam(queryType)},
             config?: RC,
@@ -88,6 +92,7 @@ function renderClientType({ queryType, mutationType, subscriptionType, strictSel
 
   if (mutationType) {
     interfaceContent += `
+        /** Sends a mutation and resolves with \`data\` and \`errors\`. \`data\` has the type of the selected fields. */
         mutation<R extends ${requestTypeName(mutationType)}>(
             request: ${requestParam(mutationType)},
             config?: RC,
@@ -97,6 +102,7 @@ function renderClientType({ queryType, mutationType, subscriptionType, strictSel
 
   if (subscriptionType) {
     interfaceContent += `
+        /** Starts a subscription when you call \`.subscribe()\` on the result. */
         subscription<R extends ${requestTypeName(subscriptionType)}>(
             request: ${requestParam(subscriptionType)},
         ): Observable<GraphqlResponse<FieldsSelection<${subscriptionType.name}, R>>>
@@ -112,7 +118,7 @@ function renderClientType({ queryType, mutationType, subscriptionType, strictSel
             line: number
             column: number
         }[]
-        path?: string | number[]
+        path?: (string | number)[]
         extensions?: {
           [key: string]: unknown
         }
@@ -138,36 +144,40 @@ function renderClientType({ queryType, mutationType, subscriptionType, strictSel
     `;
 }
 
-// TODO add the close method that closes the ws client
-
 function renderSupportFunctionsTypes({ queryType, mutationType, subscriptionType }) {
   let code = '';
   if (queryType) {
     code += `
+        /** The response type of a query request. */
         export type QueryResult<fields extends ${requestTypeName(queryType)}> = GraphqlResponse<FieldsSelection<${
           queryType.name
         }, fields>>
 
+        /** Returns the query text and variables without sending them, for use with another GraphQL client. */
         export declare const generateQueryOp: (fields: ${requestTypeName(
           queryType,
         )} & { __name?: string }) => GraphqlOperation`;
   }
   if (mutationType) {
     code += `
+        /** The response type of a mutation request. */
         export type MutationResult<fields extends ${requestTypeName(mutationType)}> = GraphqlResponse<FieldsSelection<${
           mutationType.name
         }, fields>>
 
+        /** Returns the mutation text and variables without sending them, for use with another GraphQL client. */
         export declare const generateMutationOp: (fields: ${requestTypeName(
           mutationType,
         )} & { __name?: string }) => GraphqlOperation`;
   }
   if (subscriptionType) {
     code += `
+        /** The response type of a subscription request. */
         export type SubscriptionResult<fields extends ${requestTypeName(
           subscriptionType,
         )}> = GraphqlResponse<FieldsSelection<${subscriptionType.name}, fields>>
 
+        /** Returns the subscription text and variables without sending them, for use with another GraphQL client. */
         export declare const generateSubscriptionOp: (fields: ${requestTypeName(
           subscriptionType,
         )} & { __name?: string }) => GraphqlOperation`;

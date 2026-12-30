@@ -122,6 +122,25 @@ await client.query({
 
 `everything` selects scalar leaf fields only. You still choose object fields manually, which keeps large nested graphs explicit.
 
+### Select nested objects too
+
+There is no "select everything, at every depth" option. Types refer to each other (a country has languages, a language can have countries), so such a query has no end, and it makes the server load data that you do not use.
+
+Write each selection once and reuse it. They are plain objects, and the response keeps its exact type:
+
+```ts
+import { type CountryRequest, everything, type LanguageRequest } from './generated';
+
+const languageFields = { ...everything } satisfies LanguageRequest;
+const countryFields = { ...everything, languages: languageFields } satisfies CountryRequest;
+
+const { data } = await client.query({
+  countries: countryFields,
+});
+
+data?.countries[0].languages[0].name; // string
+```
+
 ## Exclude fields
 
 When using `__scalar`, pass `false` for scalar fields you do not want.
@@ -146,4 +165,5 @@ await client.query({
 | Alias a field          | `{ __alias: { featured: { country: [{ code: 'CA' }, { name: true }] } } }` |
 | Name an operation      | `{ __name: 'MyQuery', country: { name: true } }`                           |
 | Select scalar fields   | `{ country: { __scalar: true } }`                                          |
+| Reuse a selection      | `const fields = { ...everything } satisfies CountryRequest`                |
 | Exclude a scalar field | `{ country: { __scalar: true, id: false } }`                               |
