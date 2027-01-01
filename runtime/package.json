@@ -99,13 +99,8 @@
   },
   "devDependencies": {
     "@types/bun": "1.5.0",
-    "@types/common-tags": "1.8.4",
     "@types/node": "26.6.12",
-    "@types/qs": "6.15.1",
-    "@types/ws": "8.18.2",
-    "common-tags": "1.8.2",
-    "dotenv": "18.0.10",
-    "utility-types": "3.11.0"
+    "@types/ws": "8.18.2"
   },
   "peerDependencies": {
     "graphql": "*"
