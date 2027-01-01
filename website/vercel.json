@@ -3,7 +3,7 @@
   "framework": null,
   "buildCommand": "npm run export",
   "outputDirectory": "out",
-  "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../cli ../runtime ../patches ../package.json ../bun.lock",
+  "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../cli ../runtime ../patches ../package.json ../bun.lock || exit 1",
   "cleanUrls": true,
   "headers": [
     {
