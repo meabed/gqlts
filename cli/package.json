@@ -71,8 +71,8 @@
   },
   "dependencies": {
     "@gqlts/runtime": "^3.4.1-beta.0",
-    "@graphql-tools/graphql-file-loader": "9.1.4",
-    "@graphql-tools/load": "9.1.6",
+    "@graphql-tools/graphql-file-loader": "9.1.5",
+    "@graphql-tools/load": "9.1.7",
     "colors": "1.4.0",
     "esbuild": "^0.28.2",
     "graphql": "*",

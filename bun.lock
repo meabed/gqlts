@@ -25,8 +25,8 @@
       },
       "dependencies": {
         "@gqlts/runtime": "^3.4.1-beta.0",
-        "@graphql-tools/graphql-file-loader": "9.1.4",
-        "@graphql-tools/load": "9.1.6",
+        "@graphql-tools/graphql-file-loader": "9.1.5",
+        "@graphql-tools/load": "9.1.7",
         "colors": "1.4.0",
         "esbuild": "^0.28.2",
         "graphql": "*",
@@ -135,7 +135,7 @@
         "@as-integrations/express5": "2.0.0",
         "@gqlts/cli": "workspace:*",
         "@gqlts/runtime": "workspace:*",
-        "@graphql-tools/schema": "11.0.12",
+        "@graphql-tools/schema": "11.0.13",
         "await-sleep": "0.0.1",
         "axios": "1.23.0",
         "body-parser": "2.4.0",
@@ -474,19 +474,19 @@
 
     "@graphql-tools/executor": ["@graphql-tools/executor@4.2.0", "", { "dependencies": { "@graphql-tools/utils": "^13.2.3", "@graphql-typed-document-node/core": "^3.2.0", "@repeaterjs/repeater": "^3.1.0", "@whatwg-node/disposablestack": "^0.1.0", "@whatwg-node/promise-helpers": "^2.0.2", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-+oV72TGwvGXcKzYGFIfoZ+GOouubGhso43BnooI1QP/AdE07LG8CLkcxdhAeplaYS7JaFNSVPdOefKlThOVyVw=="],
 
-    "@graphql-tools/graphql-file-loader": ["@graphql-tools/graphql-file-loader@9.1.4", "", { "dependencies": { "@graphql-tools/import": "^8.0.11", "@graphql-tools/load-files": "^8.0.11", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0", "unixify": "^1.0.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-+yP2yHQvD21ggKE/n+9KhuPFetNcOVZbH5Bh3S64lzu0QCnw2Xh9UXg1se0HOXB7lupZQ1LIZivREVPKU9b3Og=="],
+    "@graphql-tools/graphql-file-loader": ["@graphql-tools/graphql-file-loader@9.1.5", "", { "dependencies": { "@graphql-tools/import": "^8.0.12", "@graphql-tools/load-files": "^8.0.12", "@graphql-tools/utils": "^13.2.5", "tslib": "^2.4.0", "unixify": "^1.0.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-3LFlzsrbaDKoDEyhmXRpC+Uuh9N4ZsmO/BIxLOP0ueVVYuLN+jo7Y9XhIHm0ZvmRCFpZw37oL3Sw/nXespg/Pw=="],
 
-    "@graphql-tools/import": ["@graphql-tools/import@8.0.11", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "resolve-from": "5.0.0", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-BV9N/pS+iXBCu5ynr548GPOelx7HFQQoWDvvEvbun1/1jNZuQu5c5ksf6ep8cjdIDvqSZ6D8I7P29EX16Gsfhw=="],
+    "@graphql-tools/import": ["@graphql-tools/import@8.0.12", "", { "dependencies": { "@graphql-tools/utils": "^13.2.5", "resolve-from": "5.0.0", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-XDvsMPiwVi1T8P76g/lTa7KSbBzFgcBWDrz62kCoLOskG4pAId/i3lt4DidU8zCdM24h8+yPKbpmm1OYY+eYfg=="],
 
-    "@graphql-tools/load": ["@graphql-tools/load@9.1.6", "", { "dependencies": { "@graphql-tools/schema": "^11.0.12", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-AXLs7YtUUd8xqwHOrmjFlrjxNdxSYIm1Qm1BswD5i4U3DjSMZ+7/Z+rjP3V1od9Em3Ef8pga3xs4v7dcB8CrHA=="],
+    "@graphql-tools/load": ["@graphql-tools/load@9.1.7", "", { "dependencies": { "@graphql-tools/schema": "^11.0.13", "@graphql-tools/utils": "^13.2.5", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-sp0RCmoGLVGGyZLXkG0UGqN8P3wf83eN1Lrui0aqkjcZKYlWV+wjMQqEpklXGnbB0KgJMEzVW+nFuEYqXKwTAQ=="],
 
-    "@graphql-tools/load-files": ["@graphql-tools/load-files@8.0.11", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0", "unixify": "^1.0.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-wxBNN1wVfvo3aqUQDip4KvvxMtd4S84jIi/p2xg0df0jDZ459+vsCS70h5BzxD3NLGp6TclNiN3Kx2Hy96CUxA=="],
+    "@graphql-tools/load-files": ["@graphql-tools/load-files@8.0.12", "", { "dependencies": { "@graphql-tools/utils": "^13.2.5", "tslib": "^2.4.0", "unixify": "^1.0.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-0e5VRa5lBJF7WpUazRBnwGLM3fJ2vKMOZPBM7oS8Ue6gqr6FL6MngmtKAdjXUgd5Q99eyI5rTBD5QpLzqhEmnA=="],
 
-    "@graphql-tools/merge": ["@graphql-tools/merge@10.0.12", "", { "dependencies": { "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-YRA38xLT4cALQxV53V+INzkZQDSGU+HGJTdZAtUOAjD/ZwiVrlR8t3F05f6a+LXHHHbp8yO338bsWkqGQlwgUg=="],
+    "@graphql-tools/merge": ["@graphql-tools/merge@10.0.13", "", { "dependencies": { "@graphql-tools/utils": "^13.2.5", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-qv89N9MezN7VZJKAdahQBqIrJroXLlm4PUtmZNv1m++pG4oUNB5wTxSFKyRABxK2RzSwZ8o7YBlNE1DQM6h1aw=="],
 
-    "@graphql-tools/schema": ["@graphql-tools/schema@11.0.12", "", { "dependencies": { "@graphql-tools/merge": "^10.0.12", "@graphql-tools/utils": "^13.2.4", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-I1B2zAmyI5Ib4x46vAjniixzLCjoYorsOPO1CtG9Xqnf47Gso2pD/seTFN/w3ywbKX19SULjx8e9RXbHGcbkOA=="],
+    "@graphql-tools/schema": ["@graphql-tools/schema@11.0.13", "", { "dependencies": { "@graphql-tools/merge": "^10.0.13", "@graphql-tools/utils": "^13.2.5", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-Bjq5M/rv3DnBbwWrzje5jPR+R5obvx3mob5v29hHuDwLJFAgkKdWA2jqQthxAAUjqv0UPmpkrVRXFsHGJeKybQ=="],
 
-    "@graphql-tools/utils": ["@graphql-tools/utils@13.2.4", "", { "dependencies": { "@graphql-typed-document-node/core": "^3.2.0", "@whatwg-node/promise-helpers": "^2.0.2", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-O+9hvoRLZ3r+0TPxzFrjPzo2Qi8DD3i8czEJ6fkSod85rSC9y4n9tz3wkADo+KQRB2mhJdVeOOyU9s+lsat9cg=="],
+    "@graphql-tools/utils": ["@graphql-tools/utils@13.2.5", "", { "dependencies": { "@graphql-typed-document-node/core": "^3.2.0", "@whatwg-node/promise-helpers": "^2.0.2", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-oJ1+5bVHlEGAOP+tKrTC9Zfj7M/kWyS9/ZSHOu/XNYG/POJvRl4BQubcY+aEXztVZweNaBB+1oRJfIjZ3v12SA=="],
 
     "@graphql-typed-document-node/core": ["@graphql-typed-document-node/core@3.3.0", "", { "peerDependencies": { "graphql": "^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0" } }, "sha512-crK4T0JUWj6LdSnXeSRgjXk3oJ36YfeTkJSDDjCv/K7n6gW9Nb+hzfzMaaJLuR3rQNduQQY8LywKILaK0UmWVQ=="],
 
@@ -3195,6 +3195,8 @@
     "graphql-easy-mocks/yargs": ["yargs@14.2.3", "", { "dependencies": { "cliui": "^5.0.0", "decamelize": "^1.2.0", "find-up": "^3.0.0", "get-caller-file": "^2.0.1", "require-directory": "^2.1.1", "require-main-filename": "^2.0.0", "set-blocking": "^2.0.0", "string-width": "^3.0.0", "which-module": "^2.0.0", "y18n": "^4.0.0", "yargs-parser": "^15.0.1" } }, "sha512-ZbotRWhF+lkjijC/VhmOT9wSgyBQ7+zr13+YLkhfsSiTriYsMzkTUFP18pFhWwBeMa5gUc1MzbhrO6/VB7c9Xg=="],
 
     "graphql-import/resolve-from": ["resolve-from@4.0.0", "", {}, "sha512-pb/MYmXstAkysRFx8piNI1tGFNQIFA3vkE3Gq4EuA1dF6gHp/+vgZqsCGJapvy8N3Q+4o7FwvquPJcnZ7RYy4g=="],
+
+    "graphql-yoga/@graphql-tools/utils": ["@graphql-tools/utils@13.2.4", "", { "dependencies": { "@graphql-typed-document-node/core": "^3.2.0", "@whatwg-node/promise-helpers": "^2.0.2", "tslib": "^2.4.0" }, "peerDependencies": { "graphql": "^16.0.0 || ^17.0.0" } }, "sha512-O+9hvoRLZ3r+0TPxzFrjPzo2Qi8DD3i8czEJ6fkSod85rSC9y4n9tz3wkADo+KQRB2mhJdVeOOyU9s+lsat9cg=="],
 
     "graphql-yoga/lru-cache": ["lru-cache@10.4.3", "", {}, "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ=="],
 
